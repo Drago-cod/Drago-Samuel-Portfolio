@@ -312,6 +312,44 @@ h1, h2, h3, h4, h5, h6, .navbar-brand {
     border-top: 1px solid var(--glass-border);
 }
 
+/* New skill card styles (replaces progress bars) */
+.grid-cols-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.skill-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    transition: transform 0.35s var(--transition-smooth), box-shadow 0.35s var(--transition-smooth);
+    border: 1px solid rgba(255,255,255,0.06);
+}
+.skill-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(2,6,23,0.6);
+}
+
+.skill-icon {
+    background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border: 1px solid rgba(255,255,255,0.04);
+}
+
+.skill-card h5 { margin-bottom: 0.25rem; }
+.skill-card p { margin-bottom: 0.5rem; }
+
+.skill-tags .badge {
+    background: rgba(255,255,255,0.04);
+    color: var(--text-muted);
+    border: 1px solid rgba(255,255,255,0.03);
+}
+
 /* Projects Section */
 .project-card {
     transition: var(--transition-smooth);
