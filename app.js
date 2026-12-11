@@ -38,7 +38,7 @@
             challenge:
                 'Standard static portfolios lack real backend contact persistence, security hardening, and accessible UX patterns, while bloated CDN templates degrade load speed and visual distinctiveness.',
             solution:
-                'Engineered a custom CSS design system (dark/light themes, printable executive resume, WebP asset optimization) backed by Express.js routes featuring Helmet strict CSP headers, API rate limiting, HTML-escaped Nodemailer delivery, and Mongoose models.',
+                'Engineered a custom CSS design system (dark/light themes, interactive case studies, WebP asset optimization) backed by Express.js routes featuring Helmet strict CSP headers, API rate limiting, HTML-escaped Nodemailer delivery, and Mongoose models.',
             highlights: [
                 'Reduced portrait and favicon payload by over 95% via WebP/PNG optimization.',
                 'Hardened static serving so backend source files and manifests are never exposed publicly.',
@@ -96,19 +96,18 @@
     const html = document.documentElement;
     const header = document.getElementById('siteHeader');
     const scrollProgress = document.getElementById('scrollProgress');
+    const sfxToggle = document.getElementById('sfxToggle');
     const themeToggle = document.getElementById('themeToggle');
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileDrawer = document.getElementById('mobileDrawer');
     const toastEl = document.getElementById('toast');
+    const sfx = () => window.PortfolioSFX;
 
     const projectModal = document.getElementById('projectModal');
     const projectModalCategory = document.getElementById('projectModalCategory');
     const projectModalTitle = document.getElementById('projectModalTitle');
     const projectModalBody = document.getElementById('projectModalBody');
     const projectModalFoot = document.getElementById('projectModalFoot');
-
-    const resumeModal = document.getElementById('resumeModal');
-    const printResumeBtn = document.getElementById('printResumeBtn');
 
     const contactForm = document.getElementById('contactForm');
     const messageInput = document.getElementById('message');
@@ -133,6 +132,18 @@
     }
 
     /* ----------------------------------------------------------------------
+       Opera GX Sound Effects Toggle
+    ---------------------------------------------------------------------- */
+    if (sfxToggle) {
+        sfxToggle.addEventListener('click', () => {
+            const engine = sfx();
+            if (!engine) return;
+            const nowOn = engine.toggle();
+            showToast(nowOn ? 'GX Sound Effects: On' : 'GX Sound Effects: Muted');
+        });
+    }
+
+    /* ----------------------------------------------------------------------
        Theme Toggle
     ---------------------------------------------------------------------- */
     function applyTheme(theme) {
@@ -153,6 +164,7 @@
             const current = html.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
             const next = current === 'dark' ? 'light' : 'dark';
             applyTheme(next);
+            sfx()?.theme(next);
             showToast(`Switched to ${next === 'dark' ? 'Dark' : 'Light'} theme`);
         });
     }
@@ -252,11 +264,20 @@
     /* ----------------------------------------------------------------------
        Mobile Drawer
     ---------------------------------------------------------------------- */
-    function setMobileDrawer(open) {
+    function setMobileDrawer(open, silent) {
         if (!mobileDrawer || !mobileMenuBtn) return;
+        const wasOpen = !mobileDrawer.hidden;
+        if (wasOpen === open) return;
         mobileDrawer.hidden = !open;
         mobileMenuBtn.setAttribute('aria-expanded', String(open));
         mobileMenuBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+        if (!silent) {
+            if (open) {
+                sfx()?.modalOpen();
+            } else {
+                sfx()?.modalClose();
+            }
+        }
     }
 
     if (mobileMenuBtn && mobileDrawer) {
@@ -266,12 +287,12 @@
         });
 
         mobileDrawer.querySelectorAll('a, button').forEach((item) => {
-            item.addEventListener('click', () => setMobileDrawer(false));
+            item.addEventListener('click', () => setMobileDrawer(false, true));
         });
 
         window.addEventListener('resize', () => {
             if (window.innerWidth > 768 && !mobileDrawer.hidden) {
-                setMobileDrawer(false);
+                setMobileDrawer(false, true);
             }
         });
     }
@@ -285,6 +306,7 @@
     filterTabs.forEach((tab) => {
         tab.addEventListener('click', () => {
             const filter = tab.dataset.filter;
+            sfx()?.tab();
             filterTabs.forEach((btn) => {
                 const active = btn === tab;
                 btn.classList.toggle('is-active', active);
@@ -302,24 +324,28 @@
     });
 
     /* ----------------------------------------------------------------------
-       Accessible Modal Helpers (Case Study & Resume)
+       Accessible Modal Helpers (Case Study)
     ---------------------------------------------------------------------- */
     function openModal(modal) {
         if (!modal) return;
         lastFocusedEl = document.activeElement;
         modal.hidden = false;
         document.body.classList.add('modal-open');
+        sfx()?.modalOpen();
         const closeBtn = modal.querySelector('[data-close-modal]');
         if (closeBtn) closeBtn.focus();
     }
 
     function closeAllModals() {
-        [projectModal, resumeModal].forEach((modal) => {
-            if (modal && !modal.hidden) {
-                modal.hidden = true;
-            }
-        });
+        let closedAny = false;
+        if (projectModal && !projectModal.hidden) {
+            projectModal.hidden = true;
+            closedAny = true;
+        }
         document.body.classList.remove('modal-open');
+        if (closedAny) {
+            sfx()?.modalClose();
+        }
         if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
             lastFocusedEl.focus();
             lastFocusedEl = null;
@@ -401,24 +427,15 @@
         });
     });
 
-    document.querySelectorAll('[data-open-resume]').forEach((btn) => {
-        btn.addEventListener('click', () => openModal(resumeModal));
-    });
-
-    if (printResumeBtn) {
-        printResumeBtn.addEventListener('click', () => window.print());
-    }
-
     document.querySelectorAll('[data-close-modal]').forEach((btn) => {
         btn.addEventListener('click', closeAllModals);
     });
 
-    [projectModal, resumeModal].forEach((modal) => {
-        if (!modal) return;
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) closeAllModals();
+    if (projectModal) {
+        projectModal.addEventListener('click', (e) => {
+            if (e.target === projectModal) closeAllModals();
         });
-    });
+    }
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
@@ -447,6 +464,7 @@
                     document.execCommand('copy');
                     document.body.removeChild(tmp);
                 }
+                sfx()?.success();
                 showToast(`Copied ${email}`);
             } catch (err) {
                 showToast(`Email: ${email}`);
@@ -590,10 +608,12 @@
             };
 
             if (!validateContactPayload(payload)) {
+                sfx()?.error();
                 showFormStatus('error', 'Please fix the highlighted fields before sending.');
                 return;
             }
 
+            sfx()?.click();
             const btnLabel = submitBtn?.querySelector('.btn-label');
             if (submitBtn) submitBtn.disabled = true;
             if (btnLabel) btnLabel.textContent = 'Sending...';
@@ -604,12 +624,15 @@
                 if (result.ok) {
                     contactForm.reset();
                     if (charCount) charCount.textContent = '0 / 2000';
+                    sfx()?.success();
                     showFormStatus('success', "Message sent successfully! I'll get back to you within 24 hours.");
                     showToast('Message delivered');
                 } else {
+                    sfx()?.error();
                     showFormStatus('error', result.message);
                 }
             } catch (err) {
+                sfx()?.error();
                 showFormStatus(
                     'error',
                     `Unable to send right now. Please email me directly at ${CONFIG.email}.`

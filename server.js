@@ -58,6 +58,7 @@ const PUBLIC_FILES = new Map([
   ['/', 'index.html'],
   ['/index.html', 'index.html'],
   ['/styles.css', 'styles.css'],
+  ['/sfx.js', 'sfx.js'],
   ['/app.js', 'app.js'],
   ['/theme-init.js', 'theme-init.js'],
   ['/manifest.webmanifest', 'manifest.webmanifest'],

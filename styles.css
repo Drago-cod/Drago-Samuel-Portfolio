@@ -413,6 +413,24 @@ p {
     display: block;
 }
 
+.sfx-btn .icon-sfx-off {
+    display: none;
+}
+
+.sfx-btn.is-sfx-on {
+    color: var(--accent);
+    border-color: var(--border-accent);
+    background: var(--accent-soft);
+}
+
+.sfx-btn[aria-pressed="false"] .icon-sfx-on {
+    display: none;
+}
+
+.sfx-btn[aria-pressed="false"] .icon-sfx-off {
+    display: block;
+}
+
 .nav-menu-btn {
     display: none;
 }
@@ -472,7 +490,7 @@ p {
 
 .mobile-drawer-actions {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 10px;
     margin-top: 16px;
     padding-top: 16px;
@@ -2074,7 +2092,7 @@ a.contact-method-value:hover {
 }
 
 /* ==========================================================================
-   Modals (Case Study & Executive Resume)
+   Modal (Project Case Study)
    ========================================================================== */
 .modal-backdrop {
     position: fixed;
@@ -2107,10 +2125,6 @@ a.contact-method-value:hover {
     animation: modalIn 220ms var(--ease-out);
 }
 
-.modal-resume {
-    max-width: 860px;
-}
-
 @keyframes modalIn {
     from {
         opacity: 0;
@@ -2129,12 +2143,6 @@ a.contact-method-value:hover {
     align-items: flex-start;
     justify-content: space-between;
     gap: 16px;
-}
-
-.modal-head-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
 }
 
 .modal-eyebrow {
@@ -2198,98 +2206,6 @@ a.contact-method-value:hover {
 
 .case-highlights li::marker {
     color: var(--accent);
-}
-
-/* Resume Sheet */
-.resume-sheet {
-    background: var(--bg);
-    gap: 22px;
-}
-
-.cv-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 20px;
-    padding-bottom: 18px;
-    border-bottom: 1px solid var(--border-strong);
-    flex-wrap: wrap;
-}
-
-.cv-header h1 {
-    font-size: 1.75rem;
-    margin-bottom: 4px;
-}
-
-.cv-role {
-    color: var(--accent);
-    font-weight: 500;
-    font-size: 0.98rem;
-}
-
-.cv-contact {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 2px;
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--text-secondary);
-}
-
-.cv-section h2 {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.09em;
-    color: var(--accent);
-    margin-bottom: 10px;
-}
-
-.cv-section p {
-    font-size: 0.92rem;
-    color: var(--text-secondary);
-    line-height: 1.62;
-}
-
-.cv-skills-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px 20px;
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-}
-
-.cv-skills-grid strong {
-    color: var(--text);
-}
-
-.cv-entry {
-    margin-bottom: 14px;
-}
-
-.cv-entry:last-child {
-    margin-bottom: 0;
-}
-
-.cv-entry-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 4px;
-}
-
-.cv-entry-head strong {
-    color: var(--text);
-    font-size: 0.96rem;
-}
-
-.cv-entry-head span {
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    color: var(--text-muted);
 }
 
 /* ==========================================================================
@@ -2395,7 +2311,6 @@ a.contact-method-value:hover {
 
 @media (max-width: 768px) {
     .nav-desktop,
-    .nav-resume-btn,
     .nav-cta {
         display: none;
     }
@@ -2416,18 +2331,13 @@ a.contact-method-value:hover {
     .skills-grid,
     .cert-strip,
     .connect-rows,
-    .form-row,
-    .cv-skills-grid {
+    .form-row {
         grid-template-columns: 1fr;
     }
 
     .contact-info,
     .contact-form-panel {
         padding: 28px 22px;
-    }
-
-    .cv-contact {
-        align-items: flex-start;
     }
 
     .card {
@@ -2466,14 +2376,10 @@ a.contact-method-value:hover {
     .hero-cta-group .btn {
         width: 100%;
     }
-
-    .mobile-drawer-actions {
-        grid-template-columns: 1fr;
-    }
 }
 
 /* ==========================================================================
-   Reduced Motion & Print Styles (1-Page Executive Resume Printout)
+   Reduced Motion
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
     html {
@@ -2490,60 +2396,5 @@ a.contact-method-value:hover {
     .js-ready .reveal {
         opacity: 1;
         transform: none;
-    }
-}
-
-@media print {
-    body * {
-        visibility: hidden;
-    }
-
-    #resumeModal,
-    #resumeModal #resumeSheet,
-    #resumeModal #resumeSheet * {
-        visibility: visible;
-    }
-
-    #resumeModal {
-        position: static !important;
-        display: block !important;
-        background: #ffffff !important;
-        padding: 0 !important;
-    }
-
-    .modal-dialog {
-        max-width: 100% !important;
-        max-height: none !important;
-        border: none !important;
-        box-shadow: none !important;
-        background: #ffffff !important;
-    }
-
-    .no-print {
-        display: none !important;
-    }
-
-    .resume-sheet {
-        background: #ffffff !important;
-        color: #111827 !important;
-        padding: 0 !important;
-        overflow: visible !important;
-    }
-
-    .resume-sheet h1,
-    .resume-sheet strong {
-        color: #111827 !important;
-    }
-
-    .resume-sheet h2,
-    .cv-role {
-        color: #0369a1 !important;
-    }
-
-    .resume-sheet p,
-    .cv-contact,
-    .cv-skills-grid,
-    .cv-entry-head span {
-        color: #374151 !important;
     }
 }
