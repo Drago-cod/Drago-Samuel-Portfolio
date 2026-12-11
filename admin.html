@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="sky">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Inbox &amp; Analytics — Drago Samuel Jared</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <script src="theme-init.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+    <div class="ambient-canvas" aria-hidden="true">
+        <div class="ambient-grid"></div>
+        <div class="ambient-glow ambient-glow-primary"></div>
+    </div>
+
+    <header class="site-header is-scrolled">
+        <div class="container nav-inner">
+            <a href="/" class="brand">
+                <span class="brand-avatar-wrap">
+                    <img src="img/avatar.webp" alt="Drago Samuel Jared" width="36" height="36" class="brand-avatar">
+                </span>
+                <span class="brand-copy">
+                    <span class="brand-name">Drago Samuel</span>
+                    <span class="brand-handle">admin console</span>
+                </span>
+            </a>
+
+            <div class="nav-actions">
+                <span class="admin-db-pill" id="adminDbPill" hidden>Checking...</span>
+                <a href="/" class="btn btn-ghost btn-sm">&larr; Portfolio</a>
+                <button type="button" class="btn btn-secondary btn-sm" id="adminRefreshBtn" hidden>Refresh</button>
+                <button type="button" class="btn btn-primary btn-sm" id="adminLogoutBtn" hidden>Sign Out</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-main">
+        <div class="container">
+            <!-- Sign-In Gate -->
+            <section class="admin-auth-wrap" id="adminLoginSection">
+                <div class="card admin-auth-card">
+                    <span class="section-eyebrow">PROTECTED WORKSPACE</span>
+                    <h1 class="admin-auth-title">Admin Sign In</h1>
+                    <p class="admin-auth-sub">
+                        Sign in to manage portfolio inquiries and view visitor analytics from your Express &amp;
+                        MongoDB backend.
+                    </p>
+
+                    <div class="form-status" id="adminAuthNotice" role="status" aria-live="polite" hidden></div>
+
+                    <form id="adminLoginForm" autocomplete="off">
+                        <div class="field">
+                            <label for="adminPassword">Admin Password</label>
+                            <input type="password" id="adminPassword" name="password" required
+                                placeholder="Enter ADMIN_PASSWORD from .env" autocomplete="current-password">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg btn-full" id="adminLoginBtn">
+                            Sign In to Dashboard
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Authenticated Dashboard -->
+            <section class="admin-dashboard" id="adminDashboard" hidden>
+                <div class="admin-kpi-grid">
+                    <div class="card admin-kpi">
+                        <span class="metric-label">Total Inquiries</span>
+                        <strong class="admin-kpi-num" id="kpiTotalMessages">0</strong>
+                        <span class="metric-sub">All saved contact messages</span>
+                    </div>
+                    <div class="card admin-kpi">
+                        <span class="metric-label">Unread / New</span>
+                        <strong class="admin-kpi-num admin-kpi-accent" id="kpiUnreadMessages">0</strong>
+                        <span class="metric-sub">Awaiting review</span>
+                    </div>
+                    <div class="card admin-kpi">
+                        <span class="metric-label">Replied</span>
+                        <strong class="admin-kpi-num" id="kpiRepliedMessages">0</strong>
+                        <span class="metric-sub">Handled inquiries</span>
+                    </div>
+                    <div class="card admin-kpi">
+                        <span class="metric-label">Total Visits</span>
+                        <strong class="admin-kpi-num" id="kpiTotalVisitors">0</strong>
+                        <span class="metric-sub" id="kpiVisits7d">0 in last 7 days</span>
+                    </div>
+                </div>
+
+                <div class="admin-workspace">
+                    <!-- Contact Inbox -->
+                    <div class="card admin-panel">
+                        <div class="admin-panel-head">
+                            <div>
+                                <span class="card-eyebrow">CONTACT INBOX</span>
+                                <h2 class="card-heading">Submitted Messages</h2>
+                            </div>
+                            <div class="filter-tabs" role="tablist" aria-label="Filter messages by status">
+                                <button type="button" class="filter-tab is-active" data-msg-filter="all">All</button>
+                                <button type="button" class="filter-tab" data-msg-filter="new">New</button>
+                                <button type="button" class="filter-tab" data-msg-filter="read">Read</button>
+                                <button type="button" class="filter-tab" data-msg-filter="replied">Replied</button>
+                            </div>
+                        </div>
+
+                        <div class="admin-search-row">
+                            <input type="search" id="inboxSearch" class="admin-search-input"
+                                placeholder="Search by sender, email, subject, or message..."
+                                aria-label="Search inbox messages">
+                        </div>
+
+                        <div class="inbox-list" id="inboxList"></div>
+                    </div>
+
+                    <!-- Visitor Analytics -->
+                    <div class="admin-side-col">
+                        <div class="card admin-panel">
+                            <span class="card-eyebrow">TRAFFIC BREAKDOWN</span>
+                            <h2 class="card-heading">Top Pages</h2>
+                            <div class="top-pages-list" id="topPagesList"></div>
+                        </div>
+
+                        <div class="card admin-panel">
+                            <span class="card-eyebrow">RECENT ACTIVITY</span>
+                            <h2 class="card-heading">Latest Visits</h2>
+                            <div class="visits-list" id="recentVisitsList"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="sfx.js" defer></script>
+    <script src="admin.js" defer></script>
+</body>
+
+</html>

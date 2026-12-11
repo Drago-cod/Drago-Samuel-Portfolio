@@ -8,6 +8,19 @@ router.get('/health', (req, res) => {
   res.json({ success: true, message: 'Visitor API is healthy' });
 });
 
+router.get('/stats', async (req, res) => {
+  try {
+    if (mongoose.connection.readyState !== 1) {
+      return res.json({ success: true, totalVisits: 0, database: 'disconnected' });
+    }
+    const totalVisits = await Visitor.countDocuments();
+    return res.json({ success: true, totalVisits, database: 'connected' });
+  } catch (error) {
+    console.error('Visitor stats error:', error);
+    return res.status(500).json({ success: false, message: 'Unable to fetch visitor stats.' });
+  }
+});
+
 router.post('/', async (req, res) => {
   try {
     const rawPage = req.body && typeof req.body.page === 'string' ? req.body.page.trim() : '/';

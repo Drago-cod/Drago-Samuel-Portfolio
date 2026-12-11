@@ -105,6 +105,55 @@
     --glow-secondary: rgba(180, 83, 9, 0.05);
 }
 
+/* Accent Color Presets */
+[data-accent="crimson"] {
+    --accent: #ff2e63;
+    --accent-hover: #ff5c86;
+    --accent-soft: rgba(255, 46, 99, 0.14);
+    --border-accent: rgba(255, 46, 99, 0.38);
+    --glow-primary: rgba(255, 46, 99, 0.11);
+}
+
+[data-theme="light"][data-accent="crimson"] {
+    --accent: #e11d48;
+    --accent-hover: #be123c;
+    --accent-soft: rgba(225, 29, 72, 0.09);
+    --border-accent: rgba(225, 29, 72, 0.32);
+    --glow-primary: rgba(225, 29, 72, 0.07);
+}
+
+[data-accent="emerald"] {
+    --accent: #10b981;
+    --accent-hover: #34d399;
+    --accent-soft: rgba(16, 185, 129, 0.13);
+    --border-accent: rgba(16, 185, 129, 0.38);
+    --glow-primary: rgba(16, 185, 129, 0.1);
+}
+
+[data-theme="light"][data-accent="emerald"] {
+    --accent: #059669;
+    --accent-hover: #047857;
+    --accent-soft: rgba(5, 150, 105, 0.09);
+    --border-accent: rgba(5, 150, 105, 0.32);
+    --glow-primary: rgba(5, 150, 105, 0.07);
+}
+
+[data-accent="gold"] {
+    --accent: #f59e0b;
+    --accent-hover: #fbbf24;
+    --accent-soft: rgba(245, 158, 11, 0.14);
+    --border-accent: rgba(245, 158, 11, 0.4);
+    --glow-primary: rgba(245, 158, 11, 0.1);
+}
+
+[data-theme="light"][data-accent="gold"] {
+    --accent: #b45309;
+    --accent-hover: #92400e;
+    --accent-soft: rgba(180, 83, 9, 0.09);
+    --border-accent: rgba(180, 83, 9, 0.32);
+    --glow-primary: rgba(180, 83, 9, 0.07);
+}
+
 /* ==========================================================================
    Reset & Base
    ========================================================================== */
@@ -2379,6 +2428,695 @@ a.contact-method-value:hover {
 }
 
 /* ==========================================================================
+   Command Palette Trigger & GX Studio Popover
+   ========================================================================== */
+.cmd-trigger {
+    height: 38px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    transition: all var(--transition-fast);
+}
+
+.cmd-trigger:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+    background: var(--surface-elevated);
+}
+
+.cmd-trigger kbd,
+.cmd-esc,
+.cmd-footer kbd {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text-muted);
+}
+
+.gx-popover-anchor {
+    position: relative;
+}
+
+.gx-popover {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 276px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 18px;
+    z-index: 1200;
+    animation: modalIn 180ms var(--ease-out);
+}
+
+.gx-popover[hidden] {
+    display: none;
+}
+
+.gx-popover-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.gx-popover-title {
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.gx-switch {
+    width: 40px;
+    height: 22px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-strong);
+    position: relative;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.gx-switch.is-on {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.gx-switch-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ffffff;
+    transition: transform var(--transition-fast);
+}
+
+.gx-switch.is-on .gx-switch-thumb {
+    transform: translateX(18px);
+}
+
+.gx-group {
+    margin-bottom: 14px;
+}
+
+.gx-group:last-child {
+    margin-bottom: 0;
+}
+
+.gx-group-border {
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+}
+
+.gx-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.gx-label,
+.gx-label-row label,
+.gx-label-row span {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.gx-label-row label,
+.gx-label-row span {
+    margin-bottom: 0;
+}
+
+.gx-slider {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.gx-profile-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.profile-pill {
+    padding: 7px 6px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+}
+
+.profile-pill:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+}
+
+.profile-pill.is-active {
+    background: var(--accent-soft);
+    border-color: var(--border-accent);
+    color: var(--accent);
+}
+
+.accent-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.accent-swatch {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.accent-swatch:hover {
+    transform: scale(1.1);
+}
+
+.accent-swatch.is-active {
+    border-color: var(--text);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.swatch-sky { background: #38bdf8; }
+.swatch-crimson { background: #ff2e63; }
+.swatch-emerald { background: #10b981; }
+.swatch-gold { background: #f59e0b; }
+
+/* Live Status Dot Variant */
+.status-dot.is-away {
+    background: var(--accent-warm);
+    box-shadow: 0 0 0 4px var(--accent-warm-soft);
+}
+
+/* ==========================================================================
+   Cursor Spotlight Card Illumination (Desktop Hover)
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+    .card,
+    .project-card,
+    .repo-card {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .card::after,
+    .project-card::after,
+    .repo-card::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        opacity: 0;
+        background: radial-gradient(
+            340px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+            var(--accent-soft),
+            transparent 72%
+        );
+        transition: opacity 280ms var(--ease-out);
+    }
+
+    .card:hover::after,
+    .project-card:hover::after,
+    .repo-card:hover::after {
+        opacity: 1;
+    }
+}
+
+/* ==========================================================================
+   Services / Work With Me Section
+   ========================================================================== */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.service-card:hover {
+    border-color: var(--border-accent);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.service-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.service-num {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent);
+    padding: 5px 9px;
+    border-radius: 7px;
+    background: var(--accent-soft);
+    border: 1px solid var(--border-accent);
+}
+
+.service-badge {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+}
+
+.service-card h3 {
+    font-size: 1.18rem;
+    font-weight: 700;
+}
+
+.service-card p {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.62;
+}
+
+.service-list {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    flex-grow: 1;
+}
+
+.service-list li::marker {
+    color: var(--accent);
+}
+
+.service-cta {
+    margin-top: 8px;
+    justify-content: space-between;
+}
+
+/* ==========================================================================
+   Live GitHub Activity & Repositories Panel
+   ========================================================================== */
+.github-panel {
+    margin-top: 36px;
+    padding: 28px;
+    border-radius: var(--radius-xl);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+}
+
+.github-panel-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.github-panel-title {
+    font-size: 1.3rem;
+}
+
+.github-panel-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.github-stat-pill {
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+}
+
+.github-repos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.repo-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    border-radius: var(--radius-md);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.repo-card:hover {
+    border-color: var(--border-accent);
+    transform: translateY(-2px);
+}
+
+.repo-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.repo-name {
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.repo-arrow {
+    color: var(--text-muted);
+    font-size: 0.86rem;
+}
+
+.repo-desc {
+    font-size: 0.87rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    flex: 1;
+}
+
+.repo-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.repo-lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.lang-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+/* ==========================================================================
+   Interactive Terminal (CLI)
+   ========================================================================== */
+.terminal-hint {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--accent);
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-soft);
+}
+
+.terminal-output {
+    padding: 16px 18px 10px;
+    max-height: 250px;
+    overflow-y: auto;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.65;
+    color: #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cli-json {
+    margin: 0;
+    overflow-x: auto;
+    font-family: inherit;
+    font-size: inherit;
+}
+
+.cli-entry {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.cli-prompt {
+    color: var(--accent);
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.cli-cmd {
+    color: #f8fafc;
+}
+
+.cli-reply {
+    color: #cbd5e1;
+    white-space: pre-wrap;
+    padding-left: 12px;
+    border-left: 2px solid rgba(255, 255, 255, 0.12);
+}
+
+.cli-reply-accent {
+    color: var(--accent-hover);
+}
+
+.cli-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.cli-chip {
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: #cbd5e1;
+    transition: all var(--transition-fast);
+}
+
+.cli-chip:hover {
+    border-color: var(--accent);
+    color: #ffffff;
+    background: var(--accent-soft);
+}
+
+.cli-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(0, 0, 0, 0.25);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+}
+
+.cli-input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    color: #f8fafc;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+}
+
+.cli-input:focus {
+    outline: none;
+}
+
+.cli-input::placeholder {
+    color: #64748b;
+}
+
+/* ==========================================================================
+   Command Palette Modal (Ctrl+K / Cmd+K)
+   ========================================================================== */
+.modal-command {
+    max-width: 600px;
+}
+
+.cmd-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+}
+
+.cmd-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 0.98rem;
+}
+
+.cmd-input:focus {
+    outline: none;
+}
+
+.cmd-list {
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.cmd-group-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    padding: 10px 10px 4px;
+}
+
+.cmd-item {
+    width: 100%;
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--text-secondary);
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.cmd-item:hover,
+.cmd-item.is-selected {
+    background: var(--accent-soft);
+    color: var(--text);
+}
+
+.cmd-item-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.cmd-item-meta {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+.cmd-empty {
+    padding: 28px 16px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.cmd-footer {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    background: var(--bg-alt);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.footer-visits {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+}
+
+.footer-admin-link {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+@media (max-width: 1024px) {
+    .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .cmd-trigger kbd {
+        display: none;
+    }
+
+    .cmd-trigger {
+        width: 38px;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .services-grid,
+    .github-repos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gx-popover {
+        right: -46px;
+        width: 262px;
+    }
+}
+
+/* ==========================================================================
    Reduced Motion
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
@@ -2396,5 +3134,11 @@ a.contact-method-value:hover {
     .js-ready .reveal {
         opacity: 1;
         transform: none;
+    }
+
+    .card::after,
+    .project-card::after,
+    .repo-card::after {
+        display: none;
     }
 }

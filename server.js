@@ -8,6 +8,7 @@ const path = require('path');
 
 const contactRouter = require('./routes/contact');
 const visitorRouter = require('./routes/visitor');
+const adminRouter = require('./routes/admin');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -29,7 +30,7 @@ app.use(
         styleSrc: ["'self'", 'https://fonts.googleapis.com'],
         imgSrc: ["'self'", 'data:'],
         fontSrc: ["'self'", 'data:', 'https://fonts.gstatic.com'],
-        connectSrc: ["'self'", 'https://formsubmit.co'],
+        connectSrc: ["'self'", 'https://formsubmit.co', 'https://api.github.com'],
         objectSrc: ["'none'"],
         baseUri: ["'self'"],
         formAction: ["'self'", 'https://formsubmit.co'],
@@ -43,7 +44,7 @@ app.use(
 // Rate limiting for API endpoints
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 50,
+  max: 80,
   standardHeaders: true,
   legacyHeaders: false,
   message: {
@@ -57,6 +58,10 @@ app.use('/api', apiLimiter);
 const PUBLIC_FILES = new Map([
   ['/', 'index.html'],
   ['/index.html', 'index.html'],
+  ['/admin', 'admin.html'],
+  ['/admin.html', 'admin.html'],
+  ['/admin.css', 'admin.css'],
+  ['/admin.js', 'admin.js'],
   ['/styles.css', 'styles.css'],
   ['/sfx.js', 'sfx.js'],
   ['/app.js', 'app.js'],
@@ -89,6 +94,7 @@ app.get('/api/health', (req, res) => {
 });
 app.use('/api/contact', contactRouter);
 app.use('/api/visitor', visitorRouter);
+app.use('/api/admin', adminRouter);
 
 // API 404 handler
 app.use('/api', (req, res) => {

@@ -5,8 +5,67 @@
         email: 'dragosamuel9@gmail.com',
         formSubmitEndpoint: 'https://formsubmit.co/ajax/dragosamuel443@gmail.com',
         apiContactEndpoint: '/api/contact',
-        apiVisitorEndpoint: '/api/visitor'
+        apiVisitorEndpoint: '/api/visitor',
+        apiVisitorStatsEndpoint: '/api/visitor/stats',
+        githubUsers: ['Drago-cod', 'dragosamuel'],
+        githubCacheKey: 'portfolio-github-cache-v1',
+        githubCacheTtlMs: 30 * 60 * 1000
     };
+
+    const ACCENTS = {
+        sky: 'Electric Sky',
+        crimson: 'GX Crimson',
+        emerald: 'Cyber Emerald',
+        gold: 'Warm Gold'
+    };
+
+    const LANG_COLORS = {
+        JavaScript: '#f1e05a',
+        HTML: '#e34c26',
+        CSS: '#563d7c',
+        Python: '#3572A5',
+        PHP: '#4F5D95',
+        TypeScript: '#3178c6'
+    };
+
+    const FALLBACK_REPOS = [
+        {
+            name: 'Drago-Samuel-Portfolio',
+            description: 'Full-stack Node.js/Express/MongoDB engineering portfolio with GX Web Audio SFX, Command Palette, and Admin Inbox.',
+            language: 'JavaScript',
+            stargazers_count: 1,
+            forks_count: 0,
+            html_url: 'https://github.com/Drago-cod/Drago-Samuel-Portfolio',
+            pushed_at: '2026-12-11T09:00:00Z'
+        },
+        {
+            name: 'lg',
+            description: 'Responsive community web platform for the LG SDA Choir showcasing sacred music, events, and announcements.',
+            language: 'HTML',
+            stargazers_count: 1,
+            forks_count: 0,
+            html_url: 'https://dragosamuel.github.io/lg/',
+            pushed_at: '2026-08-21T12:00:00Z'
+        },
+        {
+            name: 'dra',
+            description: 'Personal web lab and responsive front-end design experiments built with semantic HTML5 and CSS3.',
+            language: 'CSS',
+            stargazers_count: 1,
+            forks_count: 0,
+            html_url: 'https://dragosamuel.github.io/dra/',
+            pushed_at: '2025-09-10T10:00:00Z'
+        },
+        {
+            name: '24-bse-bu-r-0010',
+            description: 'Bachelor of Software Engineering coursework & portfolio repository at Bugema University.',
+            language: 'JavaScript',
+            stargazers_count: 1,
+            forks_count: 0,
+            html_url: 'https://github.com/dragosamuel',
+            pushed_at: '2025-03-21T08:00:00Z'
+        }
+    ];
 
     const PROJECTS = {
         'lg-choir': {
@@ -34,17 +93,17 @@
             category: 'Full-Stack Architecture · 2026',
             title: 'Full-Stack Portfolio & Contact API Platform',
             overview:
-                'A production-ready personal software engineering platform uniting a zero-dependency responsive front end with a security-hardened Node.js/Express REST API and MongoDB persistence layer.',
+                'A production-ready personal software engineering platform uniting a zero-dependency responsive front end with a security-hardened Node.js/Express REST API, Admin Inbox, and MongoDB persistence.',
             challenge:
-                'Standard static portfolios lack real backend contact persistence, security hardening, and accessible UX patterns, while bloated CDN templates degrade load speed and visual distinctiveness.',
+                'Standard static portfolios lack real backend contact persistence, security hardening, and interactive engineering polish, while bloated CDN templates degrade load speed and distinctiveness.',
             solution:
-                'Engineered a custom CSS design system (dark/light themes, interactive case studies, WebP asset optimization) backed by Express.js routes featuring Helmet strict CSP headers, API rate limiting, HTML-escaped Nodemailer delivery, and Mongoose models.',
+                'Engineered a custom CSS design system (dark/light + 4 accent palettes, Web Audio GX SFX, Command Palette, live CLI, WebP optimization) backed by Express.js routes with strict Helmet CSP, rate limiting, HTML-escaped Nodemailer delivery, and an HMAC-protected Admin Dashboard.',
             highlights: [
                 'Reduced portrait and favicon payload by over 95% via WebP/PNG optimization.',
                 'Hardened static serving so backend source files and manifests are never exposed publicly.',
-                'Built resilient contact delivery supporting same-origin Express API with FormSubmit static fallback.'
+                'Includes protected /admin inbox & visitor analytics using zero extra auth dependencies.'
             ],
-            stack: ['Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'Helmet CSP', 'Nodemailer', 'Vanilla JS'],
+            stack: ['Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'Helmet CSP', 'Web Audio API', 'Vanilla JS'],
             links: [
                 { label: 'View Repository', url: 'https://github.com/Drago-cod/Drago-Samuel-Portfolio', primary: true }
             ]
@@ -96,12 +155,20 @@
     const html = document.documentElement;
     const header = document.getElementById('siteHeader');
     const scrollProgress = document.getElementById('scrollProgress');
+    const cmdTrigger = document.getElementById('cmdTrigger');
     const sfxToggle = document.getElementById('sfxToggle');
+    const gxPopover = document.getElementById('gxPopover');
+    const gxSfxSwitch = document.getElementById('gxSfxSwitch');
+    const gxVolumeSlider = document.getElementById('gxVolumeSlider');
     const themeToggle = document.getElementById('themeToggle');
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileDrawer = document.getElementById('mobileDrawer');
     const toastEl = document.getElementById('toast');
-    const sfx = () => window.PortfolioSFX;
+
+    const kampalaClock = document.getElementById('kampalaClock');
+    const heroStatusDot = document.getElementById('heroStatusDot');
+    const heroStatusText = document.getElementById('heroStatusText');
+    const contactLiveStatus = document.getElementById('contactLiveStatus');
 
     const projectModal = document.getElementById('projectModal');
     const projectModalCategory = document.getElementById('projectModalCategory');
@@ -109,11 +176,27 @@
     const projectModalBody = document.getElementById('projectModalBody');
     const projectModalFoot = document.getElementById('projectModalFoot');
 
+    const commandModal = document.getElementById('commandModal');
+    const cmdInput = document.getElementById('cmdInput');
+    const cmdList = document.getElementById('cmdList');
+
+    const cliOutput = document.getElementById('cliOutput');
+    const cliForm = document.getElementById('cliForm');
+    const cliInput = document.getElementById('cliInput');
+
+    const githubReposGrid = document.getElementById('githubReposGrid');
+    const githubSyncBadge = document.getElementById('githubSyncBadge');
+    const githubRepoCount = document.getElementById('githubRepoCount');
+
     const contactForm = document.getElementById('contactForm');
+    const subjectInput = document.getElementById('subject');
     const messageInput = document.getElementById('message');
     const charCount = document.getElementById('charCount');
     const formStatus = document.getElementById('formStatus');
     const submitBtn = document.getElementById('submitBtn');
+    const footerVisits = document.getElementById('footerVisits');
+
+    const sfx = () => window.PortfolioSFX;
 
     let toastTimer = null;
     let lastFocusedEl = null;
@@ -132,19 +215,7 @@
     }
 
     /* ----------------------------------------------------------------------
-       Opera GX Sound Effects Toggle
-    ---------------------------------------------------------------------- */
-    if (sfxToggle) {
-        sfxToggle.addEventListener('click', () => {
-            const engine = sfx();
-            if (!engine) return;
-            const nowOn = engine.toggle();
-            showToast(nowOn ? 'GX Sound Effects: On' : 'GX Sound Effects: Muted');
-        });
-    }
-
-    /* ----------------------------------------------------------------------
-       Theme Toggle
+       Theme & Accent Palette Switcher
     ---------------------------------------------------------------------- */
     function applyTheme(theme) {
         html.setAttribute('data-theme', theme);
@@ -154,10 +225,29 @@
         }
         try {
             localStorage.setItem('portfolio-theme', theme);
-        } catch (e) {
-            // Storage unavailable in private browsing
+        } catch (e) {}
+    }
+
+    function applyAccent(accent, announce) {
+        if (!ACCENTS[accent]) return;
+        html.setAttribute('data-accent', accent);
+        try {
+            localStorage.setItem('portfolio-accent', accent);
+        } catch (e) {}
+
+        document.querySelectorAll('[data-accent-pick]').forEach((btn) => {
+            const active = btn.dataset.accentPick === accent;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', String(active));
+        });
+
+        if (announce) {
+            sfx()?.tab();
+            showToast(`Accent: ${ACCENTS[accent]}`);
         }
     }
+
+    applyAccent(html.getAttribute('data-accent') || 'sky', false);
 
     if (themeToggle) {
         themeToggle.addEventListener('click', () => {
@@ -170,6 +260,148 @@
     }
 
     /* ----------------------------------------------------------------------
+       GX Studio Popover (Volume, Sound Profiles, Accent Swatches)
+    ---------------------------------------------------------------------- */
+    function setGxPopover(open, silent) {
+        if (!gxPopover || !sfxToggle) return;
+        const wasOpen = !gxPopover.hidden;
+        if (wasOpen === open) return;
+        gxPopover.hidden = !open;
+        sfxToggle.setAttribute('aria-expanded', String(open));
+        if (!silent) {
+            if (open) sfx()?.modalOpen();
+            else sfx()?.modalClose();
+        }
+    }
+
+    if (sfxToggle && gxPopover) {
+        sfxToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setGxPopover(gxPopover.hidden);
+        });
+
+        gxPopover.addEventListener('click', (e) => e.stopPropagation());
+
+        document.addEventListener('click', () => {
+            if (!gxPopover.hidden) setGxPopover(false, true);
+        });
+    }
+
+    if (gxSfxSwitch) {
+        gxSfxSwitch.addEventListener('click', () => {
+            const engine = sfx();
+            if (!engine) return;
+            const nowOn = engine.toggle();
+            showToast(nowOn ? 'GX Sound Effects: On' : 'GX Sound Effects: Muted');
+        });
+    }
+
+    if (gxVolumeSlider) {
+        gxVolumeSlider.addEventListener('input', () => {
+            sfx()?.setVolume(Number(gxVolumeSlider.value) / 100);
+        });
+        gxVolumeSlider.addEventListener('change', () => {
+            sfx()?.click();
+        });
+    }
+
+    document.querySelectorAll('[data-sfx-profile]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const nextProfile = btn.dataset.sfxProfile;
+            sfx()?.setProfile(nextProfile);
+            showToast(`Audio profile: ${btn.textContent.trim()}`);
+        });
+    });
+
+    document.querySelectorAll('[data-accent-pick]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            applyAccent(btn.dataset.accentPick, true);
+        });
+    });
+
+    /* ----------------------------------------------------------------------
+       Live Kampala Clock & Real-Time Availability
+    ---------------------------------------------------------------------- */
+    function getKampalaStatus() {
+        try {
+            const now = new Date();
+            const timeFmt = new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Africa/Kampala',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: false
+            });
+            const dayFmt = new Intl.DateTimeFormat('en-US', {
+                timeZone: 'Africa/Kampala',
+                weekday: 'short'
+            });
+            const timeStr = timeFmt.format(now);
+            const weekday = dayFmt.format(now);
+            const hour = parseInt(timeStr.split(':')[0], 10);
+            const isWeekday = !['Sat', 'Sun'].includes(weekday);
+            const isOnline = isWeekday && hour >= 8 && hour < 19;
+            return { timeStr, weekday, isOnline };
+        } catch (e) {
+            return { timeStr: 'EAT', weekday: '', isOnline: true };
+        }
+    }
+
+    function updateKampalaClock() {
+        const info = getKampalaStatus();
+        if (kampalaClock) {
+            kampalaClock.textContent = `KAMPALA · ${info.timeStr} EAT`;
+        }
+        if (heroStatusDot) {
+            heroStatusDot.classList.toggle('is-away', !info.isOnline);
+        }
+        if (heroStatusText) {
+            heroStatusText.textContent = info.isOnline
+                ? `Online in Kampala (${info.timeStr} EAT) · Available for Roles & Projects`
+                : `Kampala (${info.timeStr} EAT) · Available for Roles & Freelance`;
+        }
+        if (contactLiveStatus) {
+            contactLiveStatus.textContent = info.isOnline
+                ? `Bugema University, Uganda · ${info.timeStr} EAT (Active Hours)`
+                : `Bugema University, Uganda · ${info.timeStr} EAT (Replies within 24h)`;
+        }
+    }
+
+    updateKampalaClock();
+    setInterval(updateKampalaClock, 15000);
+
+    /* ----------------------------------------------------------------------
+       Cursor Spotlight Card Borders
+    ---------------------------------------------------------------------- */
+    const prefersReducedMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const supportsHoverPointer =
+        window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    if (!prefersReducedMotion && supportsHoverPointer) {
+        let spotRaf = false;
+        let lastEvent = null;
+
+        document.addEventListener(
+            'pointermove',
+            (e) => {
+                lastEvent = e;
+                if (spotRaf) return;
+                spotRaf = true;
+                window.requestAnimationFrame(() => {
+                    spotRaf = false;
+                    if (!lastEvent || !lastEvent.target || !lastEvent.target.closest) return;
+                    const card = lastEvent.target.closest('.card, .project-card, .repo-card');
+                    if (!card) return;
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty('--spot-x', `${lastEvent.clientX - rect.left}px`);
+                    card.style.setProperty('--spot-y', `${lastEvent.clientY - rect.top}px`);
+                });
+            },
+            { passive: true }
+        );
+    }
+
+    /* ----------------------------------------------------------------------
        Header Scroll State & Reading Progress
     ---------------------------------------------------------------------- */
     let ticking = false;
@@ -178,12 +410,8 @@
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
         const progress = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
 
-        if (scrollProgress) {
-            scrollProgress.style.width = `${progress}%`;
-        }
-        if (header) {
-            header.classList.toggle('is-scrolled', scrollTop > 16);
-        }
+        if (scrollProgress) scrollProgress.style.width = `${progress}%`;
+        if (header) header.classList.toggle('is-scrolled', scrollTop > 16);
         ticking = false;
     }
 
@@ -229,9 +457,6 @@
        Scroll Reveal Animations
     ---------------------------------------------------------------------- */
     const revealEls = Array.from(document.querySelectorAll('.reveal'));
-    const prefersReducedMotion =
-        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
     if (!prefersReducedMotion && 'IntersectionObserver' in window && revealEls.length > 0) {
         html.classList.add('js-ready');
         const revealObserver = new IntersectionObserver(
@@ -248,13 +473,10 @@
 
         revealEls.forEach((el) => revealObserver.observe(el));
 
-        // Safety fallback so hero & visible elements are never stuck hidden
         setTimeout(() => {
             revealEls.forEach((el) => {
                 const rect = el.getBoundingClientRect();
-                if (rect.top < window.innerHeight) {
-                    el.classList.add('is-visible');
-                }
+                if (rect.top < window.innerHeight) el.classList.add('is-visible');
             });
         }, 250);
     } else {
@@ -272,18 +494,14 @@
         mobileMenuBtn.setAttribute('aria-expanded', String(open));
         mobileMenuBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
         if (!silent) {
-            if (open) {
-                sfx()?.modalOpen();
-            } else {
-                sfx()?.modalClose();
-            }
+            if (open) sfx()?.modalOpen();
+            else sfx()?.modalClose();
         }
     }
 
     if (mobileMenuBtn && mobileDrawer) {
         mobileMenuBtn.addEventListener('click', () => {
-            const isOpen = !mobileDrawer.hidden;
-            setMobileDrawer(!isOpen);
+            setMobileDrawer(mobileDrawer.hidden);
         });
 
         mobileDrawer.querySelectorAll('a, button').forEach((item) => {
@@ -296,6 +514,28 @@
             }
         });
     }
+
+    /* ----------------------------------------------------------------------
+       Services Inquiry Pre-Fill
+    ---------------------------------------------------------------------- */
+    document.querySelectorAll('[data-service-inquiry]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const preset = btn.dataset.serviceInquiry || 'Project Inquiry';
+            sfx()?.tab();
+            const contactSec = document.getElementById('contact');
+            if (contactSec) {
+                contactSec.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+            }
+            if (subjectInput) {
+                subjectInput.value = preset;
+                setFieldError('subject', '');
+            }
+            setTimeout(() => {
+                if (messageInput) messageInput.focus();
+            }, 350);
+            showToast(`Pre-filled: ${preset}`);
+        });
+    });
 
     /* ----------------------------------------------------------------------
        Project Category Filtering
@@ -316,36 +556,365 @@
             projectCards.forEach((card) => {
                 const match = filter === 'all' || card.dataset.category === filter;
                 card.classList.toggle('is-hidden', !match);
-                if (match) {
-                    card.classList.add('is-visible');
-                }
+                if (match) card.classList.add('is-visible');
             });
         });
     });
 
     /* ----------------------------------------------------------------------
-       Accessible Modal Helpers (Case Study)
+       Live GitHub Activity & Repositories Feed (Cached + Fallback)
     ---------------------------------------------------------------------- */
-    function openModal(modal) {
+    function formatRelativeDate(isoStr) {
+        if (!isoStr) return 'Recently updated';
+        const diffDays = Math.max(0, Math.floor((Date.now() - new Date(isoStr).getTime()) / 86400000));
+        if (diffDays === 0) return 'Updated today';
+        if (diffDays === 1) return 'Updated yesterday';
+        if (diffDays < 30) return `Updated ${diffDays}d ago`;
+        const months = Math.floor(diffDays / 30);
+        if (months < 12) return `Updated ${months}mo ago`;
+        return `Updated ${Math.floor(months / 12)}y ago`;
+    }
+
+    function renderGitHubRepos(repos, isLive, totalCount) {
+        if (!githubReposGrid) return;
+        githubReposGrid.replaceChildren();
+
+        repos.slice(0, 4).forEach((repo) => {
+            const card = document.createElement('a');
+            card.className = 'repo-card';
+            card.href = repo.html_url;
+            card.target = '_blank';
+            card.rel = 'noopener noreferrer';
+
+            const top = document.createElement('div');
+            top.className = 'repo-top';
+            const name = document.createElement('span');
+            name.className = 'repo-name';
+            name.textContent = repo.name;
+            const arrow = document.createElement('span');
+            arrow.className = 'repo-arrow';
+            arrow.setAttribute('aria-hidden', 'true');
+            arrow.textContent = '↗';
+            top.appendChild(name);
+            top.appendChild(arrow);
+
+            const desc = document.createElement('p');
+            desc.className = 'repo-desc';
+            desc.textContent = repo.description || 'Software engineering repository by Drago Samuel Jared.';
+
+            const meta = document.createElement('div');
+            meta.className = 'repo-meta';
+
+            if (repo.language) {
+                const langWrap = document.createElement('span');
+                langWrap.className = 'repo-lang';
+                const dot = document.createElement('span');
+                dot.className = 'lang-dot';
+                if (LANG_COLORS[repo.language]) dot.style.backgroundColor = LANG_COLORS[repo.language];
+                const langText = document.createElement('span');
+                langText.textContent = repo.language;
+                langWrap.appendChild(dot);
+                langWrap.appendChild(langText);
+                meta.appendChild(langWrap);
+            }
+
+            const stars = document.createElement('span');
+            stars.textContent = `★ ${repo.stargazers_count || 0}`;
+            meta.appendChild(stars);
+
+            const updated = document.createElement('span');
+            updated.textContent = formatRelativeDate(repo.pushed_at || repo.updated_at);
+            meta.appendChild(updated);
+
+            card.appendChild(top);
+            card.appendChild(desc);
+            card.appendChild(meta);
+            githubReposGrid.appendChild(card);
+        });
+
+        if (githubSyncBadge) {
+            githubSyncBadge.textContent = isLive ? 'Live GitHub Sync' : 'Curated Snapshot';
+        }
+        if (githubRepoCount) {
+            githubRepoCount.textContent = `${totalCount || repos.length} Public Repos`;
+        }
+    }
+
+    async function loadGitHubActivity() {
+        if (!githubReposGrid) return;
+
+        // Render fallback immediately for zero perceived latency
+        renderGitHubRepos(FALLBACK_REPOS, false, FALLBACK_REPOS.length);
+
+        try {
+            const cachedRaw = localStorage.getItem(CONFIG.githubCacheKey);
+            if (cachedRaw) {
+                const cached = JSON.parse(cachedRaw);
+                if (cached && Date.now() - cached.ts < CONFIG.githubCacheTtlMs && Array.isArray(cached.repos) && cached.repos.length) {
+                    renderGitHubRepos(cached.repos, true, cached.totalCount);
+                    return;
+                }
+            }
+        } catch (e) {}
+
+        try {
+            const results = await Promise.allSettled(
+                CONFIG.githubUsers.map((user) =>
+                    fetch(`https://api.github.com/users/${encodeURIComponent(user)}/repos?sort=updated&per_page=8`, {
+                        headers: { Accept: 'application/vnd.github+json' }
+                    }).then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
+                )
+            );
+
+            const merged = [];
+            const seen = new Set();
+            results.forEach((res) => {
+                if (res.status === 'fulfilled' && Array.isArray(res.value)) {
+                    res.value.forEach((repo) => {
+                        if (!repo || repo.fork || seen.has(repo.name.toLowerCase())) return;
+                        seen.add(repo.name.toLowerCase());
+                        merged.push({
+                            name: repo.name,
+                            description: repo.description,
+                            language: repo.language,
+                            stargazers_count: repo.stargazers_count || 0,
+                            forks_count: repo.forks_count || 0,
+                            html_url: repo.html_url,
+                            pushed_at: repo.pushed_at || repo.updated_at
+                        });
+                    });
+                }
+            });
+
+            if (merged.length > 0) {
+                merged.sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
+                renderGitHubRepos(merged, true, merged.length);
+                try {
+                    localStorage.setItem(
+                        CONFIG.githubCacheKey,
+                        JSON.stringify({ ts: Date.now(), repos: merged.slice(0, 6), totalCount: merged.length })
+                    );
+                } catch (e) {}
+            }
+        } catch (e) {
+            // Keep curated offline snapshot cleanly
+        }
+    }
+
+    loadGitHubActivity();
+
+    /* ----------------------------------------------------------------------
+       Interactive Engineer Terminal (CLI)
+    ---------------------------------------------------------------------- */
+    const cliHistory = [];
+    let cliHistoryIdx = -1;
+    const CLI_COMMANDS = [
+        'help',
+        'whoami',
+        'skills',
+        'projects',
+        'services',
+        'github',
+        'contact',
+        'time',
+        'theme',
+        'accent',
+        'sfx',
+        'clear'
+    ];
+
+    function appendCliLog(cmdText, replyText, isAccent) {
+        if (!cliOutput) return;
+        const entry = document.createElement('div');
+        entry.className = 'cli-entry';
+        const prompt = document.createElement('span');
+        prompt.className = 'cli-prompt';
+        prompt.textContent = 'drago@sammiepro:~$';
+        const cmd = document.createElement('span');
+        cmd.className = 'cli-cmd';
+        cmd.textContent = cmdText;
+        entry.appendChild(prompt);
+        entry.appendChild(cmd);
+        cliOutput.appendChild(entry);
+
+        if (replyText) {
+            const reply = document.createElement('div');
+            reply.className = isAccent ? 'cli-reply cli-reply-accent' : 'cli-reply';
+            reply.textContent = replyText;
+            cliOutput.appendChild(reply);
+        }
+
+        cliOutput.scrollTop = cliOutput.scrollHeight;
+    }
+
+    function executeCliCommand(raw) {
+        const cleaned = raw.trim();
+        if (!cleaned) return;
+        cliHistory.unshift(cleaned);
+        cliHistoryIdx = -1;
+
+        const parts = cleaned.split(/\s+/);
+        const cmd = parts[0].toLowerCase();
+        const arg = (parts[1] || '').toLowerCase();
+
+        switch (cmd) {
+            case 'help':
+                appendCliLog(
+                    cleaned,
+                    'Commands: whoami | skills | projects | services | github | time | contact | theme [dark|light] | accent [sky|crimson|emerald|gold] | sfx [on|off|gx|mechanical|minimal] | clear',
+                    true
+                );
+                break;
+            case 'whoami':
+                appendCliLog(
+                    cleaned,
+                    'Drago Samuel Jared (Sammiepro) — Full-Stack Software Engineer & B.Sc. Software Engineering candidate at Bugema University, Uganda.'
+                );
+                break;
+            case 'skills':
+                appendCliLog(
+                    cleaned,
+                    'Frontend: HTML5, CSS3, JS (ES6+), Bootstrap, WCAG\nBackend: Node.js, Express, PHP, REST APIs, Helmet\nData: Python, Pandas, Flask\nDatabases: MongoDB, Mongoose, MySQL'
+                );
+                break;
+            case 'projects':
+                appendCliLog(
+                    cleaned,
+                    '1. LG SDA Choir Web Platform (Live)\n2. Full-Stack Portfolio & Contact API (Express + MongoDB)\n3. Python Data Analysis Suite (Pandas + Flask)\n4. Responsive Web Lab & Archive (Live)'
+                );
+                break;
+            case 'services':
+                appendCliLog(
+                    cleaned,
+                    'Available for: Full-Stack Web Apps · Organizational Websites · Python Automation & Data Tooling. Run "contact" to get in touch.'
+                );
+                break;
+            case 'github':
+                appendCliLog(cleaned, 'GitHub: https://github.com/dragosamuel · Repo: github.com/Drago-cod/Drago-Samuel-Portfolio');
+                break;
+            case 'time': {
+                const info = getKampalaStatus();
+                appendCliLog(
+                    cleaned,
+                    `Kampala, Uganda: ${info.timeStr} EAT (${info.isOnline ? 'Active working hours' : 'Off-hours — replies within 24h'})`,
+                    true
+                );
+                break;
+            }
+            case 'contact':
+                appendCliLog(cleaned, `Email: ${CONFIG.email} | Phone/WhatsApp: +256 761 365 727 — scrolling to #contact...`, true);
+                document.getElementById('contact')?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+                break;
+            case 'theme': {
+                const next = arg === 'light' || arg === 'dark' ? arg : html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                applyTheme(next);
+                sfx()?.theme(next);
+                appendCliLog(cleaned, `Theme set to "${next}".`, true);
+                break;
+            }
+            case 'accent': {
+                const keys = Object.keys(ACCENTS);
+                const cur = html.getAttribute('data-accent') || 'sky';
+                const next = ACCENTS[arg] ? arg : keys[(keys.indexOf(cur) + 1) % keys.length];
+                applyAccent(next, true);
+                appendCliLog(cleaned, `Accent palette switched to "${ACCENTS[next]}" (${next}).`, true);
+                break;
+            }
+            case 'sfx': {
+                const engine = sfx();
+                if (!engine) {
+                    appendCliLog(cleaned, 'Audio engine unavailable.');
+                    break;
+                }
+                if (arg === 'on') engine.setEnabled(true, false);
+                else if (arg === 'off') engine.setEnabled(false, false);
+                else if (['gx', 'mechanical', 'minimal'].includes(arg)) engine.setProfile(arg);
+                else engine.toggle();
+                appendCliLog(
+                    cleaned,
+                    `GX Audio: ${engine.isEnabled() ? 'ON' : 'MUTED'} (profile: ${engine.getProfile()}, volume: ${Math.round(engine.getVolume() * 100)}%)`,
+                    true
+                );
+                break;
+            }
+            case 'clear':
+                if (cliOutput) cliOutput.replaceChildren();
+                sfx()?.click();
+                break;
+            default:
+                sfx()?.error();
+                appendCliLog(cleaned, `Command not found: "${cmd}". Type "help" for available commands.`);
+        }
+    }
+
+    if (cliForm && cliInput) {
+        cliForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = cliInput.value;
+            cliInput.value = '';
+            executeCliCommand(val);
+        });
+
+        cliInput.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowUp' && cliHistory.length > 0) {
+                e.preventDefault();
+                cliHistoryIdx = Math.min(cliHistory.length - 1, cliHistoryIdx + 1);
+                cliInput.value = cliHistory[cliHistoryIdx];
+            } else if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                if (cliHistoryIdx <= 0) {
+                    cliHistoryIdx = -1;
+                    cliInput.value = '';
+                } else {
+                    cliHistoryIdx -= 1;
+                    cliInput.value = cliHistory[cliHistoryIdx];
+                }
+            } else if (e.key === 'Tab') {
+                const current = cliInput.value.trim().toLowerCase();
+                const match = CLI_COMMANDS.find((c) => c.startsWith(current));
+                if (match) {
+                    e.preventDefault();
+                    cliInput.value = match;
+                }
+            }
+        });
+    }
+
+    document.querySelectorAll('[data-cli-cmd]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+            sfx()?.tab();
+            executeCliCommand(chip.dataset.cliCmd);
+            if (cliInput) cliInput.focus();
+        });
+    });
+
+    /* ----------------------------------------------------------------------
+       Accessible Modal Helpers (Case Study & Command Palette)
+    ---------------------------------------------------------------------- */
+    function openModal(modal, focusSelector) {
         if (!modal) return;
+        setGxPopover(false, true);
+        if (projectModal && modal !== projectModal) projectModal.hidden = true;
+        if (commandModal && modal !== commandModal) commandModal.hidden = true;
+
         lastFocusedEl = document.activeElement;
         modal.hidden = false;
         document.body.classList.add('modal-open');
         sfx()?.modalOpen();
-        const closeBtn = modal.querySelector('[data-close-modal]');
-        if (closeBtn) closeBtn.focus();
+        const targetFocus = modal.querySelector(focusSelector || '[data-close-modal]');
+        if (targetFocus) targetFocus.focus();
     }
 
-    function closeAllModals() {
+    function closeAllModals(silent) {
         let closedAny = false;
-        if (projectModal && !projectModal.hidden) {
-            projectModal.hidden = true;
-            closedAny = true;
-        }
+        [projectModal, commandModal].forEach((modal) => {
+            if (modal && !modal.hidden) {
+                modal.hidden = true;
+                closedAny = true;
+            }
+        });
         document.body.classList.remove('modal-open');
-        if (closedAny) {
-            sfx()?.modalClose();
-        }
+        if (closedAny && !silent) sfx()?.modalClose();
         if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
             lastFocusedEl.focus();
             lastFocusedEl = null;
@@ -422,54 +991,222 @@
     }
 
     document.querySelectorAll('[data-open-project]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            openProjectCaseStudy(btn.dataset.openProject);
-        });
+        btn.addEventListener('click', () => openProjectCaseStudy(btn.dataset.openProject));
     });
 
     document.querySelectorAll('[data-close-modal]').forEach((btn) => {
-        btn.addEventListener('click', closeAllModals);
+        btn.addEventListener('click', () => closeAllModals(false));
     });
 
-    if (projectModal) {
-        projectModal.addEventListener('click', (e) => {
-            if (e.target === projectModal) closeAllModals();
+    [projectModal, commandModal].forEach((modal) => {
+        if (!modal) return;
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeAllModals(false);
+        });
+    });
+
+    /* ----------------------------------------------------------------------
+       Command Palette (Ctrl+K / Cmd+K)
+    ---------------------------------------------------------------------- */
+    function jumpToSection(id) {
+        closeAllModals(true);
+        sfx()?.tab();
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    }
+
+    async function copyEmailToClipboard(email) {
+        const addr = email || CONFIG.email;
+        try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(addr);
+            } else {
+                const tmp = document.createElement('textarea');
+                tmp.value = addr;
+                tmp.setAttribute('readonly', '');
+                tmp.style.position = 'fixed';
+                tmp.style.opacity = '0';
+                document.body.appendChild(tmp);
+                tmp.select();
+                document.execCommand('copy');
+                document.body.removeChild(tmp);
+            }
+            sfx()?.success();
+            showToast(`Copied ${addr}`);
+        } catch (err) {
+            showToast(`Email: ${addr}`);
+        }
+    }
+
+    const COMMANDS = [
+        { group: 'Navigate', title: 'About Me', meta: '#about', run: () => jumpToSection('about') },
+        { group: 'Navigate', title: 'Skills & Technical Stack', meta: '#skills', run: () => jumpToSection('skills') },
+        { group: 'Navigate', title: 'Services — Work With Me', meta: '#services', run: () => jumpToSection('services') },
+        { group: 'Navigate', title: 'Featured Projects & GitHub', meta: '#projects', run: () => jumpToSection('projects') },
+        { group: 'Navigate', title: 'Journey & Interactive Terminal', meta: '#journey', run: () => { jumpToSection('journey'); setTimeout(() => cliInput?.focus(), 350); } },
+        { group: 'Navigate', title: 'Contact Form', meta: '#contact', run: () => jumpToSection('contact') },
+        { group: 'Navigate', title: 'Admin Inbox & Analytics', meta: '/admin', run: () => { closeAllModals(true); window.location.href = '/admin'; } },
+        { group: 'Case Studies', title: 'Case Study: LG SDA Choir Platform', meta: 'Web Platform', run: () => openProjectCaseStudy('lg-choir') },
+        { group: 'Case Studies', title: 'Case Study: Full-Stack Portfolio API', meta: 'Full-Stack', run: () => openProjectCaseStudy('portfolio-api') },
+        { group: 'Case Studies', title: 'Case Study: Python Data Analysis Suite', meta: 'Python & Data', run: () => openProjectCaseStudy('python-analytics') },
+        { group: 'Case Studies', title: 'Case Study: Responsive Web Archive', meta: 'Responsive UI', run: () => openProjectCaseStudy('web-archive') },
+        {
+            group: 'Appearance & GX Audio',
+            title: 'Toggle Dark / Light Theme',
+            meta: 'Theme',
+            run: () => {
+                closeAllModals(true);
+                const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                applyTheme(next);
+                sfx()?.theme(next);
+                showToast(`Switched to ${next === 'dark' ? 'Dark' : 'Light'} theme`);
+            }
+        },
+        { group: 'Appearance & GX Audio', title: 'Accent: Electric Sky', meta: 'Sky', run: () => { closeAllModals(true); applyAccent('sky', true); } },
+        { group: 'Appearance & GX Audio', title: 'Accent: GX Crimson', meta: 'Opera GX Red', run: () => { closeAllModals(true); applyAccent('crimson', true); } },
+        { group: 'Appearance & GX Audio', title: 'Accent: Cyber Emerald', meta: 'Emerald', run: () => { closeAllModals(true); applyAccent('emerald', true); } },
+        { group: 'Appearance & GX Audio', title: 'Accent: Warm Gold', meta: 'Gold', run: () => { closeAllModals(true); applyAccent('gold', true); } },
+        {
+            group: 'Appearance & GX Audio',
+            title: 'Toggle GX Sound Effects',
+            meta: 'Audio On/Off',
+            run: () => {
+                closeAllModals(true);
+                const on = sfx()?.toggle();
+                showToast(on ? 'GX Sound Effects: On' : 'GX Sound Effects: Muted');
+            }
+        },
+        { group: 'Actions', title: 'Copy Email Address', meta: CONFIG.email, run: () => { closeAllModals(true); copyEmailToClipboard(CONFIG.email); } },
+        { group: 'Actions', title: 'Open GitHub Profile', meta: 'github.com/dragosamuel', run: () => { closeAllModals(true); sfx()?.click(); window.open('https://github.com/dragosamuel', '_blank', 'noopener,noreferrer'); } },
+        { group: 'Actions', title: 'Open LinkedIn Profile', meta: 'LinkedIn', run: () => { closeAllModals(true); sfx()?.click(); window.open('https://www.linkedin.com/in/drago-samuel-4150a8237/', '_blank', 'noopener,noreferrer'); } }
+    ];
+
+    let filteredCommands = COMMANDS.slice();
+    let selectedCmdIdx = 0;
+
+    function renderCommands(query) {
+        if (!cmdList) return;
+        const q = (query || '').trim().toLowerCase();
+        filteredCommands = q
+            ? COMMANDS.filter(
+                  (c) =>
+                      c.title.toLowerCase().includes(q) ||
+                      c.group.toLowerCase().includes(q) ||
+                      c.meta.toLowerCase().includes(q)
+              )
+            : COMMANDS.slice();
+
+        selectedCmdIdx = 0;
+        cmdList.replaceChildren();
+
+        if (filteredCommands.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'cmd-empty';
+            empty.textContent = `No commands matching "${query}".`;
+            cmdList.appendChild(empty);
+            return;
+        }
+
+        let currentGroup = '';
+        filteredCommands.forEach((item, index) => {
+            if (item.group !== currentGroup) {
+                currentGroup = item.group;
+                const label = document.createElement('div');
+                label.className = 'cmd-group-label';
+                label.textContent = currentGroup;
+                cmdList.appendChild(label);
+            }
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = index === selectedCmdIdx ? 'cmd-item is-selected' : 'cmd-item';
+            btn.setAttribute('role', 'option');
+            btn.setAttribute('aria-selected', String(index === selectedCmdIdx));
+            btn.dataset.cmdIndex = String(index);
+
+            const title = document.createElement('span');
+            title.className = 'cmd-item-title';
+            title.textContent = item.title;
+
+            const meta = document.createElement('span');
+            meta.className = 'cmd-item-meta';
+            meta.textContent = item.meta;
+
+            btn.appendChild(title);
+            btn.appendChild(meta);
+            btn.addEventListener('click', () => item.run());
+            btn.addEventListener('mouseenter', () => {
+                selectedCmdIdx = index;
+                updateCommandSelection();
+            });
+            cmdList.appendChild(btn);
+        });
+    }
+
+    function updateCommandSelection() {
+        if (!cmdList) return;
+        const buttons = cmdList.querySelectorAll('.cmd-item');
+        buttons.forEach((btn, idx) => {
+            const active = idx === selectedCmdIdx;
+            btn.classList.toggle('is-selected', active);
+            btn.setAttribute('aria-selected', String(active));
+            if (active) btn.scrollIntoView({ block: 'nearest' });
+        });
+    }
+
+    function openCommandPalette() {
+        if (!commandModal) return;
+        if (cmdInput) cmdInput.value = '';
+        renderCommands('');
+        openModal(commandModal, '#cmdInput');
+    }
+
+    if (cmdTrigger) {
+        cmdTrigger.addEventListener('click', openCommandPalette);
+    }
+
+    if (cmdInput) {
+        cmdInput.addEventListener('input', () => renderCommands(cmdInput.value));
+        cmdInput.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown' && filteredCommands.length > 0) {
+                e.preventDefault();
+                selectedCmdIdx = (selectedCmdIdx + 1) % filteredCommands.length;
+                updateCommandSelection();
+                sfx()?.hover();
+            } else if (e.key === 'ArrowUp' && filteredCommands.length > 0) {
+                e.preventDefault();
+                selectedCmdIdx = (selectedCmdIdx - 1 + filteredCommands.length) % filteredCommands.length;
+                updateCommandSelection();
+                sfx()?.hover();
+            } else if (e.key === 'Enter' && filteredCommands[selectedCmdIdx]) {
+                e.preventDefault();
+                filteredCommands[selectedCmdIdx].run();
+            }
         });
     }
 
     document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (commandModal && !commandModal.hidden) {
+                closeAllModals(false);
+            } else {
+                openCommandPalette();
+            }
+            return;
+        }
         if (e.key === 'Escape') {
-            closeAllModals();
+            closeAllModals(false);
             setMobileDrawer(false);
+            setGxPopover(false);
         }
     });
 
     /* ----------------------------------------------------------------------
-       Copy Email to Clipboard
+       Copy Email Buttons
     ---------------------------------------------------------------------- */
     document.querySelectorAll('[data-copy-email]').forEach((btn) => {
-        btn.addEventListener('click', async () => {
-            const email = btn.dataset.copyEmail || CONFIG.email;
-            try {
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    await navigator.clipboard.writeText(email);
-                } else {
-                    const tmp = document.createElement('textarea');
-                    tmp.value = email;
-                    tmp.setAttribute('readonly', '');
-                    tmp.style.position = 'fixed';
-                    tmp.style.opacity = '0';
-                    document.body.appendChild(tmp);
-                    tmp.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(tmp);
-                }
-                sfx()?.success();
-                showToast(`Copied ${email}`);
-            } catch (err) {
-                showToast(`Email: ${email}`);
-            }
-        });
+        btn.addEventListener('click', () => copyEmailToClipboard(btn.dataset.copyEmail));
     });
 
     /* ----------------------------------------------------------------------
@@ -533,7 +1270,6 @@
     }
 
     async function sendContactRequest(payload) {
-        // Prefer same-origin Express backend when hosted on Node server
         if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
             try {
                 const apiRes = await fetch(CONFIG.apiContactEndpoint, {
@@ -545,54 +1281,37 @@
                     body: JSON.stringify(payload)
                 });
 
-                if (apiRes.ok) {
-                    return { ok: true };
-                }
+                if (apiRes.ok) return { ok: true };
 
-                // If Express backend responded with a 4xx validation/rate-limit error, surface it
                 if (apiRes.status >= 400 && apiRes.status < 500 && apiRes.status !== 404 && apiRes.status !== 405) {
                     const errBody = await apiRes.json().catch(() => ({}));
                     return { ok: false, message: errBody.message || 'Please check your input and try again.' };
                 }
-            } catch (e) {
-                // Fall through to FormSubmit static fallback
-            }
+            } catch (e) {}
         }
 
-        // Static-host fallback (GitHub Pages / Netlify)
         const fallbackRes = await fetch(CONFIG.formSubmitEndpoint, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
                 Accept: 'application/json'
             },
-            body: JSON.stringify({
-                name: payload.name,
-                email: payload.email,
-                subject: payload.subject,
-                message: payload.message
-            })
+            body: JSON.stringify(payload)
         });
 
-        if (!fallbackRes.ok) {
-            throw new Error(`HTTP ${fallbackRes.status}`);
-        }
-
+        if (!fallbackRes.ok) throw new Error(`HTTP ${fallbackRes.status}`);
         return { ok: true };
     }
 
     if (contactForm) {
         ['name', 'email', 'subject', 'message'].forEach((id) => {
             const el = document.getElementById(id);
-            if (el) {
-                el.addEventListener('input', () => setFieldError(id, ''));
-            }
+            if (el) el.addEventListener('input', () => setFieldError(id, ''));
         });
 
         contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
-            // Honeypot check
             const trap = document.getElementById('website');
             if (trap && trap.value.trim() !== '') {
                 contactForm.reset();
@@ -633,10 +1352,7 @@
                 }
             } catch (err) {
                 sfx()?.error();
-                showFormStatus(
-                    'error',
-                    `Unable to send right now. Please email me directly at ${CONFIG.email}.`
-                );
+                showFormStatus('error', `Unable to send right now. Please email me directly at ${CONFIG.email}.`);
             } finally {
                 if (submitBtn) submitBtn.disabled = false;
                 if (btnLabel) btnLabel.textContent = 'Send Message';
@@ -645,26 +1361,35 @@
     }
 
     /* ----------------------------------------------------------------------
-       Optional Non-Blocking Visitor Telemetry (Express Backend Only)
+       Optional Non-Blocking Visitor Telemetry & Live Counter
     ---------------------------------------------------------------------- */
-    (function recordVisitOnce() {
-        try {
-            if (sessionStorage.getItem('portfolio-visit-recorded')) return;
-            if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
+    (function handleVisitors() {
+        if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
 
-            fetch(CONFIG.apiVisitorEndpoint, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ page: window.location.pathname || '/' })
-            })
-                .then((res) => {
-                    if (res.ok) sessionStorage.setItem('portfolio-visit-recorded', '1');
+        try {
+            if (!sessionStorage.getItem('portfolio-visit-recorded')) {
+                fetch(CONFIG.apiVisitorEndpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ page: window.location.pathname || '/' })
                 })
-                .catch(() => {
-                    // Silent no-op on static hosting
-                });
-        } catch (e) {
-            // Ignore storage restrictions
+                    .then((res) => {
+                        if (res.ok) sessionStorage.setItem('portfolio-visit-recorded', '1');
+                    })
+                    .catch(() => {});
+            }
+        } catch (e) {}
+
+        if (footerVisits) {
+            fetch(CONFIG.apiVisitorStatsEndpoint, { headers: { Accept: 'application/json' } })
+                .then((res) => (res.ok ? res.json() : null))
+                .then((data) => {
+                    if (data && data.success && typeof data.totalVisits === 'number' && data.totalVisits > 0) {
+                        footerVisits.textContent = `${data.totalVisits.toLocaleString()} visits`;
+                        footerVisits.hidden = false;
+                    }
+                })
+                .catch(() => {});
         }
     })();
 
@@ -672,7 +1397,5 @@
        Footer Year
     ---------------------------------------------------------------------- */
     const yearEl = document.getElementById('currentYear');
-    if (yearEl) {
-        yearEl.textContent = String(new Date().getFullYear());
-    }
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 })();

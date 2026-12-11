@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-accent="sky">
 
 <head>
     <meta charset="UTF-8">
@@ -96,29 +96,89 @@
             <nav class="nav-desktop" aria-label="Primary navigation">
                 <a href="#about" class="nav-link" data-nav="about">About</a>
                 <a href="#skills" class="nav-link" data-nav="skills">Skills</a>
+                <a href="#services" class="nav-link" data-nav="services">Services</a>
                 <a href="#projects" class="nav-link" data-nav="projects">Projects</a>
                 <a href="#journey" class="nav-link" data-nav="journey">Journey</a>
                 <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
             </nav>
 
             <div class="nav-actions">
-                <button type="button" class="icon-btn sfx-btn is-sfx-on" id="sfxToggle" aria-pressed="true"
-                    aria-label="Mute GX sound effects" title="GX SFX: On (click to mute)">
-                    <svg class="icon-sfx-on" viewBox="0 0 24 24" width="18" height="18" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        aria-hidden="true">
-                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                <button type="button" class="cmd-trigger" id="cmdTrigger" aria-label="Open command palette"
+                    title="Command Palette (Ctrl+K)">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                     </svg>
-                    <svg class="icon-sfx-off" viewBox="0 0 24 24" width="18" height="18" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        aria-hidden="true">
-                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                        <line x1="22" y1="9" x2="16" y2="15"></line>
-                        <line x1="16" y1="9" x2="22" y2="15"></line>
-                    </svg>
+                    <kbd>Ctrl K</kbd>
                 </button>
+
+                <div class="gx-popover-anchor">
+                    <button type="button" class="icon-btn sfx-btn is-sfx-on" id="sfxToggle" aria-expanded="false"
+                        aria-controls="gxPopover" aria-pressed="true" aria-label="Open GX audio and accent controls"
+                        title="GX Audio &amp; Accent Studio">
+                        <svg class="icon-sfx-on" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                        </svg>
+                        <svg class="icon-sfx-off" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <line x1="22" y1="9" x2="16" y2="15"></line>
+                            <line x1="16" y1="9" x2="22" y2="15"></line>
+                        </svg>
+                    </button>
+
+                    <!-- GX Audio & Accent Popover -->
+                    <div class="gx-popover" id="gxPopover" role="region" aria-label="GX Studio controls" hidden>
+                        <div class="gx-popover-head">
+                            <span class="gx-popover-title">GX Studio Controls</span>
+                            <button type="button" class="gx-switch is-on" id="gxSfxSwitch" role="switch"
+                                aria-checked="true" aria-label="Toggle sound effects">
+                                <span class="gx-switch-thumb"></span>
+                            </button>
+                        </div>
+
+                        <div class="gx-group">
+                            <div class="gx-label-row">
+                                <label for="gxVolumeSlider">SFX Volume</label>
+                                <span id="gxVolumeValue">65%</span>
+                            </div>
+                            <input type="range" id="gxVolumeSlider" class="gx-slider" min="0" max="100" value="65"
+                                aria-label="Sound effects volume">
+                        </div>
+
+                        <div class="gx-group">
+                            <span class="gx-label">Sound Profile</span>
+                            <div class="gx-profile-row">
+                                <button type="button" class="profile-pill is-active" data-sfx-profile="gx"
+                                    aria-pressed="true">GX Cyber</button>
+                                <button type="button" class="profile-pill" data-sfx-profile="mechanical"
+                                    aria-pressed="false">Mechanical</button>
+                                <button type="button" class="profile-pill" data-sfx-profile="minimal"
+                                    aria-pressed="false">Minimal</button>
+                            </div>
+                        </div>
+
+                        <div class="gx-group gx-group-border">
+                            <span class="gx-label">Accent Palette</span>
+                            <div class="accent-row" role="group" aria-label="Accent color">
+                                <button type="button" class="accent-swatch swatch-sky is-active" data-accent-pick="sky"
+                                    aria-label="Electric Sky accent" title="Electric Sky"></button>
+                                <button type="button" class="accent-swatch swatch-crimson" data-accent-pick="crimson"
+                                    aria-label="GX Crimson accent" title="GX Crimson"></button>
+                                <button type="button" class="accent-swatch swatch-emerald" data-accent-pick="emerald"
+                                    aria-label="Cyber Emerald accent" title="Cyber Emerald"></button>
+                                <button type="button" class="accent-swatch swatch-gold" data-accent-pick="gold"
+                                    aria-label="Warm Gold accent" title="Warm Gold"></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
                 <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle color theme"
                     title="Switch theme">
@@ -159,9 +219,10 @@
             <nav class="mobile-nav" aria-label="Mobile navigation">
                 <a href="#about" class="mobile-nav-link"><span>01</span> About</a>
                 <a href="#skills" class="mobile-nav-link"><span>02</span> Skills &amp; Stack</a>
-                <a href="#projects" class="mobile-nav-link"><span>03</span> Selected Work</a>
-                <a href="#journey" class="mobile-nav-link"><span>04</span> Journey &amp; Process</a>
-                <a href="#contact" class="mobile-nav-link"><span>05</span> Contact</a>
+                <a href="#services" class="mobile-nav-link"><span>03</span> Work With Me</a>
+                <a href="#projects" class="mobile-nav-link"><span>04</span> Selected Work</a>
+                <a href="#journey" class="mobile-nav-link"><span>05</span> Journey &amp; CLI</a>
+                <a href="#contact" class="mobile-nav-link"><span>06</span> Contact</a>
                 <div class="mobile-drawer-actions">
                     <a href="#contact" class="btn btn-primary btn-full">Start a Conversation</a>
                 </div>
@@ -174,9 +235,9 @@
         <section id="home" class="hero">
             <div class="container hero-grid">
                 <div class="hero-content reveal">
-                    <div class="status-pill">
-                        <span class="status-dot" aria-hidden="true"></span>
-                        <span>Available for Software Engineering Roles &amp; Freelance Projects</span>
+                    <div class="status-pill" id="heroStatusPill">
+                        <span class="status-dot" id="heroStatusDot" aria-hidden="true"></span>
+                        <span id="heroStatusText">Available for Software Engineering Roles &amp; Freelance Projects</span>
                     </div>
 
                     <h1 class="hero-title">
@@ -243,7 +304,7 @@
                     <div class="portrait-card">
                         <div class="portrait-header">
                             <span class="portrait-tag">BUGEMA UNIV · B.SC. BSE</span>
-                            <span class="portrait-tag portrait-tag-accent">EAT · UTC+3</span>
+                            <span class="portrait-tag portrait-tag-accent" id="kampalaClock">EAT · UTC+3</span>
                         </div>
                         <div class="portrait-frame">
                             <picture>
@@ -569,12 +630,87 @@
             </div>
         </section>
 
+        <!-- Services / Work With Me Section -->
+        <section id="services" class="section">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <span class="section-eyebrow">03 / WORK WITH ME</span>
+                    <h2 class="section-title">How I can help your team or organization.</h2>
+                    <p class="section-subtitle">
+                        Choose a collaboration scope to pre-fill the inquiry form directly with your project context.
+                    </p>
+                </div>
+
+                <div class="services-grid">
+                    <article class="card service-card reveal">
+                        <div class="service-head">
+                            <span class="service-num">01</span>
+                            <span class="service-badge">End-to-End</span>
+                        </div>
+                        <h3>Full-Stack Web Applications</h3>
+                        <p>Custom web apps engineered with responsive frontends, secure Node.js/Express or PHP APIs,
+                            and MongoDB or MySQL databases ready for production.</p>
+                        <ul class="service-list">
+                            <li>REST API architecture &amp; input validation</li>
+                            <li>Database schema modeling &amp; security headers</li>
+                            <li>Responsive UI built for speed &amp; accessibility</li>
+                        </ul>
+                        <button type="button" class="btn btn-secondary btn-sm btn-full service-cta"
+                            data-service-inquiry="Inquiry: Full-Stack Web Application">
+                            <span>Request Full-Stack Build</span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </button>
+                    </article>
+
+                    <article class="card service-card reveal reveal-delay-1">
+                        <div class="service-head">
+                            <span class="service-num">02</span>
+                            <span class="service-badge">Fast Turnaround</span>
+                        </div>
+                        <h3>Organizational &amp; Business Sites</h3>
+                        <p>Modern, high-trust websites for institutions, ministries, churches, and growing businesses
+                            designed to load rapidly on mobile and desktop.</p>
+                        <ul class="service-list">
+                            <li>Custom UI/UX design &amp; SEO-ready structure</li>
+                            <li>Mobile-first layouts &amp; media optimization</li>
+                            <li>Contact forms, event showcases &amp; deployment</li>
+                        </ul>
+                        <button type="button" class="btn btn-secondary btn-sm btn-full service-cta"
+                            data-service-inquiry="Inquiry: Organizational / Business Website">
+                            <span>Request a Website</span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </button>
+                    </article>
+
+                    <article class="card service-card reveal reveal-delay-2">
+                        <div class="service-head">
+                            <span class="service-num">03</span>
+                            <span class="service-badge">Data &amp; Scripts</span>
+                        </div>
+                        <h3>Python Automation &amp; Data Tools</h3>
+                        <p>Clean Python &amp; Pandas scripts to automate repetitive spreadsheet workflows, analyze
+                            tabular datasets, and produce structured visual reports.</p>
+                        <ul class="service-list">
+                            <li>Dataset cleaning, validation &amp; statistical summaries</li>
+                            <li>Automated reporting &amp; lightweight Flask dashboards</li>
+                            <li>Well-documented, maintainable Python modules</li>
+                        </ul>
+                        <button type="button" class="btn btn-secondary btn-sm btn-full service-cta"
+                            data-service-inquiry="Inquiry: Python Automation & Data Tooling">
+                            <span>Discuss Python Project</span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
         <!-- Featured Projects Section -->
-        <section id="projects" class="section">
+        <section id="projects" class="section section-alt">
             <div class="container">
                 <div class="section-header-row reveal">
                     <div class="section-heading">
-                        <span class="section-eyebrow">03 / SELECTED WORK</span>
+                        <span class="section-eyebrow">04 / SELECTED WORK</span>
                         <h2 class="section-title">Featured engineering projects.</h2>
                         <p class="section-subtitle">
                             Real platforms, full-stack services, and technical builds. Inspect any case study for
@@ -875,14 +1011,31 @@
                         </div>
                     </article>
                 </div>
+
+                <!-- Live GitHub Activity & Recent Repositories -->
+                <div class="github-panel reveal" id="githubSection">
+                    <div class="github-panel-head">
+                        <div>
+                            <span class="card-eyebrow">OPEN SOURCE · LIVE FEED</span>
+                            <h3 class="github-panel-title">Recent GitHub Repositories</h3>
+                        </div>
+                        <div class="github-panel-meta">
+                            <span class="github-stat-pill" id="githubSyncBadge">Syncing GitHub...</span>
+                            <span class="github-stat-pill" id="githubRepoCount">4+ Repos</span>
+                            <a href="https://github.com/dragosamuel" target="_blank" rel="noopener noreferrer"
+                                class="btn btn-ghost btn-sm">All on GitHub &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="github-repos-grid" id="githubReposGrid" aria-live="polite"></div>
+                </div>
             </div>
         </section>
 
-        <!-- Journey, Education & Engineering Process Section -->
-        <section id="journey" class="section section-alt">
+        <!-- Journey, Education & Interactive Terminal Section -->
+        <section id="journey" class="section">
             <div class="container">
                 <div class="section-heading reveal">
-                    <span class="section-eyebrow">04 / JOURNEY &amp; PROCESS</span>
+                    <span class="section-eyebrow">05 / JOURNEY &amp; TERMINAL</span>
                     <h2 class="section-title">Academic foundation &amp; how I ship software.</h2>
                 </div>
 
@@ -979,19 +1132,41 @@
                             </div>
                         </div>
 
-                        <!-- Clean Code Profile Card -->
-                        <div class="terminal-card" aria-label="Developer summary profile">
+                        <!-- Interactive Engineer Terminal -->
+                        <div class="terminal-card" id="interactiveTerminal" aria-label="Interactive developer terminal">
                             <div class="terminal-head">
                                 <span class="mock-dots"><i></i><i></i><i></i></span>
-                                <span class="terminal-title">drago@sammiepro — profile.json</span>
+                                <span class="terminal-title">drago@sammiepro — interactive shell</span>
+                                <span class="terminal-hint">type "help"</span>
                             </div>
-                            <pre class="terminal-body"><code>{
+                            <div class="terminal-output" id="cliOutput" role="log" aria-live="polite">
+                                <div class="cli-entry">
+                                    <span class="cli-prompt">drago@sammiepro:~$</span>
+                                    <span class="cli-cmd">cat profile.json</span>
+                                </div>
+                                <pre class="cli-json"><code>{
   <span class="t-key">"name"</span>: <span class="t-str">"Drago Samuel Jared"</span>,
   <span class="t-key">"role"</span>: <span class="t-str">"Full-Stack Software Engineer"</span>,
   <span class="t-key">"education"</span>: <span class="t-str">"B.Sc. Software Engineering @ Bugema Univ"</span>,
   <span class="t-key">"stack"</span>: [<span class="t-str">"JavaScript"</span>, <span class="t-str">"Node.js"</span>, <span class="t-str">"Python"</span>, <span class="t-str">"PHP"</span>, <span class="t-str">"MongoDB"</span>, <span class="t-str">"MySQL"</span>],
   <span class="t-key">"availability"</span>: <span class="t-bool">true</span>
 }</code></pre>
+                            </div>
+                            <div class="cli-chips" aria-label="Quick terminal commands">
+                                <button type="button" class="cli-chip" data-cli-cmd="help">help</button>
+                                <button type="button" class="cli-chip" data-cli-cmd="whoami">whoami</button>
+                                <button type="button" class="cli-chip" data-cli-cmd="skills">skills</button>
+                                <button type="button" class="cli-chip" data-cli-cmd="projects">projects</button>
+                                <button type="button" class="cli-chip" data-cli-cmd="time">time</button>
+                                <button type="button" class="cli-chip" data-cli-cmd="accent">accent</button>
+                                <button type="button" class="cli-chip" data-cli-cmd="clear">clear</button>
+                            </div>
+                            <form class="cli-form" id="cliForm" autocomplete="off">
+                                <label for="cliInput" class="cli-prompt">drago@sammiepro:~$</label>
+                                <input type="text" id="cliInput" class="cli-input"
+                                    placeholder="Try: help, skills, projects, accent crimson, contact..."
+                                    aria-label="Terminal command input">
+                            </form>
                         </div>
                     </div>
                 </div>
@@ -999,12 +1174,12 @@
         </section>
 
         <!-- Contact Section -->
-        <section id="contact" class="section">
+        <section id="contact" class="section section-alt">
             <div class="container">
                 <div class="contact-shell reveal">
                     <!-- Contact Info Column -->
                     <div class="contact-info">
-                        <span class="section-eyebrow">05 / CONTACT</span>
+                        <span class="section-eyebrow">06 / CONTACT</span>
                         <h2 class="contact-title">Let's build something reliable together.</h2>
                         <p class="contact-lead">
                             Looking for a dedicated software engineer for a web application, internship, or freelance
@@ -1055,9 +1230,9 @@
                                     </svg>
                                 </div>
                                 <div class="contact-method-body">
-                                    <span class="contact-method-label">Location &amp; Response Time</span>
-                                    <span class="contact-method-value">Bugema University, Uganda · Replies within
-                                        24h</span>
+                                    <span class="contact-method-label">Location &amp; Live Local Time</span>
+                                    <span class="contact-method-value" id="contactLiveStatus">Bugema University, Uganda
+                                        · Replies within 24h</span>
                                 </div>
                             </div>
                         </div>
@@ -1183,9 +1358,12 @@
             <div class="footer-links">
                 <a href="#about">About</a>
                 <a href="#skills">Skills</a>
+                <a href="#services">Services</a>
                 <a href="#projects">Projects</a>
                 <a href="#journey">Journey</a>
                 <a href="#contact">Contact</a>
+                <span class="footer-visits" id="footerVisits" hidden></span>
+                <a href="/admin" class="footer-admin-link">Admin</a>
                 <a href="#home" class="back-to-top" aria-label="Back to top">Top &uarr;</a>
             </div>
         </div>
@@ -1210,6 +1388,29 @@
             </div>
             <div class="modal-body" id="projectModalBody"></div>
             <div class="modal-foot" id="projectModalFoot"></div>
+        </div>
+    </div>
+
+    <!-- Command Palette Modal (Ctrl+K / Cmd+K) -->
+    <div class="modal-backdrop" id="commandModal" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+        <div class="modal-dialog modal-command">
+            <div class="cmd-search-bar">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="cmdInput" class="cmd-input"
+                    placeholder="Type a command, section, project, or theme..." autocomplete="off"
+                    aria-label="Search commands">
+                <kbd class="cmd-esc">ESC</kbd>
+            </div>
+            <div class="cmd-list" id="cmdList" role="listbox" aria-label="Available commands"></div>
+            <div class="cmd-footer">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> Navigate</span>
+                <span><kbd>&crarr;</kbd> Execute</span>
+                <span><kbd>Ctrl K</kbd> Toggle</span>
+            </div>
         </div>
     </div>
 
