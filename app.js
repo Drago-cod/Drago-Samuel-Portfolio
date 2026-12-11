@@ -1249,7 +1249,7 @@
         { group: 'Navigate', title: 'Featured Projects & GitHub', meta: '#projects', run: () => jumpToSection('projects') },
         { group: 'Navigate', title: 'Journey & Interactive Terminal', meta: '#journey', run: () => { jumpToSection('journey'); setTimeout(() => cliInput?.focus(), 350); } },
         { group: 'Navigate', title: 'Contact Form', meta: '#contact', run: () => jumpToSection('contact') },
-        { group: 'Navigate', title: 'Admin Inbox & Analytics', meta: '/admin', run: () => { closeAllModals(true); window.location.href = '/admin'; } },
+        { group: 'Navigate', title: 'Admin Inbox & Analytics', meta: 'admin.html', run: () => { closeAllModals(true); window.location.href = 'admin.html'; } },
         { group: 'Case Studies', title: 'Case Study: LG SDA Choir Platform', meta: 'Web Platform', run: () => openProjectCaseStudy('lg-choir') },
         { group: 'Case Studies', title: 'Case Study: Full-Stack Portfolio API', meta: 'Full-Stack', run: () => openProjectCaseStudy('portfolio-api') },
         { group: 'Case Studies', title: 'Case Study: Python Data Analysis Suite', meta: 'Python & Data', run: () => openProjectCaseStudy('python-analytics') },

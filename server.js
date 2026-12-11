@@ -60,6 +60,7 @@ const PUBLIC_FILES = new Map([
   ['/', 'index.html'],
   ['/index.html', 'index.html'],
   ['/admin', 'admin.html'],
+  ['/admin/', 'admin.html'],
   ['/admin.html', 'admin.html'],
   ['/admin.css', 'admin.css'],
   ['/admin.js', 'admin.js'],
