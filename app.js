@@ -176,6 +176,14 @@
     const projectModalBody = document.getElementById('projectModalBody');
     const projectModalFoot = document.getElementById('projectModalFoot');
 
+    const articleModal = document.getElementById('articleModal');
+    const articleModalMeta = document.getElementById('articleModalMeta');
+    const articleModalTitle = document.getElementById('articleModalTitle');
+    const articleModalBody = document.getElementById('articleModalBody');
+
+    const overdriveBanner = document.getElementById('overdriveBanner');
+    const exitOverdriveBtn = document.getElementById('exitOverdriveBtn');
+
     const commandModal = document.getElementById('commandModal');
     const cmdInput = document.getElementById('cmdInput');
     const cmdList = document.getElementById('cmdList');
@@ -708,18 +716,95 @@
     ---------------------------------------------------------------------- */
     const cliHistory = [];
     let cliHistoryIdx = -1;
+    const ARTICLES = {
+        'express-hardening': {
+            meta: 'BACKEND SECURITY · 3 MIN READ',
+            title: 'Hardening an Express Portfolio API for Production',
+            blocks: [
+                {
+                    type: 'p',
+                    text: 'When serving a portfolio directly from Node.js and Express, using express.static(__dirname) is one of the most common accidental security mistakes. It silently makes server.js, package.json, models/, and routes/ downloadable over HTTP.'
+                },
+                { type: 'h4', text: '1. Explicit Public File Allowlists' },
+                {
+                    type: 'p',
+                    text: 'Instead of exposing the repository root, this server maps only explicit public web assets (index.html, styles.css, app.js, sfx.js, manifest.webmanifest, sw.js) and serves /img with dotfiles denied.'
+                },
+                {
+                    type: 'code',
+                    text: "const PUBLIC_FILES = new Map([\n  ['/', 'index.html'],\n  ['/styles.css', 'styles.css'],\n  ['/app.js', 'app.js']\n]);"
+                },
+                { type: 'h4', text: '2. Strict CSP, Input Escaping & Zero-Dependency Auth' },
+                {
+                    type: 'p',
+                    text: 'Helmet enforces script-src \'self\' with zero inline scripts or styles. Contact form fields are length-validated and HTML-escaped before Nodemailer rendering to prevent HTML injection, and /admin authenticates with constant-time SHA-256 comparison and HMAC-SHA256 HttpOnly cookies.'
+                }
+            ]
+        },
+        'gx-web-audio': {
+            meta: 'AUDIO ENGINEERING · 3 MIN READ',
+            title: 'Synthesizing Opera GX UI Audio with Web Audio API',
+            blocks: [
+                {
+                    type: 'p',
+                    text: 'Shipping MP3 or WAV files for button clicks and keystrokes adds network overhead, decode latency, and repetitive robotic playback. With the browser-native Web Audio API, every UI sound can be synthesized in real time in under 6 KB of JavaScript.'
+                },
+                { type: 'h4', text: 'Why Mechanical Switches Sound Physical' },
+                {
+                    type: 'p',
+                    text: 'A plain oscillator sounds like a generic beep. Real tactile switches combine two acoustic layers: a 10–18ms bandpass-filtered white noise burst (the switch actuation click) plus a short pitch-dropping triangle wave (the keycap bottom-out thock).'
+                },
+                {
+                    type: 'code',
+                    text: 'const jitter = 0.94 + Math.random() * 0.12;\nplayNoiseBurst(t, 0.013, 3050 * jitter, 2.3, 0.17);\nplayTone({ type: "triangle", freqStart: 325 * jitter, freqEnd: 120, duration: 0.034 });'
+                },
+                { type: 'h4', text: 'Mixing & Browser Autoplay Respect' },
+                {
+                    type: 'p',
+                    text: 'Routing all voices through a DynamicsCompressorNode prevents clipping during fast typing, while deferring AudioContext initialization until the first pointerdown or keydown guarantees zero browser autoplay console warnings.'
+                }
+            ]
+        },
+        'asset-performance': {
+            meta: 'WEB PERFORMANCE · 2 MIN READ',
+            title: 'Cutting Portfolio Media Weight by Over 95%',
+            blocks: [
+                {
+                    type: 'p',
+                    text: 'Raw camera photos and unresized PNGs silently tank Largest Contentful Paint (LCP) on mobile networks. Before optimization, this portfolio shipped a 2.0 MB PNG renamed as .jpg for the hero portrait and an 8.3 MB camera photo as the browser favicon.'
+                },
+                { type: 'h4', text: 'Right-Sizing & Modern Codecs' },
+                {
+                    type: 'p',
+                    text: 'Resizing and transcoding via FFmpeg brought the hero portrait down to 95 KB (WebP with a 116 KB JPEG fallback inside <picture>), the navbar avatar to 3 KB, and the favicon to an 8 KB 64×64 PNG—a 95%+ reduction in transfer size.'
+                },
+                {
+                    type: 'code',
+                    text: '<picture>\n  <source srcset="img/portrait-hero.webp" type="image/webp">\n  <img src="img/portrait-hero.jpg" width="900" height="900" fetchpriority="high">\n</picture>'
+                },
+                { type: 'h4', text: 'Offline Resilience with a Service Worker' },
+                {
+                    type: 'p',
+                    text: 'Pairing lightweight assets with a network-first HTML / stale-while-revalidate asset Service Worker (sw.js) ensures instant repeat loads while keeping API and admin endpoints uncached.'
+                }
+            ]
+        }
+    };
+
     const CLI_COMMANDS = [
         'help',
         'whoami',
         'skills',
         'projects',
         'services',
+        'notes',
         'github',
         'contact',
         'time',
         'theme',
         'accent',
         'sfx',
+        'overdrive',
         'clear'
     ];
 
@@ -761,7 +846,7 @@
             case 'help':
                 appendCliLog(
                     cleaned,
-                    'Commands: whoami | skills | projects | services | github | time | contact | theme [dark|light] | accent [sky|crimson|emerald|gold] | sfx [on|off|gx|mechanical|minimal] | clear',
+                    'Commands: whoami | skills | projects | services | notes | github | time | contact | theme [dark|light] | accent [sky|crimson|emerald|gold] | sfx [on|off|gx|mechanical|minimal] | overdrive | clear',
                     true
                 );
                 break;
@@ -789,6 +874,23 @@
                     'Available for: Full-Stack Web Apps · Organizational Websites · Python Automation & Data Tooling. Run "contact" to get in touch.'
                 );
                 break;
+            case 'notes':
+                appendCliLog(
+                    cleaned,
+                    'Engineering Notes: 1) Express API Hardening · 2) Opera GX Web Audio Synthesis · 3) 95% Media Optimization — scrolling to #notes...',
+                    true
+                );
+                document.getElementById('notes')?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+                break;
+            case 'overdrive': {
+                const active = toggleOverdrive();
+                appendCliLog(
+                    cleaned,
+                    active ? 'GX OVERDRIVE ENGAGED — Crimson boost & synth audio active!' : 'GX Overdrive disengaged. Restored previous palette.',
+                    true
+                );
+                break;
+            }
             case 'github':
                 appendCliLog(cleaned, 'GitHub: https://github.com/dragosamuel · Repo: github.com/Drago-cod/Drago-Samuel-Portfolio');
                 break;
@@ -895,6 +997,7 @@
         if (!modal) return;
         setGxPopover(false, true);
         if (projectModal && modal !== projectModal) projectModal.hidden = true;
+        if (articleModal && modal !== articleModal) articleModal.hidden = true;
         if (commandModal && modal !== commandModal) commandModal.hidden = true;
 
         lastFocusedEl = document.activeElement;
@@ -907,7 +1010,7 @@
 
     function closeAllModals(silent) {
         let closedAny = false;
-        [projectModal, commandModal].forEach((modal) => {
+        [projectModal, articleModal, commandModal].forEach((modal) => {
             if (modal && !modal.hidden) {
                 modal.hidden = true;
                 closedAny = true;
@@ -920,6 +1023,103 @@
             lastFocusedEl = null;
         }
     }
+
+    function openArticle(articleId) {
+        const note = ARTICLES[articleId];
+        if (!note || !articleModal) return;
+
+        if (articleModalMeta) articleModalMeta.textContent = note.meta;
+        if (articleModalTitle) articleModalTitle.textContent = note.title;
+        if (articleModalBody) {
+            articleModalBody.replaceChildren();
+            note.blocks.forEach((blk) => {
+                if (blk.type === 'h4') {
+                    const h4 = document.createElement('h4');
+                    h4.textContent = blk.text;
+                    articleModalBody.appendChild(h4);
+                } else if (blk.type === 'code') {
+                    const pre = document.createElement('pre');
+                    pre.className = 'article-code';
+                    const code = document.createElement('code');
+                    code.textContent = blk.text;
+                    pre.appendChild(code);
+                    articleModalBody.appendChild(pre);
+                } else {
+                    const p = document.createElement('p');
+                    p.textContent = blk.text;
+                    articleModalBody.appendChild(p);
+                }
+            });
+        }
+
+        openModal(articleModal);
+    }
+
+    /* ----------------------------------------------------------------------
+       GX Overdrive Easter Egg (Konami Code / CLI / Command Palette)
+    ---------------------------------------------------------------------- */
+    let overdriveActive = false;
+    let preOverdriveState = null;
+
+    function setOverdrive(active) {
+        if (active === overdriveActive) return overdriveActive;
+        overdriveActive = active;
+
+        if (active) {
+            preOverdriveState = {
+                theme: html.getAttribute('data-theme') || 'dark',
+                accent: html.getAttribute('data-accent') || 'sky'
+            };
+            html.setAttribute('data-overdrive', 'on');
+            applyTheme('dark');
+            applyAccent('crimson', false);
+            const engine = sfx();
+            if (engine) {
+                if (!engine.isEnabled()) engine.setEnabled(true, true);
+                engine.setProfile('gx');
+                engine.overdrive();
+            }
+            if (overdriveBanner) overdriveBanner.hidden = false;
+            showToast('GX OVERDRIVE ENGAGED');
+        } else {
+            html.removeAttribute('data-overdrive');
+            if (preOverdriveState) {
+                applyTheme(preOverdriveState.theme);
+                applyAccent(preOverdriveState.accent, false);
+                preOverdriveState = null;
+            }
+            if (overdriveBanner) overdriveBanner.hidden = true;
+            sfx()?.modalClose();
+            showToast('GX Overdrive deactivated');
+        }
+        return overdriveActive;
+    }
+
+    function toggleOverdrive() {
+        return setOverdrive(!overdriveActive);
+    }
+
+    if (exitOverdriveBtn) {
+        exitOverdriveBtn.addEventListener('click', () => setOverdrive(false));
+    }
+
+    const KONAMI = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
+    let konamiIdx = 0;
+
+    document.addEventListener('keydown', (e) => {
+        const tag = e.target && e.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        const key = (e.key || '').toLowerCase();
+        if (key === KONAMI[konamiIdx]) {
+            konamiIdx += 1;
+            if (konamiIdx === KONAMI.length) {
+                konamiIdx = 0;
+                toggleOverdrive();
+            }
+        } else {
+            konamiIdx = key === KONAMI[0] ? 1 : 0;
+        }
+    });
 
     function buildCaseSection(headingText, bodyText) {
         const sec = document.createElement('div');
@@ -994,11 +1194,15 @@
         btn.addEventListener('click', () => openProjectCaseStudy(btn.dataset.openProject));
     });
 
+    document.querySelectorAll('[data-open-article]').forEach((btn) => {
+        btn.addEventListener('click', () => openArticle(btn.dataset.openArticle));
+    });
+
     document.querySelectorAll('[data-close-modal]').forEach((btn) => {
         btn.addEventListener('click', () => closeAllModals(false));
     });
 
-    [projectModal, commandModal].forEach((modal) => {
+    [projectModal, articleModal, commandModal].forEach((modal) => {
         if (!modal) return;
         modal.addEventListener('click', (e) => {
             if (e.target === modal) closeAllModals(false);
@@ -1050,6 +1254,9 @@
         { group: 'Case Studies', title: 'Case Study: Full-Stack Portfolio API', meta: 'Full-Stack', run: () => openProjectCaseStudy('portfolio-api') },
         { group: 'Case Studies', title: 'Case Study: Python Data Analysis Suite', meta: 'Python & Data', run: () => openProjectCaseStudy('python-analytics') },
         { group: 'Case Studies', title: 'Case Study: Responsive Web Archive', meta: 'Responsive UI', run: () => openProjectCaseStudy('web-archive') },
+        { group: 'Engineering Notes', title: 'Note: Hardening an Express Portfolio API', meta: '3 min read', run: () => openArticle('express-hardening') },
+        { group: 'Engineering Notes', title: 'Note: Synthesizing Opera GX Web Audio', meta: '3 min read', run: () => openArticle('gx-web-audio') },
+        { group: 'Engineering Notes', title: 'Note: Cutting Media Weight by 95%', meta: '2 min read', run: () => openArticle('asset-performance') },
         {
             group: 'Appearance & GX Audio',
             title: 'Toggle Dark / Light Theme',
@@ -1074,6 +1281,15 @@
                 closeAllModals(true);
                 const on = sfx()?.toggle();
                 showToast(on ? 'GX Sound Effects: On' : 'GX Sound Effects: Muted');
+            }
+        },
+        {
+            group: 'Appearance & GX Audio',
+            title: 'Toggle GX Overdrive Mode',
+            meta: 'Easter Egg',
+            run: () => {
+                closeAllModals(true);
+                toggleOverdrive();
             }
         },
         { group: 'Actions', title: 'Copy Email Address', meta: CONFIG.email, run: () => { closeAllModals(true); copyEmailToClipboard(CONFIG.email); } },
@@ -1392,6 +1608,15 @@
                 .catch(() => {});
         }
     })();
+
+    /* ----------------------------------------------------------------------
+       PWA Offline Service Worker Registration
+    ---------------------------------------------------------------------- */
+    if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+    }
 
     /* ----------------------------------------------------------------------
        Footer Year

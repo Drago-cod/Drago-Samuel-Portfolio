@@ -3117,6 +3117,202 @@ a.contact-method-value:hover {
 }
 
 /* ==========================================================================
+   Engineering Notes & Reader Modal
+   ========================================================================== */
+.notes-panel {
+    margin-top: 44px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+}
+
+.notes-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.notes-title {
+    font-size: 1.35rem;
+}
+
+.notes-hint {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+}
+
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.note-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.note-card:hover {
+    border-color: var(--border-accent);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.note-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+}
+
+.note-topic {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+}
+
+.note-read-time {
+    color: var(--text-muted);
+}
+
+.note-card h4 {
+    font-size: 1.06rem;
+    line-height: 1.32;
+}
+
+.note-card p {
+    font-size: 0.89rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    flex: 1;
+}
+
+.note-btn {
+    align-self: flex-start;
+    margin-top: 4px;
+}
+
+.modal-article {
+    max-width: 740px;
+}
+
+.article-body {
+    gap: 16px;
+}
+
+.article-body p {
+    font-size: 0.96rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+}
+
+.article-body h4 {
+    font-size: 1.04rem;
+    color: var(--text);
+    margin-top: 6px;
+}
+
+.article-code {
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    background: #0d111a;
+    border: 1px solid var(--border-strong);
+    color: #e2e8f0;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.65;
+    overflow-x: auto;
+}
+
+/* ==========================================================================
+   GX Overdrive Easter Egg Mode
+   ========================================================================== */
+html[data-overdrive="on"] .ambient-grid {
+    background-image:
+        linear-gradient(to right, rgba(255, 46, 99, 0.085) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 46, 99, 0.085) 1px, transparent 1px);
+}
+
+html[data-overdrive="on"] .site-header {
+    border-bottom-color: rgba(255, 46, 99, 0.45);
+    box-shadow: 0 4px 28px rgba(255, 46, 99, 0.16);
+}
+
+html[data-overdrive="on"] .scroll-progress {
+    height: 3px;
+    box-shadow: 0 0 12px var(--accent);
+}
+
+.overdrive-pill {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 2500;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    background: #12080d;
+    border: 1px solid rgba(255, 46, 99, 0.55);
+    color: #ffd5e0;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    box-shadow: 0 8px 28px rgba(255, 46, 99, 0.28);
+}
+
+.overdrive-pill[hidden] {
+    display: none;
+}
+
+.overdrive-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff2e63;
+    box-shadow: 0 0 10px #ff2e63;
+}
+
+.overdrive-exit {
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 46, 99, 0.2);
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+}
+
+.overdrive-exit:hover {
+    background: #ff2e63;
+}
+
+@media (max-width: 1024px) {
+    .notes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .notes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .overdrive-pill {
+        left: 14px;
+        bottom: 14px;
+    }
+}
+
+/* ==========================================================================
    Reduced Motion
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {

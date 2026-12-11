@@ -2,19 +2,9 @@ const express = require('express');
 const mongoose = require('mongoose');
 const nodemailer = require('nodemailer');
 const Contact = require('../models/Contact');
+const { escapeHtml, validateContactPayload } = require('../lib/security');
 
 const router = express.Router();
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-function escapeHtml(value) {
-  return String(value)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
 
 const transporter =
   process.env.EMAIL_USER && process.env.EMAIL_PASS
@@ -33,55 +23,23 @@ router.get('/health', (req, res) => {
 
 router.post('/', async (req, res) => {
   try {
-    const { name, email, subject, message, website } = req.body || {};
+    const check = validateContactPayload(req.body);
 
-    // Honeypot spam filter
-    if (typeof website === 'string' && website.trim().length > 0) {
+    if (check.honeypot) {
       return res.status(201).json({
         success: true,
         message: 'Message sent successfully!',
       });
     }
 
-    const cleanName = typeof name === 'string' ? name.trim() : '';
-    const cleanEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
-    const cleanSubject = typeof subject === 'string' ? subject.trim() : '';
-    const cleanMessage = typeof message === 'string' ? message.trim() : '';
-
-    if (!cleanName || !cleanEmail || !cleanSubject || !cleanMessage) {
+    if (!check.valid) {
       return res.status(400).json({
         success: false,
-        message: 'All fields are required.',
+        message: check.error,
       });
     }
 
-    if (cleanName.length < 2 || cleanName.length > 100) {
-      return res.status(400).json({
-        success: false,
-        message: 'Name must be between 2 and 100 characters.',
-      });
-    }
-
-    if (!EMAIL_REGEX.test(cleanEmail) || cleanEmail.length > 150) {
-      return res.status(400).json({
-        success: false,
-        message: 'Please provide a valid email address.',
-      });
-    }
-
-    if (cleanSubject.length < 3 || cleanSubject.length > 160) {
-      return res.status(400).json({
-        success: false,
-        message: 'Subject must be between 3 and 160 characters.',
-      });
-    }
-
-    if (cleanMessage.length < 10 || cleanMessage.length > 2000) {
-      return res.status(400).json({
-        success: false,
-        message: 'Message must be between 10 and 2000 characters.',
-      });
-    }
+    const { name: cleanName, email: cleanEmail, subject: cleanSubject, message: cleanMessage } = check.data;
 
     let persisted = false;
     let emailed = false;

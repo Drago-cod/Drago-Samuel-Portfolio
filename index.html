@@ -1159,15 +1159,72 @@
                                 <button type="button" class="cli-chip" data-cli-cmd="projects">projects</button>
                                 <button type="button" class="cli-chip" data-cli-cmd="time">time</button>
                                 <button type="button" class="cli-chip" data-cli-cmd="accent">accent</button>
+                                <button type="button" class="cli-chip" data-cli-cmd="notes">notes</button>
+                                <button type="button" class="cli-chip" data-cli-cmd="overdrive">overdrive</button>
                                 <button type="button" class="cli-chip" data-cli-cmd="clear">clear</button>
                             </div>
                             <form class="cli-form" id="cliForm" autocomplete="off">
                                 <label for="cliInput" class="cli-prompt">drago@sammiepro:~$</label>
                                 <input type="text" id="cliInput" class="cli-input"
-                                    placeholder="Try: help, skills, projects, accent crimson, contact..."
+                                    placeholder="Try: help, skills, notes, overdrive, accent crimson..."
                                     aria-label="Terminal command input">
                             </form>
                         </div>
+                    </div>
+                </div>
+
+                <!-- Engineering Notes / Technical Writing -->
+                <div class="notes-panel reveal" id="notes">
+                    <div class="notes-head">
+                        <div>
+                            <span class="card-eyebrow">ENGINEERING NOTES</span>
+                            <h3 class="notes-title">Technical write-ups &amp; architecture decisions</h3>
+                        </div>
+                        <span class="notes-hint">Click any note to read</span>
+                    </div>
+
+                    <div class="notes-grid">
+                        <article class="card note-card">
+                            <div class="note-meta">
+                                <span class="note-topic">Backend Security</span>
+                                <span class="note-read-time">3 min read</span>
+                            </div>
+                            <h4>Hardening an Express Portfolio API for Production</h4>
+                            <p>Replacing wildcard static serving with explicit allowlists, strict CSP, HTML-escaped email
+                                notifications, and zero-dependency HMAC admin sessions.</p>
+                            <button type="button" class="btn btn-ghost btn-sm note-btn" data-open-article="express-hardening">
+                                <span>Read Note</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </button>
+                        </article>
+
+                        <article class="card note-card">
+                            <div class="note-meta">
+                                <span class="note-topic">Audio Engineering</span>
+                                <span class="note-read-time">3 min read</span>
+                            </div>
+                            <h4>Synthesizing Opera GX UI Audio with Web Audio API</h4>
+                            <p>Designing tactile mechanical keystrokes, filtered noise clicks, and multi-profile cyber
+                                chimes in pure JavaScript with zero MP3 payloads.</p>
+                            <button type="button" class="btn btn-ghost btn-sm note-btn" data-open-article="gx-web-audio">
+                                <span>Read Note</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </button>
+                        </article>
+
+                        <article class="card note-card">
+                            <div class="note-meta">
+                                <span class="note-topic">Web Performance</span>
+                                <span class="note-read-time">2 min read</span>
+                            </div>
+                            <h4>Cutting Portfolio Media Weight by Over 95%</h4>
+                            <p>Eliminating multi-megabyte favicons and framework bloat using WebP conversions,
+                                responsive &lt;picture&gt; fallbacks, and offline Service Worker caching.</p>
+                            <button type="button" class="btn btn-ghost btn-sm note-btn" data-open-article="asset-performance">
+                                <span>Read Note</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </button>
+                        </article>
                     </div>
                 </div>
             </div>
@@ -1412,6 +1469,34 @@
                 <span><kbd>Ctrl K</kbd> Toggle</span>
             </div>
         </div>
+    </div>
+
+    <!-- Engineering Note Reader Modal -->
+    <div class="modal-backdrop" id="articleModal" role="dialog" aria-modal="true" aria-labelledby="articleModalTitle"
+        hidden>
+        <div class="modal-dialog modal-article">
+            <div class="modal-head">
+                <div>
+                    <span class="modal-eyebrow" id="articleModalMeta">ENGINEERING NOTE</span>
+                    <h3 class="modal-title" id="articleModalTitle">Article Title</h3>
+                </div>
+                <button type="button" class="icon-btn modal-close" data-close-modal aria-label="Close article">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body article-body" id="articleModalBody"></div>
+        </div>
+    </div>
+
+    <!-- GX Overdrive Active Indicator -->
+    <div class="overdrive-pill" id="overdriveBanner" role="status" hidden>
+        <span class="overdrive-dot" aria-hidden="true"></span>
+        <span>GX OVERDRIVE ACTIVE</span>
+        <button type="button" class="overdrive-exit" id="exitOverdriveBtn">Exit</button>
     </div>
 
     <!-- Toast Notification -->

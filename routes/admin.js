@@ -4,6 +4,12 @@ const mongoose = require('mongoose');
 const rateLimit = require('express-rate-limit');
 const Contact = require('../models/Contact');
 const Visitor = require('../models/Visitor');
+const {
+  timingSafePasswordMatch,
+  signSessionToken,
+  verifySessionToken,
+  parseCookies,
+} = require('../lib/security');
 
 const router = express.Router();
 
@@ -22,55 +28,6 @@ const loginLimiter = rateLimit({
     message: 'Too many login attempts. Please wait 15 minutes before retrying.',
   },
 });
-
-function sha256Buffer(text) {
-  return crypto.createHash('sha256').update(String(text)).digest();
-}
-
-function timingSafePasswordMatch(input, expected) {
-  const a = sha256Buffer(input);
-  const b = sha256Buffer(expected);
-  return crypto.timingSafeEqual(a, b);
-}
-
-function signSessionToken(payloadObj) {
-  const encoded = Buffer.from(JSON.stringify(payloadObj)).toString('base64url');
-  const sig = crypto.createHmac('sha256', SESSION_SECRET).update(encoded).digest('base64url');
-  return `${encoded}.${sig}`;
-}
-
-function verifySessionToken(token) {
-  if (!token || typeof token !== 'string' || !token.includes('.')) return null;
-  const parts = token.split('.');
-  if (parts.length !== 2) return null;
-  const [encoded, sig] = parts;
-  const expectedSig = crypto.createHmac('sha256', SESSION_SECRET).update(encoded).digest('base64url');
-  const sigBuf = Buffer.from(sig);
-  const expBuf = Buffer.from(expectedSig);
-  if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
-    return null;
-  }
-  try {
-    const data = JSON.parse(Buffer.from(encoded, 'base64url').toString('utf8'));
-    if (!data || typeof data.exp !== 'number' || data.exp < Date.now()) return null;
-    return data;
-  } catch (e) {
-    return null;
-  }
-}
-
-function parseCookies(req) {
-  const header = req.headers.cookie || '';
-  const result = {};
-  header.split(';').forEach((part) => {
-    const idx = part.indexOf('=');
-    if (idx === -1) return;
-    const key = part.slice(0, idx).trim();
-    const val = part.slice(idx + 1).trim();
-    if (key) result[key] = decodeURIComponent(val);
-  });
-  return result;
-}
 
 function setSessionCookie(res, token) {
   const attrs = [
@@ -91,8 +48,8 @@ function clearSessionCookie(res) {
 }
 
 function requireAdmin(req, res, next) {
-  const cookies = parseCookies(req);
-  const session = verifySessionToken(cookies[COOKIE_NAME]);
+  const cookies = parseCookies(req.headers.cookie);
+  const session = verifySessionToken(cookies[COOKIE_NAME], SESSION_SECRET);
   if (!session) {
     return res.status(401).json({ success: false, message: 'Authentication required.' });
   }
@@ -102,8 +59,8 @@ function requireAdmin(req, res, next) {
 
 router.get('/session', (req, res) => {
   const configured = Boolean(process.env.ADMIN_PASSWORD && process.env.ADMIN_PASSWORD.trim().length > 0);
-  const cookies = parseCookies(req);
-  const session = verifySessionToken(cookies[COOKIE_NAME]);
+  const cookies = parseCookies(req.headers.cookie);
+  const session = verifySessionToken(cookies[COOKIE_NAME], SESSION_SECRET);
   res.json({
     success: true,
     configured,
@@ -129,11 +86,14 @@ router.post('/login', loginLimiter, (req, res) => {
     });
   }
 
-  const token = signSessionToken({
-    role: 'admin',
-    iat: Date.now(),
-    exp: Date.now() + SESSION_TTL_MS,
-  });
+  const token = signSessionToken(
+    {
+      role: 'admin',
+      iat: Date.now(),
+      exp: Date.now() + SESSION_TTL_MS,
+    },
+    SESSION_SECRET
+  );
   setSessionCookie(res, token);
 
   return res.json({ success: true, message: 'Signed in successfully.' });

@@ -7,7 +7,7 @@
     const VALID_PROFILES = { gx: true, mechanical: true, minimal: true };
 
     const HOVER_SELECTORS =
-        'a.btn, button.btn, .nav-link, .mobile-nav-link, .filter-tab, .quick-link, .social-pill, .social-icon-btn, .icon-btn, .copy-chip, .project-card, .service-card, .repo-card, .cmd-item, .accent-swatch, .profile-pill, .cli-chip';
+        'a.btn, button.btn, .nav-link, .mobile-nav-link, .filter-tab, .quick-link, .social-pill, .social-icon-btn, .icon-btn, .copy-chip, .project-card, .service-card, .repo-card, .note-card, .cmd-item, .accent-swatch, .profile-pill, .cli-chip';
     const CLICK_SELECTORS =
         'a.btn, button.btn, .nav-link, .mobile-nav-link, .quick-link, .social-pill, .social-icon-btn, .copy-chip, .footer-links a, .brand';
 
@@ -591,6 +591,18 @@
                 gain: 0.13,
                 filterFreq: 460
             });
+        },
+
+        // GX Overdrive Easter Egg power-up synth fanfare
+        overdrive() {
+            if (!isReady(true)) return;
+            const t = ctx.currentTime;
+            playNoiseBurst(t, 0.14, 2200, 1.0, 0.09, 'bandpass');
+            playTone({ startTime: t, type: 'sawtooth', freqStart: 110, freqEnd: 220, duration: 0.24, gain: 0.08, filterFreq: 640 });
+            playTone({ startTime: t, type: 'triangle', freqStart: 329.63, freqEnd: 329.63, duration: 0.12, gain: 0.11 });
+            playTone({ startTime: t + 0.065, type: 'triangle', freqStart: 440, freqEnd: 440, duration: 0.12, gain: 0.12 });
+            playTone({ startTime: t + 0.13, type: 'sine', freqStart: 659.25, freqEnd: 659.25, duration: 0.16, gain: 0.13 });
+            playTone({ startTime: t + 0.195, type: 'sine', freqStart: 880, freqEnd: 987.77, duration: 0.28, gain: 0.14 });
         }
     };
 
@@ -626,6 +638,7 @@
             target.id === 'themeToggle' ||
             target.id === 'cmdTrigger' ||
             target.hasAttribute('data-open-project') ||
+            target.hasAttribute('data-open-article') ||
             target.hasAttribute('data-close-modal') ||
             target.hasAttribute('data-copy-email') ||
             target.hasAttribute('data-service-inquiry') ||

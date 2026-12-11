@@ -31,6 +31,7 @@ app.use(
         imgSrc: ["'self'", 'data:'],
         fontSrc: ["'self'", 'data:', 'https://fonts.gstatic.com'],
         connectSrc: ["'self'", 'https://formsubmit.co', 'https://api.github.com'],
+        workerSrc: ["'self'"],
         objectSrc: ["'none'"],
         baseUri: ["'self'"],
         formAction: ["'self'", 'https://formsubmit.co'],
@@ -65,6 +66,7 @@ const PUBLIC_FILES = new Map([
   ['/styles.css', 'styles.css'],
   ['/sfx.js', 'sfx.js'],
   ['/app.js', 'app.js'],
+  ['/sw.js', 'sw.js'],
   ['/theme-init.js', 'theme-init.js'],
   ['/manifest.webmanifest', 'manifest.webmanifest'],
   ['/robots.txt', 'robots.txt'],
@@ -72,6 +74,9 @@ const PUBLIC_FILES = new Map([
 
 PUBLIC_FILES.forEach((filename, routePath) => {
   app.get(routePath, (req, res) => {
+    if (routePath === '/sw.js') {
+      res.setHeader('Cache-Control', 'no-cache');
+    }
     res.sendFile(path.join(__dirname, filename));
   });
 });
