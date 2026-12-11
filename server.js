@@ -11,58 +11,106 @@ const visitorRouter = require('./routes/visitor');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const isProduction = process.env.NODE_ENV === 'production';
 
-// Middleware
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+// Trust reverse proxy headers (Render, Railway, Nginx, etc.)
+app.set('trust proxy', 1);
+
+// Core middleware
+app.use(express.json({ limit: '16kb' }));
+app.use(express.urlencoded({ extended: true, limit: '16kb' }));
 app.use(cors());
 app.use(
   helmet({
     contentSecurityPolicy: {
       directives: {
         defaultSrc: ["'self'"],
-        scriptSrc: ["'self'", "'unsafe-inline'", "https://cdn.jsdelivr.net", "https://unpkg.com"],
-        styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdn.jsdelivr.net", "https://cdnjs.cloudflare.com", "https://unpkg.com"],
-        imgSrc: ["'self'", "data:", "https:", "http:"],
-        fontSrc: ["'self'", "data:", "https://fonts.gstatic.com", "https://cdnjs.cloudflare.com"],
-        connectSrc: ["'self'", "https://formsubmit.co"],
+        scriptSrc: ["'self'"],
+        styleSrc: ["'self'", 'https://fonts.googleapis.com'],
+        imgSrc: ["'self'", 'data:'],
+        fontSrc: ["'self'", 'data:', 'https://fonts.gstatic.com'],
+        connectSrc: ["'self'", 'https://formsubmit.co'],
         objectSrc: ["'none'"],
-        upgradeInsecureRequests: [],
+        baseUri: ["'self'"],
+        formAction: ["'self'", 'https://formsubmit.co'],
+        frameAncestors: ["'none'"],
+        upgradeInsecureRequests: isProduction ? [] : null,
       },
     },
   })
 );
 
-// Rate limiting
-const limiter = rateLimit({
+// Rate limiting for API endpoints
+const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 50,
   standardHeaders: true,
   legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Too many requests. Please try again in a few minutes.',
+  },
 });
-app.use('/api', limiter);
+app.use('/api', apiLimiter);
 
-// Serve project root so index.html loads correctly when the app starts
-app.use(express.static(__dirname));
-app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
+// Explicitly serve only public frontend assets (prevents exposing server.js, models/, routes/, package.json)
+const PUBLIC_FILES = new Map([
+  ['/', 'index.html'],
+  ['/index.html', 'index.html'],
+  ['/styles.css', 'styles.css'],
+  ['/app.js', 'app.js'],
+  ['/theme-init.js', 'theme-init.js'],
+  ['/manifest.webmanifest', 'manifest.webmanifest'],
+  ['/robots.txt', 'robots.txt'],
+]);
+
+PUBLIC_FILES.forEach((filename, routePath) => {
+  app.get(routePath, (req, res) => {
+    res.sendFile(path.join(__dirname, filename));
+  });
 });
 
-// Routes
+app.use(
+  '/img',
+  express.static(path.join(__dirname, 'img'), {
+    maxAge: isProduction ? '7d' : 0,
+    dotfiles: 'deny',
+  })
+);
+
+// API Routes
+app.get('/api/health', (req, res) => {
+  res.json({
+    success: true,
+    status: 'ok',
+    database: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
+  });
+});
 app.use('/api/contact', contactRouter);
 app.use('/api/visitor', visitorRouter);
 
+// API 404 handler
+app.use('/api', (req, res) => {
+  res.status(404).json({
+    success: false,
+    message: 'API endpoint not found.',
+  });
+});
+
 // MongoDB Connection
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/portfolio')
+mongoose
+  .connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/portfolio', {
+    serverSelectionTimeoutMS: 5000,
+  })
   .then(() => console.log('Connected to MongoDB'))
-  .catch((err) => console.error('MongoDB connection error:', err));
+  .catch((err) => console.error('MongoDB connection error:', err.message));
 
 // Error handling middleware
 app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(500).json({
     success: false,
-    message: 'Something went wrong!'
+    message: 'Something went wrong!',
   });
 });
 

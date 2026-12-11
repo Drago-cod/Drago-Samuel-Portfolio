@@ -1,0 +1,16 @@
+{
+  "name": "Drago Samuel Jared — Software Engineer Portfolio",
+  "short_name": "Drago Samuel",
+  "description": "Portfolio of Drago Samuel Jared, Full-Stack Software Engineer and B.Sc. Software Engineering candidate at Bugema University.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090b0f",
+  "theme_color": "#090b0f",
+  "icons": [
+    {
+      "src": "img/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    }
+  ]
+}

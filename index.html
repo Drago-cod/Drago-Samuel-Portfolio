@@ -1,712 +1,1336 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Drago Samuel Jared | Professional Portfolio</title>
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="img/saam.png">
-    <!-- Google Fonts -->
+    <title>Drago Samuel Jared — Software Engineer &amp; Full-Stack Developer</title>
+    <meta name="description"
+        content="Portfolio of Drago Samuel Jared (Sammiepro) — Full-Stack Software Engineer &amp; B.Sc. Software Engineering candidate at Bugema University building fast, accessible web applications, APIs, and Python data tools.">
+    <meta name="author" content="Drago Samuel Jared">
+    <meta name="theme-color" content="#090b0f">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Drago Samuel Jared — Software Engineer &amp; Full-Stack Developer">
+    <meta property="og:description"
+        content="Full-Stack Software Engineer crafting responsive web applications, resilient Node.js &amp; PHP backends, and Python data tools.">
+    <meta property="og:image" content="img/portrait-hero.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Drago Samuel Jared — Software Engineer">
+    <meta name="twitter:description"
+        content="Full-Stack Software Engineer &amp; B.Sc. Software Engineering candidate at Bugema University.">
+
+    <!-- Favicon & Manifest -->
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="apple-touch-icon" href="img/favicon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+
+    <!-- Prevent Theme Flash -->
+    <script src="theme-init.js"></script>
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
         rel="stylesheet">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- AOS Animation -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <!-- Fancybox CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
-    <!-- Custom CSS -->
+
+    <!-- Stylesheet -->
     <link rel="stylesheet" href="styles.css">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Drago Samuel Jared",
+        "alternateName": "Sammiepro",
+        "jobTitle": "Software Engineer & Full-Stack Web Developer",
+        "email": "mailto:dragosamuel9@gmail.com",
+        "telephone": "+256761365727",
+        "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Bugema University"
+        },
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Kampala",
+            "addressCountry": "UG"
+        },
+        "sameAs": [
+            "https://github.com/dragosamuel",
+            "https://www.linkedin.com/in/drago-samuel-4150a8237/",
+            "https://www.instagram.com/dragosamueljared/"
+        ]
+    }
+    </script>
 </head>
 
-<body class="dark-theme">
-    <!-- Cursor Glow -->
-    <div id="cursor-glow"></div>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- Dynamic Background Elements -->
-    <div class="bg-orb orb-1"></div>
-    <div class="bg-orb orb-2"></div>
+    <!-- Reading / Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Subtle Architectural Background -->
+    <div class="ambient-canvas" aria-hidden="true">
+        <div class="ambient-grid"></div>
+        <div class="ambient-glow ambient-glow-primary"></div>
+        <div class="ambient-glow ambient-glow-secondary"></div>
+    </div>
 
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg fixed-top glass-nav">
-        <div class="container">
-            <a class="navbar-brand d-flex align-items-center" href="#home">
-                <img src="img/sam.jpg" alt="Logo" width="40" height="40" class="rounded-circle me-2 brand-img">
-                <span class="brand-text">Sammiepro</span>
+    <header class="site-header" id="siteHeader">
+        <div class="container nav-inner">
+            <a href="#home" class="brand" aria-label="Drago Samuel Jared — Home">
+                <span class="brand-avatar-wrap">
+                    <img src="img/avatar.webp" alt="Drago Samuel Jared" width="36" height="36" class="brand-avatar">
+                </span>
+                <span class="brand-copy">
+                    <span class="brand-name">Drago Samuel</span>
+                    <span class="brand-handle">sammiepro</span>
+                </span>
             </a>
-            <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse"
-                data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto align-items-center">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#about">About</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#skills">Skills</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#projects">Projects</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#gallery">Gallery</a>
-                    </li>
-                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
-                        <a class="btn btn-gradient rounded-pill px-4" href="#contact">Contact Me</a>
-                    </li>
-                </ul>
+
+            <nav class="nav-desktop" aria-label="Primary navigation">
+                <a href="#about" class="nav-link" data-nav="about">About</a>
+                <a href="#skills" class="nav-link" data-nav="skills">Skills</a>
+                <a href="#projects" class="nav-link" data-nav="projects">Projects</a>
+                <a href="#journey" class="nav-link" data-nav="journey">Journey</a>
+                <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle color theme"
+                    title="Switch theme">
+                    <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path
+                            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
+                        </path>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                </button>
+
+                <button type="button" class="btn btn-ghost btn-sm nav-resume-btn" data-open-resume>
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                    </svg>
+                    <span>Resume</span>
+                </button>
+
+                <a href="#contact" class="btn btn-primary btn-sm nav-cta">Let's Talk</a>
+
+                <button type="button" class="icon-btn nav-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu"
+                    aria-expanded="false" aria-controls="mobileDrawer">
+                    <svg class="icon-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="4" y1="7" x2="20" y2="7"></line>
+                        <line x1="4" y1="12" x2="20" y2="12"></line>
+                        <line x1="4" y1="17" x2="20" y2="17"></line>
+                    </svg>
+                    <svg class="icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
             </div>
         </div>
-    </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero-section d-flex align-items-center min-vh-100">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-7 text-center text-lg-start" data-aos="fade-right">
-                    <span class="greeting-badge mb-3 d-inline-block">👋 Hello, I'm</span>
-                    <h1 class="display-2 fw-bold mb-3 gradient-text">Drago Samuel Jared</h1>
-                    <h2 class="h3 fw-light mb-4 text-glow">Software Developer & Designer</h2>
-                    <p class="lead mb-5 text-muted-light">
-                        I craft visually stunning, responsive, and robust web applications. Passionate about turning
-                        complex problems into beautiful, intuitive interfaces.
+        <!-- Mobile Drawer -->
+        <div class="mobile-drawer" id="mobileDrawer" hidden>
+            <nav class="mobile-nav" aria-label="Mobile navigation">
+                <a href="#about" class="mobile-nav-link"><span>01</span> About</a>
+                <a href="#skills" class="mobile-nav-link"><span>02</span> Skills &amp; Stack</a>
+                <a href="#projects" class="mobile-nav-link"><span>03</span> Selected Work</a>
+                <a href="#journey" class="mobile-nav-link"><span>04</span> Journey &amp; Process</a>
+                <a href="#contact" class="mobile-nav-link"><span>05</span> Contact</a>
+                <div class="mobile-drawer-actions">
+                    <button type="button" class="btn btn-secondary btn-full" data-open-resume>View Resume / CV</button>
+                    <a href="#contact" class="btn btn-primary btn-full">Start a Conversation</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content reveal">
+                    <div class="status-pill">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span>Available for Software Engineering Roles &amp; Freelance Projects</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        Drago Samuel Jared
+                        <span class="hero-subtitle">Software Engineer &amp; Full-Stack Web Developer.</span>
+                    </h1>
+
+                    <p class="hero-lead">
+                        I design and engineer fast, accessible web applications, resilient Node.js &amp; PHP backends,
+                        and practical Python data workflows — turning complex requirements into crisp, reliable digital
+                        products.
                     </p>
-                    <div class="d-flex justify-content-center justify-content-lg-start gap-3">
-                        <a href="#projects" class="btn btn-gradient btn-lg rounded-pill px-5 shadow-glow">
-                            View My Work
+
+                    <div class="hero-cta-group">
+                        <a href="#projects" class="btn btn-primary btn-lg">
+                            <span>Explore Selected Work</span>
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
                         </a>
-                        <a href="https://github.com/dragosamuel" target="_blank"
-                            class="btn btn-glass btn-lg rounded-pill px-4">
-                            <i class="fab fa-github me-2"></i>GitHub
+                        <button type="button" class="btn btn-secondary btn-lg" data-open-resume>
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                            </svg>
+                            <span>View Resume</span>
+                        </button>
+                    </div>
+
+                    <div class="hero-quick-links">
+                        <a href="https://github.com/dragosamuel" target="_blank" rel="noopener noreferrer"
+                            class="quick-link" aria-label="GitHub profile">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z" />
+                            </svg>
+                            <span>GitHub</span>
                         </a>
+                        <a href="https://www.linkedin.com/in/drago-samuel-4150a8237/" target="_blank"
+                            rel="noopener noreferrer" class="quick-link" aria-label="LinkedIn profile">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                            </svg>
+                            <span>LinkedIn</span>
+                        </a>
+                        <button type="button" class="quick-link copy-email-btn" data-copy-email="dragosamuel9@gmail.com"
+                            aria-label="Copy email address">
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                            </svg>
+                            <span>dragosamuel9@gmail.com</span>
+                        </button>
                     </div>
                 </div>
-                <!-- Optional: Illustration or Abstract representation -->
-                <div class="col-lg-5 d-none d-lg-block" data-aos="fade-left" data-aos-delay="200">
-                    <div class="hero-image-wrapper">
-                        <div class="blob-shape">
-                            <img src="img/sam.jpg" alt="Samuel Jared" class="hero-img img-fluid">
+
+                <!-- Editorial Studio Portrait Frame -->
+                <div class="hero-visual reveal reveal-delay-1">
+                    <div class="portrait-card">
+                        <div class="portrait-header">
+                            <span class="portrait-tag">BUGEMA UNIV · B.SC. BSE</span>
+                            <span class="portrait-tag portrait-tag-accent">EAT · UTC+3</span>
                         </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="py-5 my-5">
-        <div class="container">
-            <div class="section-header text-center mb-5" data-aos="fade-up">
-                <h2 class="display-5 fw-bold gradient-text">About Me</h2>
-                <div class="header-line"></div>
-            </div>
-            <div class="row align-items-center bg-glass p-4 p-md-5 rounded-4" data-aos="fade-up" data-aos-delay="100">
-                <div class="col-md-5 mb-4 mb-md-0 text-center">
-                    <div class="about-img-container">
-                        <img src="img/saam.png" alt="Alternate Photo" class="img-fluid rounded-4 shadow-lg about-img">
-                    </div>
-                </div>
-                <div class="col-md-7 ps-md-5">
-                    <h3 class="h4 mb-4 text-white">Passionate about Code & Design</h3>
-                    <p class="text-muted-light mb-4">
-                        I am currently a student pursuing a Bachelor of Software Engineering at Bugema University. My
-                        journey in tech has been driven by an insatiable curiosity for how things work and a desire to
-                        build solutions that make a difference.
-                    </p>
-                    <p class="text-muted-light mb-4">
-                        Whether it's writing clean, efficient backend logic or crafting pixel-perfect, interactive
-                        frontend experiences, I strive for excellence in every line of code.
-                    </p>
-
-                    <h4 class="h5 mt-4 mb-3 text-white">Let's Connect</h4>
-                    <div class="d-flex flex-wrap gap-4 contact-details mb-4">
-                        <div class="d-flex align-items-center">
-                            <div class="icon-box me-3"><i class="fas fa-envelope text-gradient"></i></div>
+                        <div class="portrait-frame">
+                            <picture>
+                                <source srcset="img/portrait-hero.webp" type="image/webp">
+                                <img src="img/portrait-hero.jpg" alt="Portrait of Drago Samuel Jared" width="900"
+                                    height="900" class="portrait-img" fetchpriority="high">
+                            </picture>
+                        </div>
+                        <div class="portrait-footer">
                             <div>
-                                <small class="text-muted-light d-block">Email</small>
-                                <a href="mailto:dragosamuel9@gmail.com"
-                                    class="text-white text-decoration-none hover-gradient">dragosamuel9@gmail.com</a>
+                                <span class="portrait-meta-label">Primary Stack</span>
+                                <span class="portrait-meta-value">JS · Node.js · Python · PHP</span>
                             </div>
-                        </div>
-                        <div class="d-flex align-items-center">
-                            <div class="icon-box me-3"><i class="fas fa-phone text-gradient"></i></div>
-                            <div>
-                                <small class="text-muted-light d-block">Phone</small>
-                                <a href="tel:+256761365727" class="text-white text-decoration-none hover-gradient">+256
-                                    761 365 727</a>
-                            </div>
-                        </div>
-                        <div class="d-flex align-items-center">
-                            <div class="icon-box me-3"><i class="fas fa-map-marker-alt text-gradient"></i></div>
-                            <div>
-                                <small class="text-muted-light d-block">Location</small>
-                                <span class="text-white">Bugema University, Uganda</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="social-links d-flex gap-3">
-                        <a href="https://wa.me/256761365727" target="_blank" class="social-glass" title="WhatsApp"><i
-                                class="fab fa-whatsapp"></i></a>
-                        <a href="https://www.facebook.com/profile.php?id=100069460840908&sk=about" target="_blank"
-                            class="social-glass" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="https://www.instagram.com/dragosamueljared/" target="_blank" class="social-glass"
-                            title="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="https://www.linkedin.com/in/your-linkedin-profile" target="_blank" class="social-glass"
-                            title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="py-5 my-5">
-        <div class="container">
-            <div class="section-header text-center mb-5" data-aos="fade-up">
-                <h2 class="display-5 fw-bold gradient-text">Skills & Expertise</h2>
-                <div class="header-line"></div>
-                <p class="text-muted-light mt-3">The tools I use to bring ideas to life</p>
-            </div>
-
-            <div class="row g-4">
-                <div class="col-12" data-aos="fade-up">
-                    <div class="d-grid gap-4 grid-cols-3">
-                        <!-- Skill Card 1 -->
-                        <div class="skill-card bg-glass p-4 rounded-4 d-flex gap-3 align-items-start">
-                            <div class="skill-icon p-3 rounded-3">
-                                <i class="fas fa-laptop-code fa-2x text-white"></i>
-                            </div>
-                            <div>
-                                <h5 class="mb-1 text-white">Front-end Development</h5>
-                                <p class="text-muted-light small mb-2">Building responsive, accessible interfaces using
-                                    HTML5, CSS3, and modern JavaScript.</p>
-                                <div class="skill-tags d-flex flex-wrap gap-2">
-                                    <span class="badge bg-glass-badge">HTML</span>
-                                    <span class="badge bg-glass-badge">CSS</span>
-                                    <span class="badge bg-glass-badge">JavaScript</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Skill Card 2 -->
-                        <div class="skill-card bg-glass p-4 rounded-4 d-flex gap-3 align-items-start">
-                            <div class="skill-icon p-3 rounded-3">
-                                <i class="fab fa-python fa-2x text-white"></i>
-                            </div>
-                            <div>
-                                <h5 class="mb-1 text-white">Python Development</h5>
-                                <p class="text-muted-light small mb-2">Server-side scripting, automation, and data
-                                    tooling with clean, testable code.</p>
-                                <div class="skill-tags d-flex flex-wrap gap-2">
-                                    <span class="badge bg-glass-badge">Flask</span>
-                                    <span class="badge bg-glass-badge">Data</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Skill Card 3 -->
-                        <div class="skill-card bg-glass p-4 rounded-4 d-flex gap-3 align-items-start">
-                            <div class="skill-icon p-3 rounded-3">
-                                <i class="fab fa-php fa-2x text-white"></i>
-                            </div>
-                            <div>
-                                <h5 class="mb-1 text-white">Backend & CMS</h5>
-                                <p class="text-muted-light small mb-2">Building maintainable backend services and
-                                    integrations using PHP and traditional CMS platforms.</p>
-                                <div class="skill-tags d-flex flex-wrap gap-2">
-                                    <span class="badge bg-glass-badge">PHP</span>
-                                    <span class="badge bg-glass-badge">MySQL</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Skill Card 4 -->
-                        <div class="skill-card bg-glass p-4 rounded-4 d-flex gap-3 align-items-start">
-                            <div class="skill-icon p-3 rounded-3">
-                                <i class="fas fa-tools fa-2x text-white"></i>
-                            </div>
-                            <div>
-                                <h5 class="mb-1 text-white">Tools & Frameworks</h5>
-                                <p class="text-muted-light small mb-2">Familiar with Bootstrap, Git workflows,
-                                    and modern front-end toolchains.</p>
-                                <div class="skill-tags d-flex flex-wrap gap-2">
-                                    <span class="badge bg-glass-badge">Bootstrap</span>
-                                    <span class="badge bg-glass-badge">Git</span>
-                                    <span class="badge bg-glass-badge">NPM</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Skill Card 5 -->
-                        <div class="skill-card bg-glass p-4 rounded-4 d-flex gap-3 align-items-start">
-                            <div class="skill-icon p-3 rounded-3">
-                                <i class="fas fa-palette fa-2x text-white"></i>
-                            </div>
-                            <div>
-                                <h5 class="mb-1 text-white">Design & UX</h5>
-                                <p class="text-muted-light small mb-2">Practical UI/UX principles for building intuitive
-                                    user experiences and polished interfaces.</p>
-                                <div class="skill-tags d-flex flex-wrap gap-2">
-                                    <span class="badge bg-glass-badge">Figma</span>
-                                    <span class="badge bg-glass-badge">Accessibility</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Skill Card 6 -->
-                        <div class="skill-card bg-glass p-4 rounded-4 d-flex gap-3 align-items-start">
-                            <div class="skill-icon p-3 rounded-3">
-                                <i class="fas fa-code-branch fa-2x text-white"></i>
-                            </div>
-                            <div>
-                                <h5 class="mb-1 text-white">Collaboration</h5>
-                                <p class="text-muted-light small mb-2">Effective team collaboration, code reviews,
-                                    and project workflows with source control.</p>
-                                <div class="skill-tags d-flex flex-wrap gap-2">
-                                    <span class="badge bg-glass-badge">GitHub</span>
-                                    <span class="badge bg-glass-badge">Pull Requests</span>
-                                </div>
-                            </div>
+                            <span class="portrait-badge">Full-Stack</span>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Certifications highlights underneath skills -->
-            <div class="row mt-4" data-aos="fade-up">
-                <div class="col-12">
-                    <div
-                        class="bg-glass p-4 rounded-4 d-flex flex-column flex-md-row justify-content-around text-center cert-band">
-                        <div class="p-3">
-                            <i class="fab fa-python fs-2 mb-2 text-info"></i>
-                            <h6 class="text-white mb-0">Python Programming</h6>
-                            <small class="text-muted-light">Udemy Certified</small>
-                        </div>
-                        <div class="p-3">
-                            <i class="fab fa-html5 fs-2 mb-2 text-warning"></i>
-                            <h6 class="text-white mb-0">HTML5 & CSS3</h6>
-                            <small class="text-muted-light">W3Schools Certified</small>
-                        </div>
+            <!-- Proof / Quick Highlights Strip -->
+            <div class="container">
+                <div class="metrics-strip reveal reveal-delay-2">
+                    <div class="metric-item">
+                        <span class="metric-label">Degree Program</span>
+                        <strong class="metric-value">B.Sc. Software Engineering</strong>
+                        <span class="metric-sub">Bugema University, Uganda</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Core Disciplines</span>
+                        <strong class="metric-value">Full-Stack &amp; Data Tools</strong>
+                        <span class="metric-sub">Web UI · REST APIs · Python</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Certifications</span>
+                        <strong class="metric-value">Python &amp; Web Standards</strong>
+                        <span class="metric-sub">Udemy &amp; W3Schools Verified</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Collaboration</span>
+                        <strong class="metric-value">Remote &amp; On-Site Ready</strong>
+                        <span class="metric-sub">Kampala, UG · Git Workflows</span>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="py-5 my-5">
-        <div class="container">
-            <div class="section-header text-center mb-5" data-aos="fade-up">
-                <h2 class="display-5 fw-bold gradient-text">Featured Work</h2>
-                <div class="header-line"></div>
-                <p class="text-muted-light mt-3">A selection of my recent creations</p>
-            </div>
-
-            <div class="row g-4">
-                <!-- Project 1 -->
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
-                    <div class="project-card rounded-4 overflow-hidden bg-glass h-100 position-relative group">
-                        <div class="project-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                                alt="Data Analysis" class="img-fluid project-img w-100">
-                            <div class="project-overlay d-flex flex-column justify-content-center align-items-center">
-                                <a href="#" class="btn btn-light rounded-pill mb-2 px-4 shadow-sm hover-scale"><i
-                                        class="fas fa-external-link-alt me-2"></i>Live Demo</a>
-                                <a href="#" class="text-white text-decoration-none hover-gradient small"><i
-                                        class="fab fa-github me-1"></i> Source Code</a>
-                            </div>
-                        </div>
-                        <div class="p-4 project-content">
-                            <h4 class="text-white h5 mb-2">Python Data Analysis Tool</h4>
-                            <p class="text-muted-light small mb-3">A powerful data analysis tool built with Python,
-                                featuring data visualization and statistical analysis capabilities.</p>
-                            <div class="d-flex flex-wrap gap-2">
-                                <span class="badge bg-glass-badge">Python</span>
-                                <span class="badge bg-glass-badge">Pandas</span>
-                            </div>
-                        </div>
-                    </div>
+        <!-- About Section (Bento Layout) -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <span class="section-eyebrow">01 / ABOUT</span>
+                    <h2 class="section-title">Engineering software with clarity, craft, and purpose.</h2>
                 </div>
 
-                <!-- Project 2 -->
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                    <div class="project-card rounded-4 overflow-hidden bg-glass h-100 position-relative group">
-                        <div class="project-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                                alt="Portfolio Site" class="img-fluid project-img w-100">
-                            <div class="project-overlay d-flex flex-column justify-content-center align-items-center">
-                                <a href="https://dragosamuel.github.io/lg/" target="_blank"
-                                    class="btn btn-light rounded-pill mb-2 px-4 shadow-sm hover-scale"><i
-                                        class="fas fa-external-link-alt me-2"></i>Live Demo</a>
-                                <a href="#" class="text-white text-decoration-none hover-gradient small"><i
-                                        class="fab fa-github me-1"></i> Source Code</a>
-                            </div>
-                        </div>
-                        <div class="p-4 project-content">
-                            <h4 class="text-white h5 mb-2">Responsive Web App</h4>
-                            <p class="text-muted-light small mb-3">A modern, responsive web application built with
-                                HTML5, CSS3, and JavaScript, featuring smooth animations.</p>
-                            <div class="d-flex flex-wrap gap-2">
-                                <span class="badge bg-glass-badge">HTML5</span>
-                                <span class="badge bg-glass-badge">CSS3</span>
-                                <span class="badge bg-glass-badge">JS</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <div class="bento-grid">
+                    <!-- Main Narrative Card -->
+                    <article class="card bento-main reveal">
+                        <h3 class="card-heading">Background &amp; Mission</h3>
+                        <p class="prose">
+                            I'm <strong>Drago Samuel Jared</strong>, a Software Engineering undergraduate at
+                            <strong>Bugema University</strong> passionate about building reliable web applications and
+                            intuitive interfaces that solve real-world problems.
+                        </p>
+                        <p class="prose">
+                            My engineering work bridges both ends of the stack — from crafting accessible, responsive
+                            frontend layouts with semantic HTML, CSS, and modern JavaScript, to structuring secure
+                            Node.js/Express and PHP/MySQL backends and building Python data analysis scripts.
+                        </p>
+                        <p class="prose prose-muted">
+                            Whether delivering a community platform for an organization or architecting a full-stack API
+                            with clean validation and security headers, I focus on readable code, thoughtful user
+                            experience, and measurable reliability.
+                        </p>
+                    </article>
 
-                <!-- Project 3 -->
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                    <div class="project-card rounded-4 overflow-hidden bg-glass h-100 position-relative group">
-                        <div class="project-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1542382156909-9cebc0e5cb18?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                                alt="LG Choir" class="img-fluid project-img w-100">
-                            <div class="project-overlay d-flex flex-column justify-content-center align-items-center">
-                                <a href="http://LG.infinityfreeapp.com" target="_blank"
-                                    class="btn btn-light rounded-pill mb-2 px-4 shadow-sm hover-scale"><i
-                                        class="fas fa-external-link-alt me-2"></i>Live Demo</a>
-                                <a href="https://dragosamuel.github.io/lg/" target="_blank"
-                                    class="text-white text-decoration-none hover-gradient small"><i
-                                        class="fab fa-github me-1"></i> Git Repo</a>
-                            </div>
-                        </div>
-                        <div class="p-4 project-content">
-                            <h4 class="text-white h5 mb-2">LG SDA Choir Website</h4>
-                            <p class="text-muted-light small mb-3">An organizational platform designed for the LG SDA
-                                Choir to share music, events, and community updates.</p>
-                            <div class="d-flex flex-wrap gap-2">
-                                <span class="badge bg-glass-badge">Web Design</span>
-                                <span class="badge bg-glass-badge">Bootstrap</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 4 (Personal Archive) -->
-                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
-                    <div class="project-card rounded-4 overflow-hidden bg-glass h-100 position-relative group">
-                        <div class="project-img-wrapper">
-                            <div
-                                class="bg-gradient-placeholder d-flex align-items-center justify-content-center w-100 h-100">
-                                <i class="fas fa-globe fs-1 text-white opacity-50"></i>
-                            </div>
-                            <div class="project-overlay d-flex flex-column justify-content-center align-items-center">
-                                <a href="http://dragosamuel.infinityfreeapp.com" target="_blank"
-                                    class="btn btn-light rounded-pill mb-2 px-4 shadow-sm hover-scale"><i
-                                        class="fas fa-external-link-alt me-2"></i>Live Demo</a>
-                                <a href="https://dragosamuel.github.io/dra/" target="_blank"
-                                    class="text-white text-decoration-none hover-gradient small"><i
-                                        class="fab fa-github me-1"></i> Git Repo</a>
-                            </div>
-                        </div>
-                        <div class="p-4 project-content">
-                            <h4 class="text-white h5 mb-2">Personal Web Archive</h4>
-                            <p class="text-muted-light small mb-3">Older versions of my personal portfolio showcasing my
-                                early journey in web development.</p>
-                            <div class="d-flex flex-wrap gap-2">
-                                <span class="badge bg-glass-badge">HTML/CSS</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Visual Gallery Section -->
-    <section id="gallery" class="py-5 my-5 overflow-hidden">
-        <div class="container">
-            <div class="section-header text-center mb-5" data-aos="fade-up">
-                <h2 class="display-5 fw-bold gradient-text">Visual Gallery</h2>
-                <div class="header-line"></div>
-                <p class="text-muted-light mt-3">Moments in code and design</p>
-            </div>
-
-            <div class="row g-3">
-                <div class="col-6 col-md-4" data-aos="zoom-in" data-aos-delay="0">
-                    <a href="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80"
-                        data-fancybox="gallery" data-caption="Web Development" class="gallery-link">
-                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-                            class="img-fluid rounded-4 shadow-sm hover-scale w-100" alt="Setup">
-                    </a>
-                </div>
-                <div class="col-6 col-md-4" data-aos="zoom-in" data-aos-delay="100">
-                    <a href="https://images.unsplash.com/photo-1587620962725-abab7fe55159?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80"
-                        data-fancybox="gallery" data-caption="Programming" class="gallery-link">
-                        <img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-                            class="img-fluid rounded-4 shadow-sm hover-scale w-100" alt="Code">
-                    </a>
-                </div>
-                <div class="col-6 col-md-4" data-aos="zoom-in" data-aos-delay="200">
-                    <a href="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80"
-                        data-fancybox="gallery" data-caption="UI/UX Design" class="gallery-link">
-                        <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-                            class="img-fluid rounded-4 shadow-sm hover-scale w-100" alt="Design">
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-5 my-5">
-        <div class="container">
-            <div class="bg-glass rounded-5 overflow-hidden shadow-lg p-0" data-aos="fade-up">
-                <div class="row g-0">
-                    <!-- Contact Info Pane -->
-                    <div class="col-lg-5 text-white p-5 contact-pane-bg position-relative">
-                        <div class="position-relative z-1">
-                            <h3 class="fw-bold mb-4 display-6">Let's talk.</h3>
-                            <p class="mb-5 text-white-50">Have a project in mind, a question, or just want to say hi?
-                                I'd love to hear from you.</p>
-
-                            <div class="d-flex align-items-center mb-4">
-                                <div class="bg-white bg-opacity-10 p-3 rounded-circle me-3">
-                                    <i class="fas fa-envelope fa-lg"></i>
-                                </div>
+                    <!-- Engineering Principles Card -->
+                    <article class="card bento-principles reveal reveal-delay-1">
+                        <h3 class="card-heading">Engineering Principles</h3>
+                        <ul class="principles-list">
+                            <li>
+                                <span class="principle-num">01</span>
                                 <div>
-                                    <span class="d-block text-white-50 small">Email me at</span>
-                                    <a href="mailto:dragosamuel9@gmail.com"
-                                        class="text-white text-decoration-none fw-medium hover-glow">dragosamuel443@gmail.com</a>
+                                    <strong>Clean Architecture</strong>
+                                    <p>Modular code, clear separation of concerns, and defensive API validation.</p>
                                 </div>
-                            </div>
-
-                            <div class="d-flex align-items-center mb-4">
-                                <div class="bg-white bg-opacity-10 p-3 rounded-circle me-3">
-                                    <i class="fas fa-phone fa-lg"></i>
-                                </div>
+                            </li>
+                            <li>
+                                <span class="principle-num">02</span>
                                 <div>
-                                    <span class="d-block text-white-50 small">Call me at</span>
-                                    <a href="tel:+256761365727"
-                                        class="text-white text-decoration-none fw-medium hover-glow">+256 761 365
-                                        727</a>
+                                    <strong>Performance &amp; Accessibility</strong>
+                                    <p>Fast-loading assets, keyboard-navigable interfaces, and mobile-first layouts.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="principle-num">03</span>
+                                <div>
+                                    <strong>End-to-End Ownership</strong>
+                                    <p>From wireframing and database schema modeling through deployment and iteration.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <!-- Current Focus Card -->
+                    <article class="card bento-focus reveal">
+                        <span class="card-eyebrow">CURRENT FOCUS</span>
+                        <h3 class="card-heading">What I'm Building &amp; Refining</h3>
+                        <div class="focus-tags">
+                            <span class="tag tag-accent">RESTful APIs (Node.js / Express)</span>
+                            <span class="tag">MongoDB &amp; MySQL Modeling</span>
+                            <span class="tag">Python &amp; Pandas Analytics</span>
+                            <span class="tag">Responsive Design Systems</span>
+                            <span class="tag">Web Security &amp; Performance</span>
+                        </div>
+                    </article>
+
+                    <!-- Direct Connect Card -->
+                    <article class="card bento-connect reveal reveal-delay-1">
+                        <span class="card-eyebrow">DIRECT CONNECT</span>
+                        <h3 class="card-heading">Based in Kampala, Uganda</h3>
+                        <div class="connect-rows">
+                            <div class="connect-row">
+                                <span class="connect-label">Email</span>
+                                <a href="mailto:dragosamuel9@gmail.com" class="connect-link">dragosamuel9@gmail.com</a>
+                            </div>
+                            <div class="connect-row">
+                                <span class="connect-label">Phone / WhatsApp</span>
+                                <a href="tel:+256761365727" class="connect-link">+256 761 365 727</a>
+                            </div>
+                            <div class="connect-row">
+                                <span class="connect-label">University</span>
+                                <span class="connect-value">Bugema University (BSE)</span>
+                            </div>
+                        </div>
+                        <div class="social-row">
+                            <a href="https://github.com/dragosamuel" target="_blank" rel="noopener noreferrer"
+                                class="social-pill" aria-label="GitHub">GitHub</a>
+                            <a href="https://www.linkedin.com/in/drago-samuel-4150a8237/" target="_blank"
+                                rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn">LinkedIn</a>
+                            <a href="https://wa.me/256761365727" target="_blank" rel="noopener noreferrer"
+                                class="social-pill" aria-label="WhatsApp">WhatsApp</a>
+                            <a href="https://www.instagram.com/dragosamueljared/" target="_blank"
+                                rel="noopener noreferrer" class="social-pill" aria-label="Instagram">Instagram</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills & Technical Stack Section -->
+        <section id="skills" class="section section-alt">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <span class="section-eyebrow">02 / TECHNICAL CAPABILITIES</span>
+                    <h2 class="section-title">Tools, languages &amp; engineering stack.</h2>
+                    <p class="section-subtitle">
+                        Practical technologies I use across frontend interfaces, backend services, data processing, and
+                        collaborative software delivery.
+                    </p>
+                </div>
+
+                <div class="skills-grid">
+                    <article class="card skill-card reveal">
+                        <div class="skill-card-head">
+                            <div class="skill-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="16 18 22 12 16 6"></polyline>
+                                    <polyline points="8 6 2 12 8 18"></polyline>
+                                </svg>
+                            </div>
+                            <span class="skill-domain">Frontend</span>
+                        </div>
+                        <h3>Frontend Engineering</h3>
+                        <p>Semantic markup, responsive CSS Grid/Flexbox architectures, accessible interactions, and
+                            vanilla ES6+ JavaScript.</p>
+                        <div class="tag-list">
+                            <span class="tag">HTML5</span>
+                            <span class="tag">CSS3</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">Bootstrap</span>
+                            <span class="tag">WCAG</span>
+                        </div>
+                    </article>
+
+                    <article class="card skill-card reveal reveal-delay-1">
+                        <div class="skill-card-head">
+                            <div class="skill-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect width="20" height="8" x="2" y="2" rx="2" ry="2"></rect>
+                                    <rect width="20" height="8" x="2" y="14" rx="2" ry="2"></rect>
+                                    <line x1="6" x2="6.01" y1="6" y2="6"></line>
+                                    <line x1="6" x2="6.01" y1="18" y2="18"></line>
+                                </svg>
+                            </div>
+                            <span class="skill-domain">Backend</span>
+                        </div>
+                        <h3>Backend &amp; REST APIs</h3>
+                        <p>Maintainable server-side applications, REST endpoints, security headers, rate limiting, and
+                            transactional mail flows.</p>
+                        <div class="tag-list">
+                            <span class="tag">Node.js</span>
+                            <span class="tag">Express.js</span>
+                            <span class="tag">PHP</span>
+                            <span class="tag">REST APIs</span>
+                            <span class="tag">Helmet</span>
+                        </div>
+                    </article>
+
+                    <article class="card skill-card reveal reveal-delay-2">
+                        <div class="skill-card-head">
+                            <div class="skill-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 3v18h18"></path>
+                                    <path d="m19 9-5 5-4-4-3 3"></path>
+                                </svg>
+                            </div>
+                            <span class="skill-domain">Data &amp; Scripting</span>
+                        </div>
+                        <h3>Python &amp; Data Tooling</h3>
+                        <p>Data cleaning, statistical exploration, visual reporting, lightweight web services, and
+                            workflow automation scripts.</p>
+                        <div class="tag-list">
+                            <span class="tag">Python</span>
+                            <span class="tag">Pandas</span>
+                            <span class="tag">Flask</span>
+                            <span class="tag">Automation</span>
+                        </div>
+                    </article>
+
+                    <article class="card skill-card reveal">
+                        <div class="skill-card-head">
+                            <div class="skill-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                    <path d="M3 5v14a9 3 0 0 0 18 0V5"></path>
+                                    <path d="M3 12a9 3 0 0 0 18 0"></path>
+                                </svg>
+                            </div>
+                            <span class="skill-domain">Data Layer</span>
+                        </div>
+                        <h3>Databases &amp; Modeling</h3>
+                        <p>Relational and document database schema design, validation rules, and structured persistence
+                            for web applications.</p>
+                        <div class="tag-list">
+                            <span class="tag">MongoDB</span>
+                            <span class="tag">Mongoose</span>
+                            <span class="tag">MySQL</span>
+                            <span class="tag">Schema Design</span>
+                        </div>
+                    </article>
+
+                    <article class="card skill-card reveal reveal-delay-1">
+                        <div class="skill-card-head">
+                            <div class="skill-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 20h9"></path>
+                                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+                                </svg>
+                            </div>
+                            <span class="skill-domain">Design</span>
+                        </div>
+                        <h3>UI/UX &amp; Interface Craft</h3>
+                        <p>Clear visual hierarchy, responsive wireframing, component consistency, and user-centered
+                            interaction patterns.</p>
+                        <div class="tag-list">
+                            <span class="tag">Figma</span>
+                            <span class="tag">Wireframing</span>
+                            <span class="tag">Design Systems</span>
+                            <span class="tag">Responsive UX</span>
+                        </div>
+                    </article>
+
+                    <article class="card skill-card reveal reveal-delay-2">
+                        <div class="skill-card-head">
+                            <div class="skill-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="18" cy="18" r="3"></circle>
+                                    <circle cx="6" cy="6" r="3"></circle>
+                                    <path d="M13 6h3a2 2 0 0 1 2 2v7"></path>
+                                    <line x1="6" x2="6" y1="9" y2="21"></line>
+                                </svg>
+                            </div>
+                            <span class="skill-domain">Delivery</span>
+                        </div>
+                        <h3>Git, Workflows &amp; Hosting</h3>
+                        <p>Structured version control, pull requests, collaborative reviews, dependency management, and
+                            static/Node deployments.</p>
+                        <div class="tag-list">
+                            <span class="tag">Git</span>
+                            <span class="tag">GitHub</span>
+                            <span class="tag">NPM</span>
+                            <span class="tag">GitHub Pages</span>
+                            <span class="tag">Linux</span>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Certifications Bar -->
+                <div class="cert-strip reveal">
+                    <div class="cert-card">
+                        <div class="cert-badge" aria-hidden="true">PY</div>
+                        <div class="cert-info">
+                            <strong>Python Programming Certification</strong>
+                            <span>Udemy · Verified Coursework in Scripting &amp; Data Tooling</span>
+                        </div>
+                        <span class="cert-status">Certified</span>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-badge cert-badge-warm" aria-hidden="true">W3</div>
+                        <div class="cert-info">
+                            <strong>HTML5 &amp; CSS3 Web Standards</strong>
+                            <span>W3Schools · Verified Semantic Layout &amp; Styling Certification</span>
+                        </div>
+                        <span class="cert-status">Certified</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Projects Section -->
+        <section id="projects" class="section">
+            <div class="container">
+                <div class="section-header-row reveal">
+                    <div class="section-heading">
+                        <span class="section-eyebrow">03 / SELECTED WORK</span>
+                        <h2 class="section-title">Featured engineering projects.</h2>
+                        <p class="section-subtitle">
+                            Real platforms, full-stack services, and technical builds. Inspect any case study for
+                            architecture notes and outcomes.
+                        </p>
+                    </div>
+
+                    <div class="filter-tabs" role="tablist" aria-label="Filter projects by category">
+                        <button type="button" class="filter-tab is-active" role="tab" aria-selected="true"
+                            data-filter="all">All (4)</button>
+                        <button type="button" class="filter-tab" role="tab" aria-selected="false"
+                            data-filter="fullstack">Full-Stack</button>
+                        <button type="button" class="filter-tab" role="tab" aria-selected="false"
+                            data-filter="web">Web Platforms</button>
+                        <button type="button" class="filter-tab" role="tab" aria-selected="false"
+                            data-filter="python">Python &amp; Data</button>
+                    </div>
+                </div>
+
+                <div class="projects-grid" id="projectsGrid">
+                    <!-- Project 1: LG SDA Choir Web Platform -->
+                    <article class="project-card reveal" data-category="web" data-project-id="lg-choir">
+                        <div class="project-preview preview-choir" aria-hidden="true">
+                            <div class="mock-browser">
+                                <div class="mock-topbar">
+                                    <span class="mock-dots"><i></i><i></i><i></i></span>
+                                    <span class="mock-url">dragosamuel.github.io/lg</span>
+                                    <span class="mock-live">LIVE</span>
+                                </div>
+                                <div class="mock-body choir-mock">
+                                    <div class="mock-choir-hero">
+                                        <span class="mock-kicker">COMMUNITY PLATFORM</span>
+                                        <div class="mock-headline">LG SDA Choir</div>
+                                        <div class="mock-sub">Sacred music, worship events &amp; announcements</div>
+                                    </div>
+                                    <div class="mock-choir-cards">
+                                        <div class="mock-mini-card">
+                                            <span class="mock-mini-label">NEXT EVENT</span>
+                                            <strong>Sabbath Concert</strong>
+                                            <span class="mock-mini-meta">Sat · 14:00 EAT</span>
+                                        </div>
+                                        <div class="mock-mini-card">
+                                            <span class="mock-mini-label">AUDIO ARCHIVE</span>
+                                            <div class="mock-wave">
+                                                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                                            </div>
+                                            <span class="mock-mini-meta">Choir Recordings</span>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <!-- Decorative shapes inside contact pane -->
-                        <div class="contact-shape-1"></div>
-                        <div class="contact-shape-2"></div>
+
+                        <div class="project-body">
+                            <div class="project-meta">
+                                <span class="project-category">Web Platform</span>
+                                <span class="project-year">Live Production</span>
+                            </div>
+                            <h3 class="project-title">LG SDA Choir Web Platform</h3>
+                            <p class="project-desc">
+                                A responsive organizational web platform built for the LG SDA Choir to publish music,
+                                announce community events, and keep members connected across mobile and desktop devices.
+                            </p>
+                            <div class="tag-list">
+                                <span class="tag">HTML5</span>
+                                <span class="tag">CSS3</span>
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">Bootstrap</span>
+                            </div>
+                            <div class="project-actions">
+                                <button type="button" class="btn btn-secondary btn-sm" data-open-project="lg-choir">
+                                    Case Study
+                                </button>
+                                <a href="https://dragosamuel.github.io/lg/" target="_blank" rel="noopener noreferrer"
+                                    class="btn btn-primary btn-sm">
+                                    <span>Live Site</span>
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                        <polyline points="15 3 21 3 21 9"></polyline>
+                                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: Full-Stack Portfolio & Contact API Platform -->
+                    <article class="project-card reveal reveal-delay-1" data-category="fullstack"
+                        data-project-id="portfolio-api">
+                        <div class="project-preview preview-api" aria-hidden="true">
+                            <div class="mock-browser">
+                                <div class="mock-topbar">
+                                    <span class="mock-dots"><i></i><i></i><i></i></span>
+                                    <span class="mock-url">api/contact · express + mongodb</span>
+                                    <span class="mock-live mock-live-cyan">201 OK</span>
+                                </div>
+                                <div class="mock-body api-mock">
+                                    <div class="mock-code-block">
+                                        <div class="code-line"><span class="c-method">POST</span> /api/contact <span
+                                                class="c-status">201</span></div>
+                                        <div class="code-line"><span class="c-key">helmet:</span> strict-csp · xss-safe
+                                        </div>
+                                        <div class="code-line"><span class="c-key">rateLimit:</span> 50 req / 15m window
+                                        </div>
+                                        <div class="code-line"><span class="c-key">storage:</span> MongoDB + Nodemailer
+                                        </div>
+                                    </div>
+                                    <div class="mock-pipeline">
+                                        <span class="pipe-node">Client UI</span>
+                                        <span class="pipe-arrow">&rarr;</span>
+                                        <span class="pipe-node pipe-node-accent">Express API</span>
+                                        <span class="pipe-arrow">&rarr;</span>
+                                        <span class="pipe-node">MongoDB</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-body">
+                            <div class="project-meta">
+                                <span class="project-category">Full-Stack Architecture</span>
+                                <span class="project-year">2026</span>
+                            </div>
+                            <h3 class="project-title">Full-Stack Portfolio &amp; Contact API</h3>
+                            <p class="project-desc">
+                                End-to-end personal engineering platform pairing a zero-framework responsive UI with a
+                                hardened Node.js/Express REST API, MongoDB persistence, rate limiting, and email alerts.
+                            </p>
+                            <div class="tag-list">
+                                <span class="tag">Node.js</span>
+                                <span class="tag">Express</span>
+                                <span class="tag">MongoDB</span>
+                                <span class="tag">Helmet CSP</span>
+                                <span class="tag">Nodemailer</span>
+                            </div>
+                            <div class="project-actions">
+                                <button type="button" class="btn btn-secondary btn-sm"
+                                    data-open-project="portfolio-api">
+                                    Case Study
+                                </button>
+                                <a href="https://github.com/Drago-cod/Drago-Samuel-Portfolio" target="_blank"
+                                    rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                                    <span>Source Code</span>
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                        <polyline points="15 3 21 3 21 9"></polyline>
+                                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Python Data Analysis & Visualization Tool -->
+                    <article class="project-card reveal" data-category="python" data-project-id="python-analytics">
+                        <div class="project-preview preview-data" aria-hidden="true">
+                            <div class="mock-browser">
+                                <div class="mock-topbar">
+                                    <span class="mock-dots"><i></i><i></i><i></i></span>
+                                    <span class="mock-url">analytics_pipeline.py · pandas</span>
+                                    <span class="mock-live mock-live-amber">PYTHON</span>
+                                </div>
+                                <div class="mock-body data-mock">
+                                    <div class="mock-kpi-row">
+                                        <div class="mock-kpi"><span>ROWS</span><strong>14,820</strong></div>
+                                        <div class="mock-kpi"><span>CLEANED</span><strong>99.4%</strong></div>
+                                        <div class="mock-kpi"><span>CORR R&sup2;</span><strong>0.91</strong></div>
+                                    </div>
+                                    <svg class="mock-chart" viewBox="0 0 320 92" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <line x1="0" y1="22" x2="320" y2="22" stroke="currentColor"
+                                            stroke-opacity="0.08" />
+                                        <line x1="0" y1="52" x2="320" y2="52" stroke="currentColor"
+                                            stroke-opacity="0.08" />
+                                        <line x1="0" y1="82" x2="320" y2="82" stroke="currentColor"
+                                            stroke-opacity="0.08" />
+                                        <path
+                                            d="M8 74 L52 60 L96 64 L140 42 L184 48 L228 24 L272 30 L312 12 L312 88 L8 88 Z"
+                                            fill="url(#chartGrad)" />
+                                        <path d="M8 74 L52 60 L96 64 L140 42 L184 48 L228 24 L272 30 L312 12"
+                                            stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                        <circle cx="140" cy="42" r="3.5" fill="#38bdf8" />
+                                        <circle cx="228" cy="24" r="3.5" fill="#38bdf8" />
+                                        <circle cx="312" cy="12" r="4" fill="#f59e0b" />
+                                        <defs>
+                                            <linearGradient id="chartGrad" x1="160" y1="12" x2="160" y2="88"
+                                                gradientUnits="userSpaceOnUse">
+                                                <stop stop-color="#38bdf8" stop-opacity="0.32" />
+                                                <stop offset="1" stop-color="#38bdf8" stop-opacity="0" />
+                                            </linearGradient>
+                                        </defs>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-body">
+                            <div class="project-meta">
+                                <span class="project-category">Python &amp; Data</span>
+                                <span class="project-year">Data Tooling</span>
+                            </div>
+                            <h3 class="project-title">Python Data Analysis Suite</h3>
+                            <p class="project-desc">
+                                Automated data ingestion, cleaning, and statistical visualization workflow built in
+                                Python &amp; Pandas to transform raw tabular datasets into structured visual reports.
+                            </p>
+                            <div class="tag-list">
+                                <span class="tag">Python</span>
+                                <span class="tag">Pandas</span>
+                                <span class="tag">Flask</span>
+                                <span class="tag">Statistics</span>
+                            </div>
+                            <div class="project-actions">
+                                <button type="button" class="btn btn-secondary btn-sm"
+                                    data-open-project="python-analytics">
+                                    Case Study
+                                </button>
+                                <a href="https://github.com/dragosamuel" target="_blank" rel="noopener noreferrer"
+                                    class="btn btn-ghost btn-sm">
+                                    <span>GitHub Profile</span>
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                        <polyline points="15 3 21 3 21 9"></polyline>
+                                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 4: Interactive Web Archive & UI Lab -->
+                    <article class="project-card reveal reveal-delay-1" data-category="web"
+                        data-project-id="web-archive">
+                        <div class="project-preview preview-archive" aria-hidden="true">
+                            <div class="mock-browser">
+                                <div class="mock-topbar">
+                                    <span class="mock-dots"><i></i><i></i><i></i></span>
+                                    <span class="mock-url">dragosamuel.github.io/dra</span>
+                                    <span class="mock-live">ARCHIVE</span>
+                                </div>
+                                <div class="mock-body archive-mock">
+                                    <div class="mock-desktop-pane">
+                                        <div class="mock-bar-lg"></div>
+                                        <div class="mock-bar-sm"></div>
+                                        <div class="mock-grid-3">
+                                            <span></span><span></span><span></span>
+                                        </div>
+                                    </div>
+                                    <div class="mock-mobile-pane">
+                                        <div class="mock-notch"></div>
+                                        <div class="mock-bar-sm"></div>
+                                        <div class="mock-mobile-card"></div>
+                                        <div class="mock-mobile-card"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-body">
+                            <div class="project-meta">
+                                <span class="project-category">Responsive UI</span>
+                                <span class="project-year">Live Archive</span>
+                            </div>
+                            <h3 class="project-title">Responsive Web Lab &amp; Archive</h3>
+                            <p class="project-desc">
+                                Early web engineering iterations and responsive front-end experiments showcasing
+                                mobile-first grid systems, custom CSS motion, and progressive enhancement.
+                            </p>
+                            <div class="tag-list">
+                                <span class="tag">HTML5</span>
+                                <span class="tag">CSS3</span>
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">Responsive Design</span>
+                            </div>
+                            <div class="project-actions">
+                                <button type="button" class="btn btn-secondary btn-sm" data-open-project="web-archive">
+                                    Case Study
+                                </button>
+                                <a href="https://dragosamuel.github.io/dra/" target="_blank" rel="noopener noreferrer"
+                                    class="btn btn-primary btn-sm">
+                                    <span>Live Archive</span>
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                        <polyline points="15 3 21 3 21 9"></polyline>
+                                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Journey, Education & Engineering Process Section -->
+        <section id="journey" class="section section-alt">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <span class="section-eyebrow">04 / JOURNEY &amp; PROCESS</span>
+                    <h2 class="section-title">Academic foundation &amp; how I ship software.</h2>
+                </div>
+
+                <div class="journey-grid">
+                    <!-- Left: Education & Experience Timeline -->
+                    <div class="timeline reveal">
+                        <h3 class="column-heading">Education &amp; Milestones</h3>
+
+                        <div class="timeline-item">
+                            <span class="timeline-marker" aria-hidden="true"></span>
+                            <div class="timeline-card card">
+                                <div class="timeline-top">
+                                    <span class="timeline-period">Present</span>
+                                    <span class="timeline-tag">Degree</span>
+                                </div>
+                                <h4>Bachelor of Software Engineering (B.Sc.)</h4>
+                                <p class="timeline-org">Bugema University · Kampala, Uganda</p>
+                                <p class="timeline-desc">
+                                    Studying software architecture, data structures, relational &amp; NoSQL databases,
+                                    web systems engineering, and collaborative software project delivery.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <span class="timeline-marker" aria-hidden="true"></span>
+                            <div class="timeline-card card">
+                                <div class="timeline-top">
+                                    <span class="timeline-period">Community Project</span>
+                                    <span class="timeline-tag">Web Engineering</span>
+                                </div>
+                                <h4>Web Developer — LG SDA Choir Platform</h4>
+                                <p class="timeline-org">Independent &amp; Community Delivery</p>
+                                <p class="timeline-desc">
+                                    Designed, built, and deployed a responsive organizational portal enabling community
+                                    event publishing, music sharing, and mobile-accessible announcements.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <span class="timeline-marker" aria-hidden="true"></span>
+                            <div class="timeline-card card">
+                                <div class="timeline-top">
+                                    <span class="timeline-period">Certified</span>
+                                    <span class="timeline-tag">Credentials</span>
+                                </div>
+                                <h4>Python Programming &amp; Web Standards</h4>
+                                <p class="timeline-org">Udemy &amp; W3Schools</p>
+                                <p class="timeline-desc">
+                                    Completed verified training in Python programming, data workflows, semantic HTML5,
+                                    and modern responsive CSS3 layout architecture.
+                                </p>
+                            </div>
+                        </div>
                     </div>
 
-                    <!-- Contact Form -->
-                    <div class="col-lg-7 p-5 bg-glass-light">
-                        <h4 class="mb-4 text-white">Send me a message</h4>
-                        <form name="contact" method="POST" data-netlify="true" class="custom-form">
-                            <input type="hidden" name="form-name" value="contact">
+                    <!-- Right: Process + Engineer Profile Terminal Card -->
+                    <div class="process-col reveal reveal-delay-1">
+                        <h3 class="column-heading">Delivery Workflow</h3>
 
-                            <div class="row g-3">
-                                <div class="col-md-6 mb-3">
-                                    <label for="name" class="form-label text-muted-light small">YOUR NAME</label>
-                                    <input type="text" class="form-control form-control-glass" id="name" name="name"
-                                        required placeholder="John Doe">
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label for="email" class="form-label text-muted-light small">EMAIL ADDRESS</label>
-                                    <input type="email" class="form-control form-control-glass" id="email" name="email"
-                                        required placeholder="john@example.com">
+                        <div class="process-steps">
+                            <div class="card process-step">
+                                <span class="step-index">01</span>
+                                <div>
+                                    <h4>Discover &amp; Scope</h4>
+                                    <p>Clarify user needs, edge cases, data models, and measurable success criteria
+                                        before writing code.</p>
                                 </div>
                             </div>
+                            <div class="card process-step">
+                                <span class="step-index">02</span>
+                                <div>
+                                    <h4>System &amp; UI Architecture</h4>
+                                    <p>Wireframe responsive layouts in Figma and plan clean API contracts and database
+                                        schemas.</p>
+                                </div>
+                            </div>
+                            <div class="card process-step">
+                                <span class="step-index">03</span>
+                                <div>
+                                    <h4>Clean Implementation</h4>
+                                    <p>Write modular, maintainable frontend and backend code with meaningful version
+                                        control history.</p>
+                                </div>
+                            </div>
+                            <div class="card process-step">
+                                <span class="step-index">04</span>
+                                <div>
+                                    <h4>Harden, Verify &amp; Ship</h4>
+                                    <p>Validate inputs, optimize assets, test across viewports, and deploy cleanly for
+                                        production.</p>
+                                </div>
+                            </div>
+                        </div>
 
-                            <div class="mb-3">
-                                <label for="subject" class="form-label text-muted-light small">SUBJECT</label>
-                                <input type="text" class="form-control form-control-glass" id="subject" name="subject"
-                                    required placeholder="Project Inquiry">
+                        <!-- Clean Code Profile Card -->
+                        <div class="terminal-card" aria-label="Developer summary profile">
+                            <div class="terminal-head">
+                                <span class="mock-dots"><i></i><i></i><i></i></span>
+                                <span class="terminal-title">drago@sammiepro — profile.json</span>
+                            </div>
+                            <pre class="terminal-body"><code>{
+  <span class="t-key">"name"</span>: <span class="t-str">"Drago Samuel Jared"</span>,
+  <span class="t-key">"role"</span>: <span class="t-str">"Full-Stack Software Engineer"</span>,
+  <span class="t-key">"education"</span>: <span class="t-str">"B.Sc. Software Engineering @ Bugema Univ"</span>,
+  <span class="t-key">"stack"</span>: [<span class="t-str">"JavaScript"</span>, <span class="t-str">"Node.js"</span>, <span class="t-str">"Python"</span>, <span class="t-str">"PHP"</span>, <span class="t-str">"MongoDB"</span>, <span class="t-str">"MySQL"</span>],
+  <span class="t-key">"availability"</span>: <span class="t-bool">true</span>
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="contact-shell reveal">
+                    <!-- Contact Info Column -->
+                    <div class="contact-info">
+                        <span class="section-eyebrow">05 / CONTACT</span>
+                        <h2 class="contact-title">Let's build something reliable together.</h2>
+                        <p class="contact-lead">
+                            Looking for a dedicated software engineer for a web application, internship, or freelance
+                            collaboration? Send a message or reach out directly.
+                        </p>
+
+                        <div class="contact-methods">
+                            <div class="contact-method">
+                                <div class="contact-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                    </svg>
+                                </div>
+                                <div class="contact-method-body">
+                                    <span class="contact-method-label">Email</span>
+                                    <div class="contact-email-line">
+                                        <a href="mailto:dragosamuel9@gmail.com"
+                                            class="contact-method-value">dragosamuel9@gmail.com</a>
+                                        <button type="button" class="copy-chip copy-email-btn"
+                                            data-copy-email="dragosamuel9@gmail.com">Copy</button>
+                                    </div>
+                                </div>
                             </div>
 
-                            <div class="mb-4">
-                                <label for="message" class="form-label text-muted-light small">MESSAGE</label>
-                                <textarea class="form-control form-control-glass" id="message" name="message" rows="4"
-                                    required placeholder="Hello Samuel, I'd like to discuss..."></textarea>
+                            <div class="contact-method">
+                                <div class="contact-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <div class="contact-method-body">
+                                    <span class="contact-method-label">Phone &amp; WhatsApp</span>
+                                    <a href="tel:+256761365727" class="contact-method-value">+256 761 365 727</a>
+                                </div>
                             </div>
 
-                            <div class="alert alert-success d-none border-0 bg-success bg-opacity-25 text-white"
-                                id="formSuccess">
-                                <i class="fas fa-check-circle me-2"></i> Message sent successfully! I'll get back to you
-                                soon.
+                            <div class="contact-method">
+                                <div class="contact-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                </div>
+                                <div class="contact-method-body">
+                                    <span class="contact-method-label">Location &amp; Response Time</span>
+                                    <span class="contact-method-value">Bugema University, Uganda · Replies within
+                                        24h</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-socials">
+                            <a href="https://github.com/dragosamuel" target="_blank" rel="noopener noreferrer"
+                                class="social-icon-btn" aria-label="GitHub" title="GitHub">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                                    <path
+                                        d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z" />
+                                </svg>
+                            </a>
+                            <a href="https://www.linkedin.com/in/drago-samuel-4150a8237/" target="_blank"
+                                rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn"
+                                title="LinkedIn">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                                    <path
+                                        d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                                </svg>
+                            </a>
+                            <a href="https://wa.me/256761365727" target="_blank" rel="noopener noreferrer"
+                                class="social-icon-btn" aria-label="WhatsApp" title="WhatsApp">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path
+                                        d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+                                    </path>
+                                </svg>
+                            </a>
+                            <a href="https://www.instagram.com/dragosamueljared/" target="_blank"
+                                rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram"
+                                title="Instagram">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                            </a>
+                            <a href="https://www.facebook.com/profile.php?id=100069460840908&sk=about" target="_blank"
+                                rel="noopener noreferrer" class="social-icon-btn" aria-label="Facebook"
+                                title="Facebook">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form Column -->
+                    <div class="contact-form-panel">
+                        <h3 class="form-title">Send a Message</h3>
+                        <p class="form-subtitle">Share a brief note about your project, role, or timeline.</p>
+
+                        <form id="contactForm" name="contact" method="POST" novalidate>
+                            <!-- Honeypot anti-spam field -->
+                            <div class="sr-only" aria-hidden="true">
+                                <label for="website">Website</label>
+                                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
                             </div>
 
-                            <button type="submit"
-                                class="btn btn-gradient btn-lg rounded-pill px-5 py-3 w-100 fw-bold border-0"
-                                id="submitBtn">
-                                Send Message <i class="fas fa-paper-plane ms-2"></i>
+                            <div class="form-row">
+                                <div class="field">
+                                    <label for="name">Your Name <span aria-hidden="true">*</span></label>
+                                    <input type="text" id="name" name="name" required maxlength="100"
+                                        autocomplete="name" placeholder="Jane Doe">
+                                    <span class="field-error" id="nameError" role="alert"></span>
+                                </div>
+                                <div class="field">
+                                    <label for="email">Email Address <span aria-hidden="true">*</span></label>
+                                    <input type="email" id="email" name="email" required maxlength="150"
+                                        autocomplete="email" placeholder="jane@company.com">
+                                    <span class="field-error" id="emailError" role="alert"></span>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label for="subject">Subject <span aria-hidden="true">*</span></label>
+                                <input type="text" id="subject" name="subject" required maxlength="160"
+                                    placeholder="Web Application Inquiry / Engineering Role">
+                                <span class="field-error" id="subjectError" role="alert"></span>
+                            </div>
+
+                            <div class="field">
+                                <div class="field-label-row">
+                                    <label for="message">Message <span aria-hidden="true">*</span></label>
+                                    <span class="char-count" id="charCount">0 / 2000</span>
+                                </div>
+                                <textarea id="message" name="message" rows="5" required maxlength="2000"
+                                    placeholder="Hello Samuel, I'd like to discuss..."></textarea>
+                                <span class="field-error" id="messageError" role="alert"></span>
+                            </div>
+
+                            <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
+
+                            <button type="submit" class="btn btn-primary btn-lg btn-full" id="submitBtn">
+                                <span class="btn-label">Send Message</span>
+                                <svg class="btn-icon" viewBox="0 0 24 24" width="17" height="17" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
                             </button>
                         </form>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <!-- Footer -->
-    <footer class="py-4 border-top border-secondary border-opacity-25 mt-auto bg-dark-glass">
-        <div class="container">
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
-                <div class="mb-3 mb-md-0 text-center text-md-start">
-                    <a class="navbar-brand d-inline-flex align-items-center mb-2" href="#home"
-                        style="font-family: 'Outfit', sans-serif;">
-                        <span class="fw-bold gradient-text fs-5">Drago Samuel Jared</span>
-                    </a>
-                    <p class="text-muted-light small mb-0">© 2026 Developed by Drago Samuel Jared. All rights reserved.
-                    </p>
-                </div>
-
-                <div class="d-flex gap-3 social-footer">
-                    <a href="https://github.com/dragosamuel" target="_blank" class="text-white-50"><i
-                            class="fab fa-github fa-lg"></i></a>
-                    <a href="https://wa.me/256761365727" target="_blank" class="text-white-50"><i
-                            class="fab fa-whatsapp fa-lg"></i></a>
-                    <a href="https://www.linkedin.com/in/your-linkedin-profile" target="_blank" class="text-white-50"><i
-                            class="fab fa-linkedin fa-lg"></i></a>
-                    <a href="mailto:dragosamuel9@gmail.com" class="text-white-50"><i
-                            class="fas fa-envelope fa-lg"></i></a>
-                </div>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a href="#home" class="footer-logo">Drago Samuel Jared</a>
+                <p class="footer-copy">
+                    &copy; <span id="currentYear">2026</span> Drago Samuel Jared (Sammiepro). Engineered with clean
+                    HTML, CSS, JavaScript &amp; Node.js.
+                </p>
+            </div>
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#journey">Journey</a>
+                <a href="#contact">Contact</a>
+                <a href="#home" class="back-to-top" aria-label="Back to top">Top &uarr;</a>
             </div>
         </div>
     </footer>
 
+    <!-- Project Case Study Modal -->
+    <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle"
+        hidden>
+        <div class="modal-dialog modal-case-study">
+            <div class="modal-head">
+                <div>
+                    <span class="modal-eyebrow" id="projectModalCategory">CASE STUDY</span>
+                    <h3 class="modal-title" id="projectModalTitle">Project Title</h3>
+                </div>
+                <button type="button" class="icon-btn modal-close" data-close-modal aria-label="Close modal">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="projectModalBody"></div>
+            <div class="modal-foot" id="projectModalFoot"></div>
+        </div>
+    </div>
+
+    <!-- Printable Executive Resume / CV Modal -->
+    <div class="modal-backdrop" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle"
+        hidden>
+        <div class="modal-dialog modal-resume">
+            <div class="modal-head no-print">
+                <div>
+                    <span class="modal-eyebrow">CURRICULUM VITAE</span>
+                    <h3 class="modal-title" id="resumeModalTitle">Drago Samuel Jared — Resume</h3>
+                </div>
+                <div class="modal-head-actions">
+                    <button type="button" class="btn btn-primary btn-sm" id="printResumeBtn">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                            <rect width="12" height="8" x="6" y="14"></rect>
+                        </svg>
+                        <span>Print / Save PDF</span>
+                    </button>
+                    <button type="button" class="icon-btn modal-close" data-close-modal aria-label="Close resume">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="modal-body resume-sheet" id="resumeSheet">
+                <header class="cv-header">
+                    <div>
+                        <h1>Drago Samuel Jared</h1>
+                        <p class="cv-role">Software Engineer &amp; Full-Stack Web Developer</p>
+                    </div>
+                    <div class="cv-contact">
+                        <span>Kampala, Uganda</span>
+                        <span>dragosamuel9@gmail.com</span>
+                        <span>+256 761 365 727</span>
+                        <span>github.com/dragosamuel</span>
+                    </div>
+                </header>
+
+                <section class="cv-section">
+                    <h2>Profile Summary</h2>
+                    <p>
+                        Detail-oriented Software Engineering undergraduate at Bugema University with hands-on
+                        experience designing responsive web platforms, building secure Node.js/Express and PHP backend
+                        APIs, and developing Python data analysis tooling. Focused on clean architecture, accessibility,
+                        and end-to-end delivery.
+                    </p>
+                </section>
+
+                <section class="cv-section">
+                    <h2>Technical Skills</h2>
+                    <div class="cv-skills-grid">
+                        <div><strong>Frontend:</strong> HTML5, CSS3, JavaScript (ES6+), Responsive Design, Bootstrap,
+                            Accessibility (WCAG)</div>
+                        <div><strong>Backend:</strong> Node.js, Express.js, PHP, RESTful APIs, Helmet Security,
+                            Nodemailer</div>
+                        <div><strong>Python &amp; Data:</strong> Python, Pandas, Flask, Data Cleaning &amp;
+                            Visualization</div>
+                        <div><strong>Databases &amp; Tools:</strong> MongoDB, Mongoose, MySQL, Git, GitHub, NPM, Figma,
+                            Linux</div>
+                    </div>
+                </section>
+
+                <section class="cv-section">
+                    <h2>Selected Engineering Projects</h2>
+                    <div class="cv-entry">
+                        <div class="cv-entry-head">
+                            <strong>LG SDA Choir Web Platform</strong>
+                            <span>HTML5 · CSS3 · JavaScript · Bootstrap</span>
+                        </div>
+                        <p>Designed and deployed a responsive organizational portal for music distribution, event
+                            scheduling, and community announcements (dragosamuel.github.io/lg).</p>
+                    </div>
+                    <div class="cv-entry">
+                        <div class="cv-entry-head">
+                            <strong>Full-Stack Portfolio &amp; Contact API Platform</strong>
+                            <span>Node.js · Express · MongoDB · Helmet</span>
+                        </div>
+                        <p>Engineered a responsive portfolio web app backed by a rate-limited Express API with input
+                            sanitization, MongoDB persistence, and automated email notifications.</p>
+                    </div>
+                    <div class="cv-entry">
+                        <div class="cv-entry-head">
+                            <strong>Python Data Analysis Suite</strong>
+                            <span>Python · Pandas · Flask</span>
+                        </div>
+                        <p>Built reusable Python scripts for dataset cleaning, descriptive statistics, and automated
+                            visual trend reporting from raw tabular data.</p>
+                    </div>
+                </section>
+
+                <section class="cv-section">
+                    <h2>Education &amp; Certifications</h2>
+                    <div class="cv-entry">
+                        <div class="cv-entry-head">
+                            <strong>Bachelor of Software Engineering (B.Sc.)</strong>
+                            <span>In Progress</span>
+                        </div>
+                        <p>Bugema University, Uganda</p>
+                    </div>
+                    <div class="cv-entry">
+                        <div class="cv-entry-head">
+                            <strong>Verified Certifications</strong>
+                            <span>Udemy &amp; W3Schools</span>
+                        </div>
+                        <p>Python Programming (Udemy Certified) · HTML5 &amp; CSS3 Web Standards (W3Schools Certified)
+                        </p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
     <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <!-- Fancybox JS -->
-    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
-    <script>
-        // Initialize AOS
-        AOS.init({
-            duration: 800,
-            easing: 'ease-out-cubic',
-            once: true,
-            offset: 50
-        });
-
-        // Initialize Fancybox
-        Fancybox.bind("[data-fancybox]", {
-            loop: true,
-            buttons: ["zoom", "slideShow", "fullScreen", "close"]
-        });
-
-        // Smooth scrolling for Anchor Links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    targetElement.scrollIntoView({ behavior: 'smooth' });
-                }
-            });
-        });
-
-        // Navbar blur effect on scroll
-        const navbar = document.querySelector('.navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
-
-        // Dynamic Cursor & Background Parallax (Antigravity Style)
-        const cursorGlow = document.getElementById('cursor-glow');
-        const orb1 = document.querySelector('.orb-1');
-        const orb2 = document.querySelector('.orb-2');
-
-        let mouseX = window.innerWidth / 2;
-        let mouseY = window.innerHeight / 2;
-        let glowX = mouseX;
-        let glowY = mouseY;
-
-        document.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-
-            // Interactive background orbs parallax (immediate)
-            const x = e.clientX / window.innerWidth - 0.5;
-            const y = e.clientY / window.innerHeight - 0.5;
-
-            if (orb1) orb1.style.transform = `translate3d(${x * -100}px, ${y * -100}px, 0)`;
-            if (orb2) orb2.style.transform = `translate3d(${x * 100}px, ${y * 100}px, 0)`;
-        });
-
-        function animateGlow() {
-            // Smoothly interpolate current glow position towards mouse position
-            glowX += (mouseX - glowX) * 0.08;
-            glowY += (mouseY - glowY) * 0.08;
-
-            if (cursorGlow) {
-                // Add a continuous slow rotation effect
-                const rotation = Date.now() / 20;
-                cursorGlow.style.transform = `translate3d(calc(${glowX}px - 50%), calc(${glowY}px - 50%), 0) rotate(${rotation}deg)`;
-            }
-            requestAnimationFrame(animateGlow);
-        }
-
-        animateGlow();
-
-        // Contact Form Handling via FormSubmit
-        const form = document.querySelector('form[name="contact"]');
-        const formSuccess = document.getElementById('formSuccess');
-
-        if (form) {
-            form.addEventListener('submit', function (e) {
-                e.preventDefault();
-                const submitBtn = this.querySelector('button[type="submit"]');
-                const originalText = submitBtn.innerHTML;
-
-                submitBtn.disabled = true;
-                submitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin me-2"></i> Sending...';
-
-                // Send request to FormSubmit
-                fetch("https://formsubmit.co/ajax/dragosamuel443@gmail.com", {
-                    method: "POST",
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        name: document.getElementById('name').value,
-                        email: document.getElementById('email').value,
-                        subject: document.getElementById('subject').value,
-                        message: document.getElementById('message').value
-                    })
-                })
-                    .then(response => response.json())
-                    .then(data => {
-                        form.reset();
-                        formSuccess.classList.remove('d-none');
-                        formSuccess.classList.replace('bg-danger', 'bg-success');
-                        formSuccess.innerHTML = '<i class="fas fa-check-circle me-2"></i> Message sent successfully! I\'ll get back to you soon.';
-                        submitBtn.disabled = false;
-                        submitBtn.innerHTML = originalText;
-
-                        setTimeout(() => {
-                            formSuccess.classList.add('d-none');
-                        }, 5000);
-                    })
-                    .catch(error => {
-                        console.error(error);
-                        formSuccess.classList.remove('d-none');
-                        formSuccess.classList.replace('bg-success', 'bg-danger');
-                        formSuccess.innerHTML = '<i class="fas fa-exclamation-circle me-2"></i> Oops! Something went wrong.';
-                        submitBtn.disabled = false;
-                        submitBtn.innerHTML = originalText;
-
-                        setTimeout(() => {
-                            formSuccess.classList.add('d-none');
-                        }, 5000);
-                    });
-            });
-        }
-    </script>
+    <script src="app.js" defer></script>
 </body>
 
 </html>

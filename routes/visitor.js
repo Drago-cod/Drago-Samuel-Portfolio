@@ -1,4 +1,5 @@
 const express = require('express');
+const mongoose = require('mongoose');
 const Visitor = require('../models/Visitor');
 
 const router = express.Router();
@@ -9,12 +10,16 @@ router.get('/health', (req, res) => {
 
 router.post('/', async (req, res) => {
   try {
-    const { ip, userAgent, page } = req.body;
+    const rawPage = req.body && typeof req.body.page === 'string' ? req.body.page.trim() : '/';
+    const page = rawPage.slice(0, 200) || '/';
+    const ip = req.ip || req.socket.remoteAddress || 'unknown';
+    const userAgent = (req.get('user-agent') || 'unknown').slice(0, 300);
 
-    if (!ip || !userAgent || !page) {
-      return res.status(400).json({
-        success: false,
-        message: 'Visitor details are incomplete.',
+    if (mongoose.connection.readyState !== 1) {
+      return res.status(202).json({
+        success: true,
+        stored: false,
+        message: 'Visitor tracking deferred while database is offline.',
       });
     }
 
@@ -23,6 +28,7 @@ router.post('/', async (req, res) => {
 
     return res.status(201).json({
       success: true,
+      stored: true,
       message: 'Visitor recorded successfully.',
     });
   } catch (error) {
@@ -35,4 +41,3 @@ router.post('/', async (req, res) => {
 });
 
 module.exports = router;
- 
