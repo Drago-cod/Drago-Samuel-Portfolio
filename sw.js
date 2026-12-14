@@ -1,12 +1,12 @@
-const CACHE_NAME = 'drago-portfolio-v4';
+const CACHE_NAME = 'drago-portfolio-v6';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
-  './styles.css',
-  './theme-init.js',
-  './sfx.js',
-  './fx.js',
-  './app.js',
+  './styles.css?v=6',
+  './theme-init.js?v=6',
+  './sfx.js?v=6',
+  './fx.js?v=6',
+  './app.js?v=6',
   './manifest.webmanifest',
   './img/portrait-hero.webp',
   './img/portrait-hero.jpg',
@@ -42,7 +42,15 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html')) {
+  // Network-first for HTML, CSS, and JS so updates ALWAYS show immediately when online
+  const isCodeOrDoc =
+    req.mode === 'navigate' ||
+    url.pathname.endsWith('/') ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.css') ||
+    url.pathname.endsWith('.js');
+
+  if (isCodeOrDoc) {
     event.respondWith(
       fetch(req)
         .then((res) => {
@@ -52,11 +60,12 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() => caches.match(req).then((m) => m || caches.match('./index.html')))
     );
     return;
   }
 
+  // Stale-while-revalidate for optimized images & manifest
   event.respondWith(
     caches.match(req).then((cached) => {
       const networkFetch = fetch(req)

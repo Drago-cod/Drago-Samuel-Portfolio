@@ -324,7 +324,6 @@
     const mobileDrawer = document.getElementById('mobileDrawer');
     const toastEl = document.getElementById('toast');
 
-    const kampalaClock = document.getElementById('kampalaClock');
     const heroStatusDot = document.getElementById('heroStatusDot');
     const heroStatusText = document.getElementById('heroStatusText');
     const contactLiveStatus = document.getElementById('contactLiveStatus');
@@ -421,7 +420,7 @@
         if (!ACCENTS[accent]) return;
         html.setAttribute('data-accent', accent);
         try {
-            localStorage.setItem('portfolio-accent', accent);
+            localStorage.setItem('portfolio-accent-v2', accent);
         } catch (e) {}
 
         document.querySelectorAll('[data-accent-pick]').forEach((btn) => {
@@ -525,7 +524,6 @@
 
     function updateKampalaClock() {
         const info = getKampalaStatus();
-        if (kampalaClock) kampalaClock.textContent = `KAMPALA · ${info.timeStr} EAT`;
         if (heroStatusDot) heroStatusDot.classList.toggle('is-away', !info.isOnline);
         if (heroStatusText) {
             heroStatusText.textContent = info.isOnline
@@ -1736,12 +1734,30 @@
     }
 
     /* ----------------------------------------------------------------------
-       PWA Offline Service Worker Registration
+       PWA Offline Service Worker (Production HTTPS Only; Auto-Clear Localhost)
     ---------------------------------------------------------------------- */
-    if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
-        window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./sw.js').catch(() => {});
-        });
+    if ('serviceWorker' in navigator) {
+        const isLocalDev =
+            window.location.hostname === 'localhost' ||
+            window.location.hostname === '127.0.0.1' ||
+            window.location.hostname === '[::1]';
+
+        if (isLocalDev) {
+            navigator.serviceWorker
+                .getRegistrations()
+                .then((regs) => Promise.all(regs.map((r) => r.unregister())))
+                .catch(() => {});
+            if ('caches' in window) {
+                caches
+                    .keys()
+                    .then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
+                    .catch(() => {});
+            }
+        } else if (window.location.protocol === 'https:') {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
     }
 
     /* ----------------------------------------------------------------------

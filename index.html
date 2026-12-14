@@ -24,7 +24,7 @@
     <link rel="manifest" href="manifest.webmanifest">
 
     <!-- Prevent Theme Flash -->
-    <script src="theme-init.js"></script>
+    <script src="theme-init.js?v=6"></script>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +34,7 @@
         rel="stylesheet">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=6">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -348,11 +348,19 @@
                                     <span class="hud-inner-corner hic-br"></span>
                                 </div>
 
-                                <!-- Left-Mid Staggered Auth Terminal -->
-                                <div class="hud-auth-feed">
-                                    <span class="auth-line al-1">&gt; ACCESSING...</span>
-                                    <span class="auth-line al-2">&gt; AUTHENTICATING...</span>
-                                    <span class="auth-line al-3">&gt; ACCESS GRANTED &#10003;</span>
+                                <!-- Left Faint System Telemetry + Staggered Auth Terminal -->
+                                <div class="hud-left-telemetry">
+                                    <div class="hud-code-col">
+                                        <span>0x7F · SYS.INIT</span>
+                                        <span>ENC // AES-256</span>
+                                        <span>NODE: KLA-UG01</span>
+                                        <span>UID: SAMMIEPRO</span>
+                                    </div>
+                                    <div class="hud-auth-feed">
+                                        <span class="auth-line al-1">&gt; ACCESSING...</span>
+                                        <span class="auth-line al-2">&gt; AUTHENTICATING...</span>
+                                        <span class="auth-line al-3">&gt; ACCESS GRANTED &#10003;</span>
+                                    </div>
                                 </div>
 
                                 <!-- Top-Right Autonomous Status & Oscilloscope -->
@@ -375,14 +383,17 @@
                                                 stroke-linejoin="round" />
                                         </svg>
                                     </div>
+                                    <div class="hud-right-meta">
+                                        <span>SYNC // 99.8%</span>
+                                        <span>STATUS: ACTIVE</span>
+                                    </div>
                                 </div>
                             </div>
 
                             <!-- Persistent Bottom Editorial Scrim & Metadata -->
                             <div class="portrait-scrim">
                                 <span class="scrim-left">DS &middot; 2026</span>
-                                <span class="scrim-clock" id="kampalaClock">KAMPALA &middot; EAT</span>
-                                <span class="scrim-right">// DEVELOPER</span>
+                                <span class="scrim-right">// ENGINEER</span>
                             </div>
                         </div>
                     </div>
@@ -1519,9 +1530,9 @@
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
     <!-- Scripts -->
-    <script src="sfx.js" defer></script>
-    <script src="fx.js" defer></script>
-    <script src="app.js" defer></script>
+    <script src="sfx.js?v=6" defer></script>
+    <script src="fx.js?v=6" defer></script>
+    <script src="app.js?v=6" defer></script>
 </body>
 
 </html>
