@@ -1968,18 +1968,32 @@ html.has-custom-cursor textarea {
     border: 1px solid var(--border);
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 11px;
     font-size: 0.84rem;
     font-weight: 500;
     color: var(--text);
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
-.stage-tool-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
+.stage-tool-pill:hover {
+    border-color: var(--border-accent);
+    background: var(--surface-subtle);
+}
+
+.stage-tool-ico {
+    width: 22px;
+    height: 22px;
     flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+}
+
+.stage-tool-ico svg {
+    width: 20px;
+    height: 20px;
+    display: block;
 }
 
 .stage-projects-list {
@@ -2018,24 +2032,47 @@ html.has-custom-cursor textarea {
     color: var(--text-muted);
 }
 
-/* Infinite Scrolling Tech Marquee */
+/* Infinite Scrolling Brand Tech Icon Marquee */
 .tech-marquee {
     margin-top: 20px;
-    padding: 14px 0;
+    padding: 12px 38px;
     border-radius: var(--radius-pill);
     background: var(--surface);
     border: 1px solid var(--border);
-    overflow: hidden;
     position: relative;
-    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    display: flex;
+    align-items: center;
+}
+
+.marquee-edge {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.marquee-edge-left { left: 16px; }
+.marquee-edge-right { right: 16px; }
+
+.marquee-viewport {
+    width: 100%;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
 }
 
 .marquee-track {
     display: flex;
-    gap: 14px;
+    align-items: center;
+    gap: 34px;
     width: max-content;
-    animation: marqueeScroll 28s linear infinite;
+    padding: 4px 12px;
+    animation: marqueeScroll 30s linear infinite;
 }
 
 .tech-marquee:hover .marquee-track {
@@ -2047,21 +2084,28 @@ html.has-custom-cursor textarea {
     to { transform: translateX(-50%); }
 }
 
-.marquee-pill {
-    padding: 7px 15px;
-    border-radius: var(--radius-pill);
-    background: var(--bg);
-    border: 1px solid var(--border);
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    font-weight: 500;
-    color: var(--text-secondary);
-    white-space: nowrap;
+.marquee-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    flex-shrink: 0;
+    transition: transform 200ms var(--ease-out), filter 200ms ease, background-color 200ms ease;
 }
 
-.marquee-pill:hover {
-    border-color: var(--border-accent);
-    color: var(--accent);
+.tech-brand-svg {
+    width: 28px;
+    height: 28px;
+    display: block;
+}
+
+.marquee-icon:hover {
+    transform: translateY(-2px) scale(1.18);
+    background: var(--accent-soft);
+    filter: drop-shadow(0 0 10px rgba(var(--accent-rgb), 0.55));
 }
 
 .cert-strip {

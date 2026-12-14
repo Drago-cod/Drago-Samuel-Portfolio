@@ -24,7 +24,7 @@
     <link rel="manifest" href="manifest.webmanifest">
 
     <!-- Prevent Theme Flash -->
-    <script src="theme-init.js?v=7"></script>
+    <script src="theme-init.js?v=9"></script>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +34,7 @@
         rel="stylesheet">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="styles.css?v=7">
+    <link rel="stylesheet" href="styles.css?v=9">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -623,41 +623,175 @@
                     </div>
                 </div>
 
-                <!-- Infinite Tech Stack Icon Marquee -->
+                <!-- Reusable Multi-Color Brand Tech Icon Sprite -->
+                <svg class="sr-only" aria-hidden="true" focusable="false">
+                    <defs>
+                        <!-- HTML5 -->
+                        <symbol id="ico-html5" viewBox="0 0 32 32">
+                            <path fill="#E34F26" d="M4 2l2.18 24.48L16 29.2l9.82-2.72L28 2H4z" />
+                            <path fill="#EF652A" d="M16 4v23.1l7.95-2.2L25.8 4H16z" />
+                            <path fill="#EBEBEB" d="M16 12.8h-4.1l-.28-3.2H16V6.5H8.3l.85 9.4H16v-3.1zm0 8.1l-3.45-.93-.22-2.47H9.2l.43 4.88L16 24.2v-3.3z" />
+                            <path fill="#FFFFFF" d="M16 12.8v3.1h3.82l-.36 4.07L16 20.9v3.3l6.36-1.76.85-9.64H16zm0-6.3v3.1h7.48l.28-3.1H16z" />
+                        </symbol>
+                        <!-- CSS3 -->
+                        <symbol id="ico-css3" viewBox="0 0 32 32">
+                            <path fill="#1572B6" d="M4 2l2.18 24.48L16 29.2l9.82-2.72L28 2H4z" />
+                            <path fill="#33A9DC" d="M16 4v23.1l7.95-2.2L25.8 4H16z" />
+                            <path fill="#FFFFFF" d="M16 12.7h4.2l.29-3.2H16V6.4h7.7l-.86 9.5-.58 6.45L16 24.1v-3.25l3.48-.94.3-3.36H16v-3.85z" />
+                            <path fill="#EBEBEB" d="M16 12.7v3.1h-3.86l-.29-3.1H16zm-4.44-6.3H16v3.1h-4.16l-.28-3.1zm4.44 14.45v3.25l-6.3-1.75-.43-4.8h3.12l.22 2.4 3.39.9z" />
+                        </symbol>
+                        <!-- JavaScript -->
+                        <symbol id="ico-js" viewBox="0 0 32 32">
+                            <rect x="2" y="2" width="28" height="28" rx="4" fill="#F7DF1E" />
+                            <path fill="#111111" d="M17.3 23.6c.54.9 1.25 1.56 2.5 1.56 1.05 0 1.72-.52 1.72-1.25 0-.87-.7-1.18-1.85-1.69l-.63-.27c-1.83-.78-3.05-1.76-3.05-3.82 0-1.9 1.45-3.35 3.72-3.35 1.62 0 2.78.56 3.62 2.04l-1.98 1.27c-.44-.78-.91-1.09-1.64-1.09-.75 0-1.22.47-1.22 1.09 0 .76.47 1.07 1.57 1.55l.63.27c2.16.92 3.38 1.87 3.38 3.98 0 2.28-1.8 3.53-4.21 3.53-2.36 0-3.88-1.12-4.63-2.6l2.07-1.22zm-8.6.25c.4.7.75 1.3 1.62 1.3.83 0 1.35-.32 1.35-1.58V15h2.52v8.62c0 2.61-1.53 3.8-3.77 3.8-2.02 0-3.19-1.05-3.78-2.31l2.06-1.26z" />
+                        </symbol>
+                        <!-- Python -->
+                        <symbol id="ico-python" viewBox="0 0 32 32">
+                            <path fill="#3776AB" d="M15.88 2.5c-6.8 0-6.38 2.95-6.38 2.95l.01 3.05h6.5v.92H6.93S2.5 8.92 2.5 15.86c0 6.94 3.86 6.7 3.86 6.7h2.3v-3.22s-.12-3.86 3.8-3.86h6.54s3.67.06 3.67-3.55V6.02s.56-3.52-6.79-3.52zm-3.63 2.04a1.18 1.18 0 1 1 0 2.36 1.18 1.18 0 0 1 0-2.36z" />
+                            <path fill="#FFD43B" d="M16.12 29.5c6.8 0 6.38-2.95 6.38-2.95l-.01-3.05h-6.5v-.92h9.08s4.43.5 4.43-6.44c0-6.94-3.86-6.7-3.86-6.7h-2.3v3.22s.12 3.86-3.8 3.86h-6.54s-3.67-.06-3.67 3.55v5.91s-.56 3.52 6.79 3.52zm3.63-2.04a1.18 1.18 0 1 1 0-2.36 1.18 1.18 0 0 1 0 2.36z" />
+                        </symbol>
+                        <!-- Pandas -->
+                        <symbol id="ico-pandas" viewBox="0 0 32 32">
+                            <rect x="6" y="4" width="3.6" height="10" rx="1" fill="#7B8CDE" />
+                            <rect x="6" y="16" width="3.6" height="3.6" rx="1" fill="#FFCA00" />
+                            <rect x="6" y="21.5" width="3.6" height="6.5" rx="1" fill="#7B8CDE" />
+                            <rect x="12.6" y="2" width="3.6" height="26" rx="1" fill="#A5B4FC" />
+                            <rect x="19.2" y="4" width="3.6" height="6.5" rx="1" fill="#7B8CDE" />
+                            <rect x="19.2" y="12.4" width="3.6" height="3.6" rx="1" fill="#E70488" />
+                            <rect x="19.2" y="18" width="3.6" height="10" rx="1" fill="#7B8CDE" />
+                            <rect x="25.6" y="4" width="3.2" height="19" rx="1" fill="#6366F1" />
+                        </symbol>
+                        <!-- Flask -->
+                        <symbol id="ico-flask" viewBox="0 0 32 32">
+                            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4h8M13.5 4v6.6L6.6 23.4A3 3 0 0 0 9.2 28h13.6a3 3 0 0 0 2.6-4.6L18.5 10.6V4" />
+                            <path fill="#38BDF8" fill-opacity="0.85" d="M9.6 20.5h12.8l2 3.6a1.4 1.4 0 0 1-1.2 2.1H8.8a1.4 1.4 0 0 1-1.2-2.1l2-3.6z" />
+                            <circle cx="14" cy="23.5" r="1.2" fill="#E0F2FE" />
+                            <circle cx="18.5" cy="22.2" r="0.9" fill="#E0F2FE" />
+                        </symbol>
+                        <!-- Node.js -->
+                        <symbol id="ico-nodejs" viewBox="0 0 32 32">
+                            <path fill="#539E43" d="M16 2L4 8.9v14.2L16 30l12-6.9V8.9L16 2z" />
+                            <path fill="#68C354" d="M16 4.8L6.5 10.3v11.4L16 27.2l9.5-5.5V10.3L16 4.8z" />
+                            <path fill="#07150A" d="M15.6 10.2h2.2v8.2c0 2.4-1.4 3.6-3.7 3.6-1.8 0-3-.9-3.6-2.1l1.9-1.1c.3.6.7 1.1 1.5 1.1.9 0 1.7-.4 1.7-1.6v-8.1zm4.6 9.5c.5.8 1.2 1.3 2.3 1.3.9 0 1.5-.4 1.5-1.1 0-.7-.5-1-1.6-1.4l-.6-.2c-1.7-.7-2.7-1.6-2.7-3.4 0-1.7 1.3-3 3.3-3 1.4 0 2.4.5 3.1 1.7l-1.7 1.1c-.4-.6-.8-.9-1.4-.9-.7 0-1.1.4-1.1.9 0 .6.4.9 1.4 1.3l.6.2c1.9.8 3 1.7 3 3.6 0 2-1.6 3.2-3.8 3.2-2.1 0-3.4-1-4.1-2.3l1.8-1z" />
+                        </symbol>
+                        <!-- PHP -->
+                        <symbol id="ico-php" viewBox="0 0 32 32">
+                            <ellipse cx="16" cy="16" rx="14.5" ry="9.2" fill="#777BB4" stroke="#B0B3D6" stroke-width="1.2" />
+                            <path fill="#FFFFFF" d="M6.4 19.6l1.3-6.8h3.1c1.4 0 2.2.7 2 2.1-.2 1.6-1.4 2.6-2.9 2.6H8.4l-.4 2.1H6.4zm2.3-3.4h1.1c.7 0 1.2-.4 1.3-1.1.1-.6-.2-.9-.9-.9H9l-.3 2zm4.8 3.4l1.3-6.8h1.6l-.4 1.9h1.3c1.2 0 1.8.6 1.6 1.8l-.6 3.1h-1.6l.5-2.8c.1-.5-.1-.8-.7-.8h-1l-.5 3.6h-1.6zm6.1 0l1.3-6.8H24c1.4 0 2.2.7 2 2.1-.2 1.6-1.4 2.6-2.9 2.6h-1.5l-.4 2.1h-1.6zm2.3-3.4H23c.7 0 1.2-.4 1.3-1.1.1-.6-.2-.9-.9-.9h-1.2l-.3 2z" />
+                        </symbol>
+                        <!-- MySQL -->
+                        <symbol id="ico-mysql" viewBox="0 0 32 32">
+                            <ellipse cx="16" cy="8.5" rx="10.5" ry="4.2" fill="#00758F" />
+                            <path fill="#00758F" d="M5.5 8.5v6c0 2.3 4.7 4.2 10.5 4.2s10.5-1.9 10.5-4.2v-6c0 2.3-4.7 4.2-10.5 4.2S5.5 10.8 5.5 8.5z" />
+                            <path fill="#F29111" d="M5.5 16.5v6.8c0 2.3 4.7 4.2 10.5 4.2s10.5-1.9 10.5-4.2v-6.8c0 2.3-4.7 4.2-10.5 4.2S5.5 18.8 5.5 16.5z" />
+                            <ellipse cx="16" cy="8.5" rx="6.8" ry="1.9" fill="#38BDF8" fill-opacity="0.35" />
+                        </symbol>
+                        <!-- MongoDB -->
+                        <symbol id="ico-mongodb" viewBox="0 0 32 32">
+                            <path fill="#47A248" d="M16.2 2.6c-.4-.6-.8-.6-1.1 0C12.8 6.5 8.6 10.5 8.6 17.1c0 5.3 3.7 8.8 6.5 10.2l.4 2.5h1.2l.3-2.5c2.8-1.4 6.5-4.9 6.5-10.2 0-6.6-4.2-10.6-7.3-14.5z" />
+                            <path fill="#6BD16C" d="M16 2.6c3.1 3.9 7.3 7.9 7.3 14.5 0 5.3-3.7 8.8-6.5 10.2L16 2.6z" />
+                            <path fill="#D9F99D" d="M15.6 11h.9v15.4h-.9z" />
+                        </symbol>
+                        <!-- Bootstrap -->
+                        <symbol id="ico-bootstrap" viewBox="0 0 32 32">
+                            <rect x="3" y="4" width="26" height="24" rx="6" fill="#7952B3" />
+                            <path fill="#FFFFFF" d="M11.6 9.2h5.4c2.4 0 4 1.2 4 3.3 0 1.4-.9 2.5-2.2 2.9v.1c1.7.3 2.8 1.5 2.8 3.3 0 2.4-1.8 4-4.7 4h-5.3V9.2zm2.5 5.4h2.4c1.3 0 2.1-.6 2.1-1.7 0-1.1-.7-1.6-2-1.6h-2.5v3.3zm0 6h2.8c1.5 0 2.3-.7 2.3-1.9 0-1.2-.8-1.9-2.4-1.9h-2.7v3.8z" />
+                        </symbol>
+                        <!-- Figma -->
+                        <symbol id="ico-figma" viewBox="0 0 32 32">
+                            <path fill="#0ACF83" d="M11.5 29a4.5 4.5 0 0 0 4.5-4.5V20h-4.5a4.5 4.5 0 0 0 0 9z" />
+                            <path fill="#A259FF" d="M7 15.5A4.5 4.5 0 0 1 11.5 11H16v9h-4.5A4.5 4.5 0 0 1 7 15.5z" />
+                            <path fill="#F24E1E" d="M7 6.5A4.5 4.5 0 0 1 11.5 2H16v9h-4.5A4.5 4.5 0 0 1 7 6.5z" />
+                            <path fill="#FF7262" d="M16 2h4.5a4.5 4.5 0 0 1 0 9H16V2z" />
+                            <circle cx="20.5" cy="15.5" r="4.5" fill="#1ABCFE" />
+                        </symbol>
+                        <!-- Web Audio API -->
+                        <symbol id="ico-webaudio" viewBox="0 0 32 32">
+                            <rect x="3" y="13" width="3.2" height="6" rx="1.6" fill="#22C55E" />
+                            <rect x="8.4" y="8" width="3.2" height="16" rx="1.6" fill="#4ADE80" />
+                            <rect x="14.2" y="4" width="3.4" height="24" rx="1.7" fill="#10B981" />
+                            <rect x="20.2" y="9" width="3.2" height="14" rx="1.6" fill="#4ADE80" />
+                            <rect x="25.8" y="12.5" width="3.2" height="7" rx="1.6" fill="#22C55E" />
+                        </symbol>
+                        <!-- Git -->
+                        <symbol id="ico-git" viewBox="0 0 32 32">
+                            <path fill="#F05032" d="M29.4 14.6L17.4 2.6a2 2 0 0 0-2.8 0l-2.5 2.5 3.2 3.2a2.4 2.4 0 0 1 3 3l3.1 3.1a2.4 2.4 0 1 1-1.4 1.4l-2.9-2.9v7.6a2.4 2.4 0 1 1-2 0v-7.8a2.4 2.4 0 0 1-1.3-3.1l-3.1-3.1L2.6 14.6a2 2 0 0 0 0 2.8l12 12a2 2 0 0 0 2.8 0l12-12a2 2 0 0 0 0-2.8z" />
+                        </symbol>
+                        <!-- GitHub -->
+                        <symbol id="ico-github" viewBox="0 0 32 32">
+                            <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M16 2.5C8.54 2.5 2.5 8.54 2.5 16c0 5.97 3.87 11.03 9.23 12.82.68.12.92-.29.92-.65 0-.32-.01-1.39-.02-2.52-3.75.81-4.55-1.59-4.55-1.59-.61-1.56-1.5-1.97-1.5-1.97-1.23-.84.09-.82.09-.82 1.36.09 2.07 1.39 2.07 1.39 1.21 2.07 3.17 1.47 3.94 1.13.12-.88.47-1.47.86-1.81-3-.34-6.15-1.5-6.15-6.67 0-1.47.53-2.68 1.39-3.62-.14-.34-.6-1.72.13-3.58 0 0 1.13-.36 3.71 1.38a12.9 12.9 0 0 1 6.76 0c2.58-1.74 3.71-1.38 3.71-1.38.73 1.86.27 3.24.13 3.58.86.94 1.39 2.15 1.39 3.62 0 5.19-3.16 6.33-6.17 6.66.49.42.92 1.25.92 2.52 0 1.82-.02 3.28-.02 3.73 0 .36.25.78.93.65C25.63 27.03 29.5 21.97 29.5 16 29.5 8.54 23.46 2.5 16 2.5z" />
+                        </symbol>
+                        <!-- Linux Tux -->
+                        <symbol id="ico-linux" viewBox="0 0 32 32">
+                            <path fill="#1E293B" stroke="#94A3B8" stroke-width="0.9" d="M16 3c-3.2 0-5.1 2.4-5.1 6.1 0 1.7.4 3.1.2 4.3-.3 1.8-3.6 5.2-3.6 9.3 0 2.4 1.3 4.1 3.4 4.8h10.2c2.1-.7 3.4-2.4 3.4-4.8 0-4.1-3.3-7.5-3.6-9.3-.2-1.2.2-2.6.2-4.3C21.1 5.4 19.2 3 16 3z" />
+                            <ellipse cx="16" cy="20.4" rx="5.1" ry="6.2" fill="#F8FAFC" />
+                            <circle cx="14.1" cy="8.7" r="1.35" fill="#FFFFFF" />
+                            <circle cx="17.9" cy="8.7" r="1.35" fill="#FFFFFF" />
+                            <circle cx="14.3" cy="8.7" r="0.65" fill="#0F172A" />
+                            <circle cx="17.7" cy="8.7" r="0.65" fill="#0F172A" />
+                            <path fill="#F59E0B" d="M13.5 11.2c1.4-.9 3.6-.9 5 0-.8 1.5-1.7 2.1-2.5 2.1s-1.7-.6-2.5-2.1z" />
+                            <ellipse cx="11.4" cy="27.2" rx="3.4" ry="1.7" fill="#F59E0B" />
+                            <ellipse cx="20.6" cy="27.2" rx="3.4" ry="1.7" fill="#F59E0B" />
+                        </symbol>
+                        <!-- Express / API Fallback -->
+                        <symbol id="ico-api" viewBox="0 0 32 32">
+                            <rect x="4" y="6" width="24" height="20" rx="4" fill="none" stroke="#22C55E" stroke-width="2" />
+                            <path fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M11 13l-3 3 3 3M21 13l3 3-3 3M17.5 11l-3 10" />
+                        </symbol>
+                        <!-- Cloud / Deploy Fallback -->
+                        <symbol id="ico-cloud" viewBox="0 0 32 32">
+                            <path fill="#38BDF8" d="M23.5 25H9.5a5.5 5.5 0 0 1-.8-10.94A7.5 7.5 0 0 1 23.2 12.2a5.5 5.5 0 0 1 .3 12.8z" />
+                            <path fill="#0F172A" d="M16 14l4 4h-2.5v4h-3v-4H12l4-4z" />
+                        </symbol>
+                        <!-- Shield / Security / Quality Fallback -->
+                        <symbol id="ico-shield" viewBox="0 0 32 32">
+                            <path fill="#10B981" fill-opacity="0.22" stroke="#22C55E" stroke-width="2" d="M16 3.5L6 7.8v7.6c0 6.2 4.3 11.7 10 13.1 5.7-1.4 10-6.9 10-13.1V7.8L16 3.5z" />
+                            <path fill="none" stroke="#4ADE80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M11.8 16.2l2.9 2.9 5.7-6" />
+                        </symbol>
+                    </defs>
+                </svg>
+
+                <!-- Infinite Tech Stack Brand Icon Marquee -->
                 <div class="tech-marquee reveal" aria-label="Technologies marquee">
-                    <div class="marquee-track">
-                        <span class="marquee-pill">HTML5</span>
-                        <span class="marquee-pill">CSS3</span>
-                        <span class="marquee-pill">JavaScript ES6+</span>
-                        <span class="marquee-pill">Python</span>
-                        <span class="marquee-pill">Pandas</span>
-                        <span class="marquee-pill">Flask</span>
-                        <span class="marquee-pill">Node.js</span>
-                        <span class="marquee-pill">PHP</span>
-                        <span class="marquee-pill">MySQL</span>
-                        <span class="marquee-pill">MongoDB</span>
-                        <span class="marquee-pill">Bootstrap</span>
-                        <span class="marquee-pill">Figma</span>
-                        <span class="marquee-pill">Web Audio API</span>
-                        <span class="marquee-pill">Git &amp; GitHub</span>
-                        <span class="marquee-pill">Linux</span>
-                        <!-- Duplicate set for seamless loop -->
-                        <span class="marquee-pill" aria-hidden="true">HTML5</span>
-                        <span class="marquee-pill" aria-hidden="true">CSS3</span>
-                        <span class="marquee-pill" aria-hidden="true">JavaScript ES6+</span>
-                        <span class="marquee-pill" aria-hidden="true">Python</span>
-                        <span class="marquee-pill" aria-hidden="true">Pandas</span>
-                        <span class="marquee-pill" aria-hidden="true">Flask</span>
-                        <span class="marquee-pill" aria-hidden="true">Node.js</span>
-                        <span class="marquee-pill" aria-hidden="true">PHP</span>
-                        <span class="marquee-pill" aria-hidden="true">MySQL</span>
-                        <span class="marquee-pill" aria-hidden="true">MongoDB</span>
-                        <span class="marquee-pill" aria-hidden="true">Bootstrap</span>
-                        <span class="marquee-pill" aria-hidden="true">Figma</span>
-                        <span class="marquee-pill" aria-hidden="true">Web Audio API</span>
-                        <span class="marquee-pill" aria-hidden="true">Git &amp; GitHub</span>
-                        <span class="marquee-pill" aria-hidden="true">Linux</span>
+                    <span class="marquee-edge marquee-edge-left" aria-hidden="true">&laquo;</span>
+                    <div class="marquee-viewport">
+                        <div class="marquee-track">
+                            <span class="marquee-icon" title="HTML5" aria-label="HTML5" data-reticle><svg class="tech-brand-svg" aria-hidden="true"><use href="#ico-html5"></use></svg></span>
+                            <span class="marquee-icon" title="CSS3" aria-label="CSS3" data-reticle><svg class="tech-brand-svg" aria-hidden="true"><use href="#ico-css3"></use></svg></span>
+                            <span class="marquee-icon" title="JavaScript ES6+" aria-label="JavaScript ES6+" data-reticle><svg class="tech-brand-svg" aria-hidden="true"><use href="#ico-js"></use></svg></span>
+                            <span class="marquee-icon" title="Python" aria-label="Python" data-reticle><svg class="tech-brand-svg" aria-hidden="true"><use href="#ico-python"></use></svg></span>
+                            <span class="marquee-icon" title="Pandas" aria-label="Pandas" data-reticle><svg class="tech-brand-svg" aria-hidden="true"><use href="#ico-pandas"></use></svg></span>
+                            <span class="marquee-icon" title="Flask" aria-label="Flask" data-reticle><svg class="tech-brand-svg" aria-hidden="true"><use href="#ico-flask"></use></svg></span>
+                            <span class="marquee-icon" title="Node.js" aria-label="Node.js" data-reticle><svg class="tech-brand-svg" aria-hidden="true"><use href="#ico-nodejs"></use></svg></span>
+                            <span class="marquee-icon" title="PHP" aria-label="PHP" data-reticle><svg class="tech-brand-svg" aria-hidden="true"><use href="#ico-php"></use></svg></span>
+                            <span class="marquee-icon" title="MySQL" aria-label="MySQL" data-reticle><svg class="tech-brand-svg" aria-hidden="true"><use href="#ico-mysql"></use></svg></span>
+                            <span class="marquee-icon" title="MongoDB" aria-label="MongoDB" data-reticle><svg class="tech-brand-svg" aria-hidden="true"><use href="#ico-mongodb"></use></svg></span>
+                            <span class="marquee-icon" title="Bootstrap" aria-label="Bootstrap" data-reticle><svg class="tech-brand-svg" aria-hidden="true"><use href="#ico-bootstrap"></use></svg></span>
+                            <span class="marquee-icon" title="Figma" aria-label="Figma" data-reticle><svg class="tech-brand-svg" aria-hidden="true"><use href="#ico-figma"></use></svg></span>
+                            <span class="marquee-icon" title="Web Audio API" aria-label="Web Audio API" data-reticle><svg class="tech-brand-svg" aria-hidden="true"><use href="#ico-webaudio"></use></svg></span>
+                            <span class="marquee-icon" title="Git" aria-label="Git" data-reticle><svg class="tech-brand-svg" aria-hidden="true"><use href="#ico-git"></use></svg></span>
+                            <span class="marquee-icon" title="GitHub" aria-label="GitHub" data-reticle><svg class="tech-brand-svg" aria-hidden="true"><use href="#ico-github"></use></svg></span>
+                            <span class="marquee-icon" title="Linux" aria-label="Linux" data-reticle><svg class="tech-brand-svg" aria-hidden="true"><use href="#ico-linux"></use></svg></span>
+                            <!-- Duplicate set for seamless infinite loop -->
+                            <span class="marquee-icon" title="HTML5" aria-hidden="true" data-reticle><svg class="tech-brand-svg"><use href="#ico-html5"></use></svg></span>
+                            <span class="marquee-icon" title="CSS3" aria-hidden="true" data-reticle><svg class="tech-brand-svg"><use href="#ico-css3"></use></svg></span>
+                            <span class="marquee-icon" title="JavaScript ES6+" aria-hidden="true" data-reticle><svg class="tech-brand-svg"><use href="#ico-js"></use></svg></span>
+                            <span class="marquee-icon" title="Python" aria-hidden="true" data-reticle><svg class="tech-brand-svg"><use href="#ico-python"></use></svg></span>
+                            <span class="marquee-icon" title="Pandas" aria-hidden="true" data-reticle><svg class="tech-brand-svg"><use href="#ico-pandas"></use></svg></span>
+                            <span class="marquee-icon" title="Flask" aria-hidden="true" data-reticle><svg class="tech-brand-svg"><use href="#ico-flask"></use></svg></span>
+                            <span class="marquee-icon" title="Node.js" aria-hidden="true" data-reticle><svg class="tech-brand-svg"><use href="#ico-nodejs"></use></svg></span>
+                            <span class="marquee-icon" title="PHP" aria-hidden="true" data-reticle><svg class="tech-brand-svg"><use href="#ico-php"></use></svg></span>
+                            <span class="marquee-icon" title="MySQL" aria-hidden="true" data-reticle><svg class="tech-brand-svg"><use href="#ico-mysql"></use></svg></span>
+                            <span class="marquee-icon" title="MongoDB" aria-hidden="true" data-reticle><svg class="tech-brand-svg"><use href="#ico-mongodb"></use></svg></span>
+                            <span class="marquee-icon" title="Bootstrap" aria-hidden="true" data-reticle><svg class="tech-brand-svg"><use href="#ico-bootstrap"></use></svg></span>
+                            <span class="marquee-icon" title="Figma" aria-hidden="true" data-reticle><svg class="tech-brand-svg"><use href="#ico-figma"></use></svg></span>
+                            <span class="marquee-icon" title="Web Audio API" aria-hidden="true" data-reticle><svg class="tech-brand-svg"><use href="#ico-webaudio"></use></svg></span>
+                            <span class="marquee-icon" title="Git" aria-hidden="true" data-reticle><svg class="tech-brand-svg"><use href="#ico-git"></use></svg></span>
+                            <span class="marquee-icon" title="GitHub" aria-hidden="true" data-reticle><svg class="tech-brand-svg"><use href="#ico-github"></use></svg></span>
+                            <span class="marquee-icon" title="Linux" aria-hidden="true" data-reticle><svg class="tech-brand-svg"><use href="#ico-linux"></use></svg></span>
+                        </div>
                     </div>
+                    <span class="marquee-edge marquee-edge-right" aria-hidden="true">&raquo;</span>
                 </div>
 
                 <!-- Certifications Bar -->
@@ -1534,9 +1668,9 @@
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
     <!-- Scripts -->
-    <script src="sfx.js?v=7" defer></script>
-    <script src="fx.js?v=7" defer></script>
-    <script src="app.js?v=7" defer></script>
+    <script src="sfx.js?v=9" defer></script>
+    <script src="fx.js?v=9" defer></script>
+    <script src="app.js?v=9" defer></script>
 </body>
 
 </html>

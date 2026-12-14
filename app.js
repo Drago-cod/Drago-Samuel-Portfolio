@@ -685,16 +685,61 @@
         if (skillStageTitle) skillStageTitle.textContent = domain.title;
         if (skillStageDesc) skillStageDesc.textContent = domain.desc;
 
+        const TOOL_ICON_MAP = {
+            HTML5: 'ico-html5',
+            CSS3: 'ico-css3',
+            'JavaScript (ES6+)': 'ico-js',
+            Bootstrap: 'ico-bootstrap',
+            'Canvas 2D': 'ico-webaudio',
+            'WCAG Accessibility': 'ico-shield',
+            'Node.js': 'ico-nodejs',
+            'Express.js': 'ico-api',
+            PHP: 'ico-php',
+            'RESTful APIs': 'ico-api',
+            'Input Validation': 'ico-shield',
+            'Security Headers': 'ico-shield',
+            Python: 'ico-python',
+            Pandas: 'ico-pandas',
+            Flask: 'ico-flask',
+            'Data Cleaning': 'ico-pandas',
+            'Statistical Reporting': 'ico-pandas',
+            'Automation Scripts': 'ico-python',
+            MySQL: 'ico-mysql',
+            MongoDB: 'ico-mongodb',
+            Mongoose: 'ico-mongodb',
+            'Schema Design': 'ico-mysql',
+            'SQL Queries': 'ico-mysql',
+            'Data Integrity': 'ico-shield',
+            Figma: 'ico-figma',
+            Wireframing: 'ico-figma',
+            'Design Systems': 'ico-css3',
+            Typography: 'ico-html5',
+            'Micro-Interactions': 'ico-webaudio',
+            'Dark & Light UI': 'ico-css3',
+            Git: 'ico-git',
+            GitHub: 'ico-github',
+            'Pull Requests': 'ico-git',
+            'GitHub Pages': 'ico-github',
+            Netlify: 'ico-cloud',
+            'Linux CLI': 'ico-linux'
+        };
+
         if (skillToolsGrid) {
             skillToolsGrid.replaceChildren();
             domain.tools.forEach((tool) => {
                 const pill = document.createElement('div');
                 pill.className = 'stage-tool-pill';
-                const dot = document.createElement('span');
-                dot.className = 'stage-tool-dot';
+                const icoWrap = document.createElement('span');
+                icoWrap.className = 'stage-tool-ico';
+                icoWrap.setAttribute('aria-hidden', 'true');
+                const svgEl = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                const useEl = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+                useEl.setAttribute('href', `#${TOOL_ICON_MAP[tool] || 'ico-api'}`);
+                svgEl.appendChild(useEl);
+                icoWrap.appendChild(svgEl);
                 const label = document.createElement('span');
                 label.textContent = tool;
-                pill.appendChild(dot);
+                pill.appendChild(icoWrap);
                 pill.appendChild(label);
                 skillToolsGrid.appendChild(pill);
             });

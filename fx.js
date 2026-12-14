@@ -59,7 +59,7 @@
             b = Math.min(1, ab * shimmer + wave * 0.1);
         }
 
-        const gain = (light ? 0.34 : 0.44) * boost;
+        const gain = (light ? 0.16 : 0.22) * boost;
         return { r: r * gain, g: g * gain, b: b * gain };
     }
 
@@ -145,13 +145,14 @@
         const config = {
             SIM_RESOLUTION: 128,
             DYE_RESOLUTION: 1024,
-            DENSITY_DISSIPATION: 1.32,
-            VELOCITY_DISSIPATION: 0.36,
-            PRESSURE: 0.8,
-            PRESSURE_ITERATIONS: 18,
-            CURL: 28,
-            SPLAT_RADIUS: 0.00125,
-            SPLAT_FORCE: 5600
+            DENSITY_DISSIPATION: 3.6,
+            VELOCITY_DISSIPATION: 2.0,
+            PRESSURE: 0.78,
+            PRESSURE_ITERATIONS: 16,
+            CURL: 15,
+            SPLAT_RADIUS: 0.000115,
+            VELOCITY_RADIUS: 0.00032,
+            SPLAT_FORCE: 1750
         };
 
         function compileShader(type, source, keywords) {
@@ -454,19 +455,15 @@
                 vec3 n = normalize(vec3(dx, dy, length(texelSize)));
                 float diffuse = clamp(dot(n, vec3(0.0, 0.0, 1.0)) + 0.72, 0.72, 1.0);
 
-                // Two-ring soft plasma bloom corona
-                vec2 s1 = texelSize * 3.5;
-                vec2 s2 = texelSize * 8.5;
+                // Tight subtle neon plasma halo (never washes out page)
+                vec2 s1 = texelSize * 2.4;
+                vec2 s2 = texelSize * 5.2;
                 vec3 glow1 = (
                     texture2D(uTexture, vUv + vec2(s1.x, 0.0)).rgb +
                     texture2D(uTexture, vUv - vec2(s1.x, 0.0)).rgb +
                     texture2D(uTexture, vUv + vec2(0.0, s1.y)).rgb +
-                    texture2D(uTexture, vUv - vec2(0.0, s1.y)).rgb +
-                    texture2D(uTexture, vUv + vec2(s1.x, s1.y) * 0.72).rgb +
-                    texture2D(uTexture, vUv + vec2(-s1.x, s1.y) * 0.72).rgb +
-                    texture2D(uTexture, vUv + vec2(s1.x, -s1.y) * 0.72).rgb +
-                    texture2D(uTexture, vUv + vec2(-s1.x, -s1.y) * 0.72).rgb
-                ) * 0.125;
+                    texture2D(uTexture, vUv - vec2(0.0, s1.y)).rgb
+                ) * 0.25;
 
                 vec3 glow2 = (
                     texture2D(uTexture, vUv + vec2(s2.x, s2.y)).rgb +
@@ -475,19 +472,19 @@
                     texture2D(uTexture, vUv + vec2(-s2.x, -s2.y)).rgb
                 ) * 0.25;
 
-                vec3 col = c * diffuse + glow1 * 0.42 + glow2 * 0.24;
+                vec3 col = c * diffuse + glow1 * 0.26 + glow2 * 0.10;
 
-                // Incandescent white-mint core along high-energy cursor beam
+                // Keep trail pure saturated emerald; only thin incandescent tip glows icy white-mint
                 float peak = max(c.r, max(c.g, c.b));
-                float hotCore = smoothstep(0.42, 1.45, peak) * (1.0 - uLightMode * 0.55);
-                col = mix(col, vec3(0.90, 1.0, 0.96), hotCore * 0.78);
+                float hotCore = smoothstep(0.78, 1.95, peak) * (1.0 - uLightMode * 0.65);
+                col = mix(col, vec3(0.86, 1.0, 0.94), hotCore * 0.62);
 
-                // Soft HDR rolloff
-                col = 1.0 - exp(-col * 1.48);
+                // Clean tonal rolloff (prevents pale milky blowouts)
+                col = col / (1.0 + col * 0.55);
 
-                // Premultiplied-safe alpha (always >= max channel so dark screen-blend stays blazing & crisp)
+                // Premultiplied-safe alpha
                 float peakOut = max(col.r, max(col.g, col.b));
-                float a = clamp(peakOut * (1.0 + uLightMode * 0.28), peakOut, 1.0);
+                float a = clamp(peakOut * (1.0 + uLightMode * 0.25), peakOut, 1.0);
                 gl_FragColor = vec4(col, a);
             }
             `
@@ -748,13 +745,10 @@
             { passive: true }
         );
 
-        function correctRadius(radius) {
-            const aspectRatio = canvas.width / Math.max(1, canvas.height);
-            return aspectRatio > 1 ? radius * aspectRatio : radius;
-        }
-
         function splat(x, y, dx, dy, color, radiusMul) {
-            const rad = correctRadius(config.SPLAT_RADIUS * (radiusMul || 1));
+            const mul = radiusMul || 1;
+            const velRad = config.VELOCITY_RADIUS * mul;
+            const dyeRad = config.SPLAT_RADIUS * mul;
 
             gl.disable(gl.BLEND);
             gl.useProgram(splatProgram.program);
@@ -762,13 +756,13 @@
             gl.uniform1f(splatProgram.uniforms.aspectRatio, canvas.width / Math.max(1, canvas.height));
             gl.uniform2f(splatProgram.uniforms.point, x, y);
             gl.uniform3f(splatProgram.uniforms.color, dx, dy, 0.0);
-            gl.uniform1f(splatProgram.uniforms.radius, rad);
+            gl.uniform1f(splatProgram.uniforms.radius, velRad);
             blit(velocity.write, false);
             velocity.swap();
 
             gl.uniform1i(splatProgram.uniforms.uTarget, dye.read.attach(0));
             gl.uniform3f(splatProgram.uniforms.color, color.r, color.g, color.b);
-            gl.uniform1f(splatProgram.uniforms.radius, rad * 1.05);
+            gl.uniform1f(splatProgram.uniforms.radius, dyeRad);
             blit(dye.write, false);
             dye.swap();
         }
@@ -885,7 +879,7 @@
             step(dt);
             render();
 
-            if (now - lastActivity < 4600) {
+            if (now - lastActivity < 2400) {
                 window.requestAnimationFrame(loop);
             } else {
                 // Fully settled: clear display buffer and sleep at 0% GPU
@@ -903,27 +897,28 @@
             const dist = Math.hypot(x1 - x0, y1 - y0);
             if (dist < 0.25) return;
 
-            const steps = Math.max(1, Math.min(18, Math.ceil(dist / 5)));
+            const steps = Math.max(1, Math.min(14, Math.ceil(dist / 6)));
             const aspect = w / h;
             let rawDx = (x1 - x0) / w;
             let rawDy = -(y1 - y0) / h;
             if (aspect < 1) rawDx *= aspect;
             else rawDy /= aspect;
 
-            const vx = rawDx * config.SPLAT_FORCE;
-            const vy = rawDy * config.SPLAT_FORCE;
-            const overlapNorm = 1 / Math.min(steps, 3.2);
+            const maxStepVel = 95;
+            const overlapNorm = 1 / Math.min(steps, 3.0);
+            const vx = Math.max(-maxStepVel, Math.min(maxStepVel, rawDx * config.SPLAT_FORCE * overlapNorm));
+            const vy = Math.max(-maxStepVel, Math.min(maxStepVel, rawDy * config.SPLAT_FORCE * overlapNorm));
 
-            const speedBoost = 0.95 + Math.min(dist * 0.015, 0.95);
-            const dyeAtten = 1 / Math.min(steps, 3.5);
+            const speedBoost = 0.72 + Math.min(dist * 0.012, 0.55);
+            const dyeAtten = 1 / Math.max(1, steps * 0.58);
             const color = createFluidColor(performance.now() * 0.001, speedBoost * dyeAtten);
-            const radiusMul = 0.92 + Math.min(dist * 0.006, 0.42);
+            const radiusMul = 0.85 + Math.min(dist * 0.004, 0.35);
 
             for (let i = 1; i <= steps; i++) {
                 const t = i / steps;
                 const px = (x0 + (x1 - x0) * t) / w;
                 const py = 1.0 - (y0 + (y1 - y0) * t) / h;
-                splat(px, py, vx * overlapNorm, vy * overlapNorm, color, radiusMul);
+                splat(px, py, vx, vy, color, radiusMul);
             }
             wake();
         }
@@ -933,12 +928,12 @@
             const h = Math.max(1, window.innerHeight);
             const px = clientX / w;
             const py = 1.0 - clientY / h;
-            const col = createFluidColor(performance.now() * 0.001, 1.35);
+            const col = createFluidColor(performance.now() * 0.001, 0.65);
 
-            for (let i = 0; i < 4; i++) {
-                const a = (i / 4) * Math.PI * 2 + Math.random() * 0.6;
-                const force = 260 + Math.random() * 140;
-                splat(px, py, Math.cos(a) * force, Math.sin(a) * force, col, 1.35);
+            for (let i = 0; i < 3; i++) {
+                const a = (i / 3) * Math.PI * 2 + Math.random() * 0.8;
+                const force = 38 + Math.random() * 24;
+                splat(px, py, Math.cos(a) * force, Math.sin(a) * force, col, 0.85);
             }
             wake();
         }
