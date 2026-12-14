@@ -1,16 +1,15 @@
 (function () {
-  var VALID_ACCENTS = { sky: true, crimson: true, emerald: true, gold: true };
+  var VALID_ACCENTS = { emerald: true, sky: true, crimson: true, gold: true };
   try {
     var savedTheme = localStorage.getItem('portfolio-theme');
-    var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-    var theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : (prefersLight ? 'light' : 'dark');
+    var theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark';
     document.documentElement.setAttribute('data-theme', theme);
 
     var savedAccent = localStorage.getItem('portfolio-accent');
-    var accent = savedAccent && VALID_ACCENTS[savedAccent] ? savedAccent : 'sky';
+    var accent = savedAccent && VALID_ACCENTS[savedAccent] ? savedAccent : 'emerald';
     document.documentElement.setAttribute('data-accent', accent);
   } catch (e) {
     document.documentElement.setAttribute('data-theme', 'dark');
-    document.documentElement.setAttribute('data-accent', 'sky');
+    document.documentElement.setAttribute('data-accent', 'emerald');
   }
 })();
