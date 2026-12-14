@@ -59,7 +59,7 @@
             b = Math.min(1, ab * shimmer + wave * 0.1);
         }
 
-        const gain = (light ? 0.16 : 0.22) * boost;
+        const gain = (light ? 0.22 : 0.32) * boost;
         return { r: r * gain, g: g * gain, b: b * gain };
     }
 
@@ -145,14 +145,14 @@
         const config = {
             SIM_RESOLUTION: 128,
             DYE_RESOLUTION: 1024,
-            DENSITY_DISSIPATION: 3.6,
-            VELOCITY_DISSIPATION: 2.0,
-            PRESSURE: 0.78,
-            PRESSURE_ITERATIONS: 16,
-            CURL: 15,
-            SPLAT_RADIUS: 0.000115,
-            VELOCITY_RADIUS: 0.00032,
-            SPLAT_FORCE: 1750
+            DENSITY_DISSIPATION: 2.25,
+            VELOCITY_DISSIPATION: 1.15,
+            PRESSURE: 0.8,
+            PRESSURE_ITERATIONS: 18,
+            CURL: 21,
+            SPLAT_RADIUS: 0.00038,
+            VELOCITY_RADIUS: 0.00085,
+            SPLAT_FORCE: 3200
         };
 
         function compileShader(type, source, keywords) {
@@ -455,9 +455,9 @@
                 vec3 n = normalize(vec3(dx, dy, length(texelSize)));
                 float diffuse = clamp(dot(n, vec3(0.0, 0.0, 1.0)) + 0.72, 0.72, 1.0);
 
-                // Tight subtle neon plasma halo (never washes out page)
-                vec2 s1 = texelSize * 2.4;
-                vec2 s2 = texelSize * 5.2;
+                // Balanced medium neon plasma halo
+                vec2 s1 = texelSize * 3.0;
+                vec2 s2 = texelSize * 6.8;
                 vec3 glow1 = (
                     texture2D(uTexture, vUv + vec2(s1.x, 0.0)).rgb +
                     texture2D(uTexture, vUv - vec2(s1.x, 0.0)).rgb +
@@ -472,15 +472,15 @@
                     texture2D(uTexture, vUv + vec2(-s2.x, -s2.y)).rgb
                 ) * 0.25;
 
-                vec3 col = c * diffuse + glow1 * 0.26 + glow2 * 0.10;
+                vec3 col = c * diffuse + glow1 * 0.34 + glow2 * 0.16;
 
-                // Keep trail pure saturated emerald; only thin incandescent tip glows icy white-mint
+                // Saturated cyber emerald trail with crisp incandescent mint-white core
                 float peak = max(c.r, max(c.g, c.b));
-                float hotCore = smoothstep(0.78, 1.95, peak) * (1.0 - uLightMode * 0.65);
-                col = mix(col, vec3(0.86, 1.0, 0.94), hotCore * 0.62);
+                float hotCore = smoothstep(0.62, 1.65, peak) * (1.0 - uLightMode * 0.6);
+                col = mix(col, vec3(0.88, 1.0, 0.95), hotCore * 0.68);
 
-                // Clean tonal rolloff (prevents pale milky blowouts)
-                col = col / (1.0 + col * 0.55);
+                // Clean tonal rolloff (vivid without chalky blowout)
+                col = col / (1.0 + col * 0.42);
 
                 // Premultiplied-safe alpha
                 float peakOut = max(col.r, max(col.g, col.b));
@@ -879,7 +879,7 @@
             step(dt);
             render();
 
-            if (now - lastActivity < 2400) {
+            if (now - lastActivity < 3400) {
                 window.requestAnimationFrame(loop);
             } else {
                 // Fully settled: clear display buffer and sleep at 0% GPU
@@ -904,15 +904,15 @@
             if (aspect < 1) rawDx *= aspect;
             else rawDy /= aspect;
 
-            const maxStepVel = 95;
+            const maxStepVel = 170;
             const overlapNorm = 1 / Math.min(steps, 3.0);
             const vx = Math.max(-maxStepVel, Math.min(maxStepVel, rawDx * config.SPLAT_FORCE * overlapNorm));
             const vy = Math.max(-maxStepVel, Math.min(maxStepVel, rawDy * config.SPLAT_FORCE * overlapNorm));
 
-            const speedBoost = 0.72 + Math.min(dist * 0.012, 0.55);
-            const dyeAtten = 1 / Math.max(1, steps * 0.58);
+            const speedBoost = 0.85 + Math.min(dist * 0.013, 0.7);
+            const dyeAtten = 1 / Math.max(1, steps * 0.48);
             const color = createFluidColor(performance.now() * 0.001, speedBoost * dyeAtten);
-            const radiusMul = 0.85 + Math.min(dist * 0.004, 0.35);
+            const radiusMul = 0.9 + Math.min(dist * 0.005, 0.4);
 
             for (let i = 1; i <= steps; i++) {
                 const t = i / steps;
@@ -928,12 +928,12 @@
             const h = Math.max(1, window.innerHeight);
             const px = clientX / w;
             const py = 1.0 - clientY / h;
-            const col = createFluidColor(performance.now() * 0.001, 0.65);
+            const col = createFluidColor(performance.now() * 0.001, 0.95);
 
-            for (let i = 0; i < 3; i++) {
-                const a = (i / 3) * Math.PI * 2 + Math.random() * 0.8;
-                const force = 38 + Math.random() * 24;
-                splat(px, py, Math.cos(a) * force, Math.sin(a) * force, col, 0.85);
+            for (let i = 0; i < 4; i++) {
+                const a = (i / 4) * Math.PI * 2 + Math.random() * 0.7;
+                const force = 85 + Math.random() * 45;
+                splat(px, py, Math.cos(a) * force, Math.sin(a) * force, col, 1.05);
             }
             wake();
         }
