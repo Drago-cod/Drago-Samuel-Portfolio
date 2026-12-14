@@ -10,9 +10,9 @@
     };
 
     const ACCENTS = {
+        emerald: 'Cyber Emerald',
         sky: 'Electric Sky',
         crimson: 'GX Crimson',
-        emerald: 'Cyber Emerald',
         gold: 'Warm Gold'
     };
 
@@ -28,19 +28,17 @@
     const FALLBACK_REPOS = [
         {
             name: 'Drago-Samuel-Portfolio',
-            description: 'Zero-dependency interactive software engineering portfolio with GX Web Audio SFX, Ctrl+K Command Palette, CLI, and PWA caching.',
+            description: 'Zero-dependency cyber-HUD portfolio with GX Web Audio SFX, fluid cursor trail, 3D holographic globe, Ctrl+K palette, and CLI.',
             language: 'JavaScript',
             stargazers_count: 1,
-            forks_count: 0,
             html_url: 'https://github.com/Drago-cod/Drago-Samuel-Portfolio',
-            pushed_at: '2026-12-11T09:00:00Z'
+            pushed_at: '2026-12-14T15:00:00Z'
         },
         {
             name: 'lg',
             description: 'Responsive community web platform for the LG SDA Choir showcasing sacred music, events, and announcements.',
             language: 'HTML',
             stargazers_count: 1,
-            forks_count: 0,
             html_url: 'https://dragosamuel.github.io/lg/',
             pushed_at: '2026-08-21T12:00:00Z'
         },
@@ -49,7 +47,6 @@
             description: 'Personal web lab and responsive front-end design experiments built with semantic HTML5 and CSS3.',
             language: 'CSS',
             stargazers_count: 1,
-            forks_count: 0,
             html_url: 'https://dragosamuel.github.io/dra/',
             pushed_at: '2025-09-10T10:00:00Z'
         },
@@ -58,16 +55,94 @@
             description: 'Bachelor of Software Engineering coursework & portfolio repository at Bugema University.',
             language: 'JavaScript',
             stargazers_count: 1,
-            forks_count: 0,
             html_url: 'https://github.com/dragosamuel',
             pushed_at: '2025-03-21T08:00:00Z'
         }
     ];
 
+    const SKILL_DOMAINS = {
+        frontend: {
+            num: '01',
+            sub: 'INTERACTIVE LAYER',
+            title: 'Frontend Engineering',
+            desc: 'Semantic HTML5 architectures, responsive CSS Grid/Flexbox design systems, Canvas 2D FX, and accessible ES6+ JavaScript.',
+            code: 'const ui = {\n  layout: "CSS Grid + Custom Properties",\n  motion: "Canvas 2D + rAF 60fps",\n  a11y: "WCAG Keyboard & ARIA"\n};',
+            tools: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'Bootstrap', 'Canvas 2D', 'WCAG Accessibility'],
+            projects: [
+                { id: 'portfolio-studio', name: 'GX Portfolio Studio', sub: 'Cyber-HUD Interactive Web App' },
+                { id: 'lg-choir', name: 'LG SDA Choir Platform', sub: 'Responsive Organizational Portal' },
+                { id: 'web-archive', name: 'Responsive Web Archive', sub: 'Mobile-First UI Experiments' }
+            ]
+        },
+        backend: {
+            num: '02',
+            sub: 'SERVER & API LAYER',
+            title: 'Backend & REST APIs',
+            desc: 'Structured server-side applications, clean HTTP API contracts, request validation, authentication, and transactional email delivery.',
+            code: 'POST /api/inquiry\n  validate(payload) -> sanitize(html)\n  rateLimit: 50 req / 15m\n  status: 201 Created',
+            tools: ['Node.js', 'Express.js', 'PHP', 'RESTful APIs', 'Input Validation', 'Security Headers'],
+            projects: [
+                { id: 'portfolio-studio', name: 'GX Portfolio Studio', sub: 'Serverless Form & API Flows' },
+                { id: 'lg-choir', name: 'LG SDA Choir Platform', sub: 'Production Web Hosting' }
+            ]
+        },
+        python: {
+            num: '03',
+            sub: 'DATA & AUTOMATION',
+            title: 'Python & Data Tooling',
+            desc: 'Automated CSV/tabular dataset cleaning, statistical analysis, trend visualization, and lightweight Flask scripts.',
+            code: 'df = pd.read_csv("dataset.csv")\ndf = df.dropna().normalize()\nsummary = df.describe(percentiles=[.5,.9])\nexport_visual_report(summary)',
+            tools: ['Python', 'Pandas', 'Flask', 'Data Cleaning', 'Statistical Reporting', 'Automation Scripts'],
+            projects: [
+                { id: 'python-analytics', name: 'Python Data Analysis Suite', sub: 'Pandas & Visual Analytics' }
+            ]
+        },
+        databases: {
+            num: '04',
+            sub: 'PERSISTENCE LAYER',
+            title: 'Databases & Modeling',
+            desc: 'Normalized relational schema design in MySQL alongside flexible document data modeling in MongoDB.',
+            code: 'SELECT project, stack, status\nFROM engineering_builds\nWHERE production = TRUE\nORDER BY shipped_at DESC;',
+            tools: ['MySQL', 'MongoDB', 'Mongoose', 'Schema Design', 'SQL Queries', 'Data Integrity'],
+            projects: [
+                { id: 'python-analytics', name: 'Python Data Analysis Suite', sub: 'Structured Tabular Pipelines' },
+                { id: 'lg-choir', name: 'LG SDA Choir Platform', sub: 'Content & Event Architecture' }
+            ]
+        },
+        design: {
+            num: '05',
+            sub: 'EXPERIENCE CRAFT',
+            title: 'UI/UX & Interface Design',
+            desc: 'High-contrast typography hierarchies, responsive Figma wireframes, multi-theme token systems, and micro-interaction feedback.',
+            code: ':root {\n  --accent: #22c55e;\n  --ease: cubic-bezier(.22,1,.36,1);\n  --contrast: AAA;\n}',
+            tools: ['Figma', 'Wireframing', 'Design Systems', 'Typography', 'Micro-Interactions', 'Dark & Light UI'],
+            projects: [
+                { id: 'portfolio-studio', name: 'GX Portfolio Studio', sub: 'Multi-Accent Cyber Design System' },
+                { id: 'web-archive', name: 'Responsive Web Archive', sub: 'Layout & Motion Studies' }
+            ]
+        },
+        workflow: {
+            num: '06',
+            sub: 'DELIVERY PIPELINE',
+            title: 'Git, Workflows & Hosting',
+            desc: 'Clean Git branching, pull requests, peer code reviews, asset optimization with FFmpeg, and static cloud deployments.',
+            code: '$ git status -> clean\n$ ffmpeg -> -95% media payload\n$ deploy -> GitHub Pages / Netlify\n● LIVE & CACHED (SW v3)',
+            tools: ['Git', 'GitHub', 'Pull Requests', 'GitHub Pages', 'Netlify', 'Linux CLI'],
+            projects: [
+                { id: 'portfolio-studio', name: 'GX Portfolio Studio', sub: 'PWA Service Worker & WebP' },
+                { id: 'lg-choir', name: 'LG SDA Choir Platform', sub: 'Multi-Host Deployment' }
+            ]
+        }
+    };
+
     const PROJECTS = {
         'lg-choir': {
+            num: '01',
             category: 'Web Platform · Live Production',
             title: 'LG SDA Choir Web Platform',
+            summary:
+                'A responsive organizational web portal built for the LG SDA Choir to share sacred music, publish upcoming worship events, and connect community members across mobile and desktop.',
+            capabilities: ['Mobile-First Responsive Grid', 'Events & Music Showcase', 'Dual-Host High Availability'],
             overview:
                 'An organizational web presence built for the LG SDA Choir to centralize sacred music sharing, event schedules, and community announcements in a clean, mobile-accessible portal.',
             challenge:
@@ -87,27 +162,35 @@
             ]
         },
         'portfolio-studio': {
+            num: '02',
             category: 'Interactive UI Architecture · 2026',
-            title: 'Interactive Portfolio & GX Audio Studio',
+            title: 'GX Portfolio & Interactive Studio',
+            summary:
+                'A zero-dependency engineering portfolio combining a Web Audio Opera GX sound engine, luminous fluid cursor trail, corner-bracket reticle, 3D holographic globe, Ctrl+K palette, and interactive CLI.',
+            capabilities: ['Web Audio GX Synth Engine', 'Canvas 2D Fluid Trail & 3D Globe', 'PWA Offline Service Worker'],
             overview:
                 'A zero-dependency personal software engineering portfolio built with semantic HTML5, bespoke CSS3 design tokens, synthesized Opera GX Web Audio effects, and offline PWA caching.',
             challenge:
                 'Bloated template portfolios ship hundreds of kilobytes of third-party frameworks and raw images while offering little technical personality or keyboard-first usability.',
             solution:
-                'Engineered a self-contained static web architecture featuring Dark/Light + 4 Accent palettes, a Web Audio API mechanical/cyber sound synthesizer, Ctrl+K Command Palette, live interactive CLI, cached GitHub repo sync, and Service Worker offline resilience.',
+                'Engineered a self-contained static web architecture featuring Dark/Light + 4 Accent palettes, a Web Audio API mechanical/cyber sound synthesizer, Ctrl+K Command Palette, live interactive CLI, 3D holographic globe, and Service Worker offline resilience.',
             highlights: [
                 'Reduced portrait and favicon payload by over 95% via WebP/PNG optimization.',
                 'Synthesizes all Opera GX mechanical keystrokes and UI audio in <7 KB with zero audio files.',
                 'Runs anywhere as pure static files (GitHub Pages, Netlify, Vercel, or local browser) with zero build step.'
             ],
-            stack: ['HTML5', 'CSS3', 'Vanilla JS', 'Web Audio API', 'Service Worker', 'GitHub API'],
+            stack: ['HTML5', 'CSS3', 'Vanilla JS', 'Canvas 2D', 'Web Audio API', 'PWA'],
             links: [
-                { label: 'View Repository', url: 'https://github.com/Drago-cod/Drago-Samuel-Portfolio', primary: true }
+                { label: 'View Source Code', url: 'https://github.com/Drago-cod/Drago-Samuel-Portfolio', primary: true }
             ]
         },
         'python-analytics': {
+            num: '03',
             category: 'Python & Data Tooling',
-            title: 'Python Data Analysis & Visualization Suite',
+            title: 'Python Data Analysis Suite',
+            summary:
+                'Modular Python & Pandas data ingestion, cleaning, and statistical visualization toolkit designed to transform raw tabular CSV datasets into clean, repeatable visual reports.',
+            capabilities: ['Automated Pandas Cleaning', 'Statistical & Correlation Metrics', 'Visual Trend Export'],
             overview:
                 'A modular Python workflow designed to ingest raw tabular datasets, normalize missing or inconsistent fields, run descriptive statistical summaries, and generate clear visual trend outputs.',
             challenge:
@@ -125,8 +208,12 @@
             ]
         },
         'web-archive': {
+            num: '04',
             category: 'Responsive UI · Live Archive',
             title: 'Responsive Web Lab & Archive',
+            summary:
+                'A live archive of earlier web builds and front-end experiments showcasing mobile-first grid systems, semantic web foundations, and progressive CSS interaction patterns.',
+            capabilities: ['Mobile-First Fluid Breakpoints', 'Semantic HTML Foundations', 'Progressive CSS Motion'],
             overview:
                 'A live archive of earlier web builds and front-end experiments documenting foundational mastery of semantic HTML, responsive layout grids, and CSS interaction patterns.',
             challenge:
@@ -134,7 +221,7 @@
             solution:
                 'Developed and deployed iterative web interfaces testing cross-viewport responsiveness, typography hierarchy, and lightweight interaction transitions across desktop and mobile screens.',
             highlights: [
-                'Demonstrates clear engineering progression from early HTML/CSS builds to full-stack systems.',
+                'Demonstrates clear engineering progression from early HTML/CSS builds to advanced web systems.',
                 'Clean semantic structure with responsive breakpoint handling across mobile and desktop.',
                 'Hosted live on GitHub Pages and InfinityFree for public verification.'
             ],
@@ -142,6 +229,81 @@
             links: [
                 { label: 'Open Live Archive', url: 'https://dragosamuel.github.io/dra/', primary: true },
                 { label: 'Mirror Site', url: 'http://dragosamuel.infinityfreeapp.com', primary: false }
+            ]
+        }
+    };
+
+    const ARTICLES = {
+        'static-architecture': {
+            meta: 'UI ARCHITECTURE · 3 MIN READ',
+            title: 'Zero-Dependency Interactive UI: Command Palette & CLI',
+            blocks: [
+                {
+                    type: 'p',
+                    text: 'Modern browser APIs make it possible to ship rich, keyboard-first developer tools—like a Ctrl+K Command Palette, an interactive CLI, and instant dark/light + accent theming—without bundling heavy JavaScript frameworks.'
+                },
+                { type: 'h4', text: '1. Safe DOM Rendering Without innerHTML' },
+                {
+                    type: 'p',
+                    text: 'Every dynamic view—GitHub repo cards, terminal responses, command search items, and modal case studies—is built using createElement and textContent. That eliminates client-side XSS risks cleanly while keeping updates fast.'
+                },
+                {
+                    type: 'code',
+                    text: "const reply = document.createElement('div');\nreply.className = 'cli-reply';\nreply.textContent = replyText;\ncliOutput.appendChild(reply);"
+                },
+                { type: 'h4', text: '2. Zero-Flash Theme Persistence & Accessibility' },
+                {
+                    type: 'p',
+                    text: 'A tiny synchronous theme-init.js applies saved theme and accent attributes to <html> before first paint, while all modals manage keyboard focus, Escape dismissal, and aria-modal semantics cleanly.'
+                }
+            ]
+        },
+        'gx-web-audio': {
+            meta: 'AUDIO ENGINEERING · 3 MIN READ',
+            title: 'Synthesizing Opera GX UI Audio with Web Audio API',
+            blocks: [
+                {
+                    type: 'p',
+                    text: 'Shipping MP3 or WAV files for button clicks and keystrokes adds network overhead, decode latency, and repetitive robotic playback. With the browser-native Web Audio API, every UI sound can be synthesized in real time in under 7 KB of JavaScript.'
+                },
+                { type: 'h4', text: 'Why Mechanical Switches Sound Physical' },
+                {
+                    type: 'p',
+                    text: 'A plain oscillator sounds like a generic beep. Real tactile switches combine two acoustic layers: a 10–18ms bandpass-filtered white noise burst (the switch actuation click) plus a short pitch-dropping triangle wave (the keycap bottom-out thock).'
+                },
+                {
+                    type: 'code',
+                    text: 'const jitter = 0.94 + Math.random() * 0.12;\nplayNoiseBurst(t, 0.013, 3050 * jitter, 2.3, 0.17);\nplayTone({ type: "triangle", freqStart: 325 * jitter, freqEnd: 120, duration: 0.034 });'
+                },
+                { type: 'h4', text: 'Mixing & Browser Autoplay Respect' },
+                {
+                    type: 'p',
+                    text: 'Routing all voices through a DynamicsCompressorNode prevents clipping during fast typing, while deferring AudioContext initialization until the first pointerdown or keydown guarantees zero browser autoplay console warnings.'
+                }
+            ]
+        },
+        'asset-performance': {
+            meta: 'WEB PERFORMANCE · 2 MIN READ',
+            title: 'Cutting Portfolio Media Weight by Over 95%',
+            blocks: [
+                {
+                    type: 'p',
+                    text: 'Raw camera photos and unresized PNGs silently tank Largest Contentful Paint (LCP) on mobile networks. Before optimization, this portfolio shipped a 2.0 MB PNG renamed as .jpg for the hero portrait and an 8.3 MB camera photo as the browser favicon.'
+                },
+                { type: 'h4', text: 'Right-Sizing & Modern Codecs' },
+                {
+                    type: 'p',
+                    text: 'Resizing and transcoding via FFmpeg brought the hero portrait down to 95 KB (WebP with a 116 KB JPEG fallback inside <picture>), the navbar avatar to 3 KB, and the favicon to an 8 KB 64×64 PNG—a 95%+ reduction in transfer size.'
+                },
+                {
+                    type: 'code',
+                    text: '<picture>\n  <source srcset="img/portrait-hero.webp" type="image/webp">\n  <img src="img/portrait-hero.jpg" width="900" height="900" fetchpriority="high">\n</picture>'
+                },
+                { type: 'h4', text: 'Offline Resilience with a Service Worker' },
+                {
+                    type: 'p',
+                    text: 'Pairing lightweight assets with a network-first HTML / stale-while-revalidate asset Service Worker (sw.js) ensures instant repeat loads and offline availability on mobile networks.'
+                }
             ]
         }
     };
@@ -166,6 +328,24 @@
     const heroStatusDot = document.getElementById('heroStatusDot');
     const heroStatusText = document.getElementById('heroStatusText');
     const contactLiveStatus = document.getElementById('contactLiveStatus');
+
+    const skillModuleTag = document.getElementById('skillModuleTag');
+    const skillCodePreview = document.getElementById('skillCodePreview');
+    const skillModuleSub = document.getElementById('skillModuleSub');
+    const skillDomainKicker = document.getElementById('skillDomainKicker');
+    const skillStageTitle = document.getElementById('skillStageTitle');
+    const skillStageDesc = document.getElementById('skillStageDesc');
+    const skillToolsGrid = document.getElementById('skillToolsGrid');
+    const skillProjectsList = document.getElementById('skillProjectsList');
+
+    const scKicker = document.getElementById('scKicker');
+    const scTitle = document.getElementById('scTitle');
+    const scDesc = document.getElementById('scDesc');
+    const scCaps = document.getElementById('scCaps');
+    const scTags = document.getElementById('scTags');
+    const scActions = document.getElementById('scActions');
+    const scPrevBtn = document.getElementById('scPrevBtn');
+    const scNextBtn = document.getElementById('scNextBtn');
 
     const projectModal = document.getElementById('projectModal');
     const projectModalCategory = document.getElementById('projectModalCategory');
@@ -199,8 +379,13 @@
     const charCount = document.getElementById('charCount');
     const formStatus = document.getElementById('formStatus');
     const submitBtn = document.getElementById('submitBtn');
+    const botBubble = document.getElementById('botBubble');
 
     const sfx = () => window.PortfolioSFX;
+    const prefersReducedMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const supportsHoverPointer =
+        window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
     let toastTimer = null;
     let lastFocusedEl = null;
@@ -225,7 +410,7 @@
         html.setAttribute('data-theme', theme);
         const themeMeta = document.querySelector('meta[name="theme-color"]');
         if (themeMeta) {
-            themeMeta.setAttribute('content', theme === 'light' ? '#f8f9fb' : '#090b0f');
+            themeMeta.setAttribute('content', theme === 'light' ? '#f6f8f7' : '#050807');
         }
         try {
             localStorage.setItem('portfolio-theme', theme);
@@ -251,7 +436,7 @@
         }
     }
 
-    applyAccent(html.getAttribute('data-accent') || 'sky', false);
+    applyAccent(html.getAttribute('data-accent') || 'emerald', false);
 
     if (themeToggle) {
         themeToggle.addEventListener('click', () => {
@@ -283,9 +468,7 @@
             e.stopPropagation();
             setGxPopover(gxPopover.hidden);
         });
-
         gxPopover.addEventListener('click', (e) => e.stopPropagation());
-
         document.addEventListener('click', () => {
             if (!gxPopover.hidden) setGxPopover(false, true);
         });
@@ -301,26 +484,19 @@
     }
 
     if (gxVolumeSlider) {
-        gxVolumeSlider.addEventListener('input', () => {
-            sfx()?.setVolume(Number(gxVolumeSlider.value) / 100);
-        });
-        gxVolumeSlider.addEventListener('change', () => {
-            sfx()?.click();
-        });
+        gxVolumeSlider.addEventListener('input', () => sfx()?.setVolume(Number(gxVolumeSlider.value) / 100));
+        gxVolumeSlider.addEventListener('change', () => sfx()?.click());
     }
 
     document.querySelectorAll('[data-sfx-profile]').forEach((btn) => {
         btn.addEventListener('click', () => {
-            const nextProfile = btn.dataset.sfxProfile;
-            sfx()?.setProfile(nextProfile);
+            sfx()?.setProfile(btn.dataset.sfxProfile);
             showToast(`Audio profile: ${btn.textContent.trim()}`);
         });
     });
 
     document.querySelectorAll('[data-accent-pick]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            applyAccent(btn.dataset.accentPick, true);
-        });
+        btn.addEventListener('click', () => applyAccent(btn.dataset.accentPick, true));
     });
 
     /* ----------------------------------------------------------------------
@@ -329,35 +505,28 @@
     function getKampalaStatus() {
         try {
             const now = new Date();
-            const timeFmt = new Intl.DateTimeFormat('en-GB', {
+            const timeStr = new Intl.DateTimeFormat('en-GB', {
                 timeZone: 'Africa/Kampala',
                 hour: '2-digit',
                 minute: '2-digit',
                 hour12: false
-            });
-            const dayFmt = new Intl.DateTimeFormat('en-US', {
+            }).format(now);
+            const weekday = new Intl.DateTimeFormat('en-US', {
                 timeZone: 'Africa/Kampala',
                 weekday: 'short'
-            });
-            const timeStr = timeFmt.format(now);
-            const weekday = dayFmt.format(now);
+            }).format(now);
             const hour = parseInt(timeStr.split(':')[0], 10);
-            const isWeekday = !['Sat', 'Sun'].includes(weekday);
-            const isOnline = isWeekday && hour >= 8 && hour < 19;
-            return { timeStr, weekday, isOnline };
+            const isOnline = !['Sat', 'Sun'].includes(weekday) && hour >= 8 && hour < 19;
+            return { timeStr, isOnline };
         } catch (e) {
-            return { timeStr: 'EAT', weekday: '', isOnline: true };
+            return { timeStr: 'EAT', isOnline: true };
         }
     }
 
     function updateKampalaClock() {
         const info = getKampalaStatus();
-        if (kampalaClock) {
-            kampalaClock.textContent = `KAMPALA · ${info.timeStr} EAT`;
-        }
-        if (heroStatusDot) {
-            heroStatusDot.classList.toggle('is-away', !info.isOnline);
-        }
+        if (kampalaClock) kampalaClock.textContent = `KAMPALA · ${info.timeStr} EAT`;
+        if (heroStatusDot) heroStatusDot.classList.toggle('is-away', !info.isOnline);
         if (heroStatusText) {
             heroStatusText.textContent = info.isOnline
                 ? `Online in Kampala (${info.timeStr} EAT) · Available for Roles & Projects`
@@ -365,8 +534,8 @@
         }
         if (contactLiveStatus) {
             contactLiveStatus.textContent = info.isOnline
-                ? `Bugema University, Uganda · ${info.timeStr} EAT (Active Hours)`
-                : `Bugema University, Uganda · ${info.timeStr} EAT (Replies within 24h)`;
+                ? `// ONLINE · ${info.timeStr} EAT`
+                : `// KAMPALA · ${info.timeStr} EAT`;
         }
     }
 
@@ -376,15 +545,9 @@
     /* ----------------------------------------------------------------------
        Cursor Spotlight Card Borders
     ---------------------------------------------------------------------- */
-    const prefersReducedMotion =
-        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const supportsHoverPointer =
-        window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
     if (!prefersReducedMotion && supportsHoverPointer) {
         let spotRaf = false;
         let lastEvent = null;
-
         document.addEventListener(
             'pointermove',
             (e) => {
@@ -394,7 +557,7 @@
                 window.requestAnimationFrame(() => {
                     spotRaf = false;
                     if (!lastEvent || !lastEvent.target || !lastEvent.target.closest) return;
-                    const card = lastEvent.target.closest('.card, .project-card, .repo-card');
+                    const card = lastEvent.target.closest('.card, .repo-card');
                     if (!card) return;
                     const rect = card.getBoundingClientRect();
                     card.style.setProperty('--spot-x', `${lastEvent.clientX - rect.left}px`);
@@ -406,14 +569,13 @@
     }
 
     /* ----------------------------------------------------------------------
-       Header Scroll State & Reading Progress
+       Header Scroll State, Scroll Progress & Scroll-Spy
     ---------------------------------------------------------------------- */
     let ticking = false;
     function updateScrollUI() {
         const scrollTop = window.scrollY || document.documentElement.scrollTop;
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
         const progress = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
-
         if (scrollProgress) scrollProgress.style.width = `${progress}%`;
         if (header) header.classList.toggle('is-scrolled', scrollTop > 16);
         ticking = false;
@@ -431,13 +593,8 @@
     );
     updateScrollUI();
 
-    /* ----------------------------------------------------------------------
-       Active Navigation Scroll-Spy
-    ---------------------------------------------------------------------- */
     const navLinks = Array.from(document.querySelectorAll('.nav-desktop .nav-link[data-nav]'));
-    const sections = navLinks
-        .map((link) => document.getElementById(link.dataset.nav))
-        .filter(Boolean);
+    const sections = navLinks.map((link) => document.getElementById(link.dataset.nav)).filter(Boolean);
 
     if ('IntersectionObserver' in window && sections.length > 0) {
         const navObserver = new IntersectionObserver(
@@ -445,15 +602,12 @@
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
                         const id = entry.target.id;
-                        navLinks.forEach((link) => {
-                            link.classList.toggle('is-active', link.dataset.nav === id);
-                        });
+                        navLinks.forEach((link) => link.classList.toggle('is-active', link.dataset.nav === id));
                     }
                 });
             },
             { rootMargin: '-38% 0px -52% 0px', threshold: 0.01 }
         );
-
         sections.forEach((sec) => navObserver.observe(sec));
     }
 
@@ -474,13 +628,11 @@
             },
             { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
         );
-
         revealEls.forEach((el) => revealObserver.observe(el));
 
         setTimeout(() => {
             revealEls.forEach((el) => {
-                const rect = el.getBoundingClientRect();
-                if (rect.top < window.innerHeight) el.classList.add('is-visible');
+                if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('is-visible');
             });
         }, 250);
     } else {
@@ -504,20 +656,194 @@
     }
 
     if (mobileMenuBtn && mobileDrawer) {
-        mobileMenuBtn.addEventListener('click', () => {
-            setMobileDrawer(mobileDrawer.hidden);
-        });
-
+        mobileMenuBtn.addEventListener('click', () => setMobileDrawer(mobileDrawer.hidden));
         mobileDrawer.querySelectorAll('a, button').forEach((item) => {
             item.addEventListener('click', () => setMobileDrawer(false, true));
         });
-
         window.addEventListener('resize', () => {
-            if (window.innerWidth > 768 && !mobileDrawer.hidden) {
-                setMobileDrawer(false, true);
-            }
+            if (window.innerWidth > 768 && !mobileDrawer.hidden) setMobileDrawer(false, true);
         });
     }
+
+    /* ----------------------------------------------------------------------
+       Interactive Technical Skills Domain Stage
+    ---------------------------------------------------------------------- */
+    const domainTabs = Array.from(document.querySelectorAll('.domain-tab[data-skill-domain]'));
+
+    function renderSkillDomain(key, playAudio) {
+        const domain = SKILL_DOMAINS[key];
+        if (!domain) return;
+
+        domainTabs.forEach((tab) => {
+            const active = tab.dataset.skillDomain === key;
+            tab.classList.toggle('is-active', active);
+            tab.setAttribute('aria-selected', String(active));
+        });
+
+        if (skillModuleTag) skillModuleTag.textContent = `MODULE // ${domain.num}`;
+        if (skillCodePreview) skillCodePreview.textContent = domain.code;
+        if (skillModuleSub) skillModuleSub.textContent = domain.sub;
+        if (skillDomainKicker) skillDomainKicker.textContent = `DOMAIN ${domain.num}`;
+        if (skillStageTitle) skillStageTitle.textContent = domain.title;
+        if (skillStageDesc) skillStageDesc.textContent = domain.desc;
+
+        if (skillToolsGrid) {
+            skillToolsGrid.replaceChildren();
+            domain.tools.forEach((tool) => {
+                const pill = document.createElement('div');
+                pill.className = 'stage-tool-pill';
+                const dot = document.createElement('span');
+                dot.className = 'stage-tool-dot';
+                const label = document.createElement('span');
+                label.textContent = tool;
+                pill.appendChild(dot);
+                pill.appendChild(label);
+                skillToolsGrid.appendChild(pill);
+            });
+        }
+
+        if (skillProjectsList) {
+            skillProjectsList.replaceChildren();
+            domain.projects.forEach((proj) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'stage-proj-btn';
+                btn.setAttribute('data-reticle', '');
+                const copy = document.createElement('div');
+                const strong = document.createElement('strong');
+                strong.textContent = proj.name;
+                const sub = document.createElement('span');
+                sub.textContent = proj.sub;
+                copy.appendChild(strong);
+                copy.appendChild(sub);
+                const arrow = document.createElement('span');
+                arrow.textContent = '↗';
+                arrow.setAttribute('aria-hidden', 'true');
+                btn.appendChild(copy);
+                btn.appendChild(arrow);
+                btn.addEventListener('click', () => openProjectCaseStudy(proj.id));
+                skillProjectsList.appendChild(btn);
+            });
+        }
+
+        if (playAudio) sfx()?.tab();
+    }
+
+    domainTabs.forEach((tab) => {
+        tab.addEventListener('click', () => renderSkillDomain(tab.dataset.skillDomain, true));
+    });
+    renderSkillDomain('frontend', false);
+
+    /* ----------------------------------------------------------------------
+       Expandable Accordion Project Showcase + Category Filtering
+    ---------------------------------------------------------------------- */
+    const accPanels = Array.from(document.querySelectorAll('.acc-panel[data-acc-project]'));
+    const filterTabs = Array.from(document.querySelectorAll('.filter-tab[data-filter]'));
+    let activeProjectId = 'lg-choir';
+
+    function getVisiblePanels() {
+        return accPanels.filter((p) => !p.classList.contains('is-hidden'));
+    }
+
+    function renderProjectDetail(projectId, playAudio) {
+        const data = PROJECTS[projectId];
+        if (!data) return;
+        activeProjectId = projectId;
+
+        accPanels.forEach((panel) => {
+            const active = panel.dataset.accProject === projectId;
+            panel.classList.toggle('is-active', active);
+            panel.setAttribute('aria-pressed', String(active));
+        });
+
+        if (scKicker) scKicker.textContent = `${data.num} — ${data.category.toUpperCase()}`;
+        if (scTitle) scTitle.textContent = data.title;
+        if (scDesc) scDesc.textContent = data.summary;
+
+        if (scCaps) {
+            scCaps.replaceChildren();
+            data.capabilities.forEach((cap) => {
+                const pill = document.createElement('span');
+                pill.className = 'cap-pill';
+                pill.textContent = cap;
+                scCaps.appendChild(pill);
+            });
+        }
+
+        if (scTags) {
+            scTags.replaceChildren();
+            data.stack.forEach((tech) => {
+                const tag = document.createElement('span');
+                tag.className = 'tag';
+                tag.textContent = tech;
+                scTags.appendChild(tag);
+            });
+        }
+
+        if (scActions) {
+            scActions.replaceChildren();
+            const primaryLink = data.links[0];
+            if (primaryLink) {
+                const a = document.createElement('a');
+                a.href = primaryLink.url;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.className = 'btn btn-primary btn-sm';
+                a.setAttribute('data-reticle', '');
+                a.textContent = `${primaryLink.label} ↗`;
+                scActions.appendChild(a);
+            }
+
+            const csBtn = document.createElement('button');
+            csBtn.type = 'button';
+            csBtn.className = 'btn btn-secondary btn-sm';
+            csBtn.setAttribute('data-reticle', '');
+            csBtn.textContent = 'Full Case Study';
+            csBtn.addEventListener('click', () => openProjectCaseStudy(projectId));
+            scActions.appendChild(csBtn);
+        }
+
+        if (playAudio) sfx()?.tab();
+    }
+
+    accPanels.forEach((panel) => {
+        panel.addEventListener('click', () => renderProjectDetail(panel.dataset.accProject, true));
+    });
+
+    function stepProject(delta) {
+        const visible = getVisiblePanels();
+        if (visible.length <= 1) return;
+        const curIdx = visible.findIndex((p) => p.dataset.accProject === activeProjectId);
+        const nextIdx = ((curIdx === -1 ? 0 : curIdx) + delta + visible.length) % visible.length;
+        renderProjectDetail(visible[nextIdx].dataset.accProject, true);
+    }
+
+    if (scPrevBtn) scPrevBtn.addEventListener('click', () => stepProject(-1));
+    if (scNextBtn) scNextBtn.addEventListener('click', () => stepProject(1));
+
+    filterTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+            const filter = tab.dataset.filter;
+            filterTabs.forEach((btn) => {
+                const active = btn === tab;
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-selected', String(active));
+            });
+
+            accPanels.forEach((panel) => {
+                const match = filter === 'all' || panel.dataset.category === filter;
+                panel.classList.toggle('is-hidden', !match);
+            });
+
+            const visible = getVisiblePanels();
+            if (visible.length > 0) {
+                const stillVisible = visible.some((p) => p.dataset.accProject === activeProjectId);
+                renderProjectDetail(stillVisible ? activeProjectId : visible[0].dataset.accProject, true);
+            }
+        });
+    });
+
+    renderProjectDetail('lg-choir', false);
 
     /* ----------------------------------------------------------------------
        Services Inquiry Pre-Fill
@@ -526,42 +852,13 @@
         btn.addEventListener('click', () => {
             const preset = btn.dataset.serviceInquiry || 'Project Inquiry';
             sfx()?.tab();
-            const contactSec = document.getElementById('contact');
-            if (contactSec) {
-                contactSec.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-            }
+            document.getElementById('contact')?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
             if (subjectInput) {
                 subjectInput.value = preset;
                 setFieldError('subject', '');
             }
-            setTimeout(() => {
-                if (messageInput) messageInput.focus();
-            }, 350);
+            setTimeout(() => messageInput?.focus(), 350);
             showToast(`Pre-filled: ${preset}`);
-        });
-    });
-
-    /* ----------------------------------------------------------------------
-       Project Category Filtering
-    ---------------------------------------------------------------------- */
-    const filterTabs = Array.from(document.querySelectorAll('.filter-tab[data-filter]'));
-    const projectCards = Array.from(document.querySelectorAll('.project-card[data-category]'));
-
-    filterTabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-            const filter = tab.dataset.filter;
-            sfx()?.tab();
-            filterTabs.forEach((btn) => {
-                const active = btn === tab;
-                btn.classList.toggle('is-active', active);
-                btn.setAttribute('aria-selected', String(active));
-            });
-
-            projectCards.forEach((card) => {
-                const match = filter === 'all' || card.dataset.category === filter;
-                card.classList.toggle('is-hidden', !match);
-                if (match) card.classList.add('is-visible');
-            });
         });
     });
 
@@ -636,18 +933,12 @@
             githubReposGrid.appendChild(card);
         });
 
-        if (githubSyncBadge) {
-            githubSyncBadge.textContent = isLive ? 'Live GitHub Sync' : 'Curated Snapshot';
-        }
-        if (githubRepoCount) {
-            githubRepoCount.textContent = `${totalCount || repos.length} Public Repos`;
-        }
+        if (githubSyncBadge) githubSyncBadge.textContent = isLive ? 'Live GitHub Sync' : 'Curated Snapshot';
+        if (githubRepoCount) githubRepoCount.textContent = `${totalCount || repos.length} Public Repos`;
     }
 
     async function loadGitHubActivity() {
         if (!githubReposGrid) return;
-
-        // Render fallback immediately for zero perceived latency
         renderGitHubRepos(FALLBACK_REPOS, false, FALLBACK_REPOS.length);
 
         try {
@@ -682,7 +973,6 @@
                             description: repo.description,
                             language: repo.language,
                             stargazers_count: repo.stargazers_count || 0,
-                            forks_count: repo.forks_count || 0,
                             html_url: repo.html_url,
                             pushed_at: repo.pushed_at || repo.updated_at
                         });
@@ -700,9 +990,7 @@
                     );
                 } catch (e) {}
             }
-        } catch (e) {
-            // Keep curated offline snapshot cleanly
-        }
+        } catch (e) {}
     }
 
     loadGitHubActivity();
@@ -712,81 +1000,6 @@
     ---------------------------------------------------------------------- */
     const cliHistory = [];
     let cliHistoryIdx = -1;
-    const ARTICLES = {
-        'static-architecture': {
-            meta: 'UI ARCHITECTURE · 3 MIN READ',
-            title: 'Zero-Dependency Interactive UI: Command Palette & CLI',
-            blocks: [
-                {
-                    type: 'p',
-                    text: 'Modern browser APIs make it possible to ship rich, keyboard-first developer tools—like a Ctrl+K Command Palette, an interactive CLI, and instant dark/light + accent theming—without bundling heavy JavaScript frameworks.'
-                },
-                { type: 'h4', text: '1. Safe DOM Rendering Without innerHTML' },
-                {
-                    type: 'p',
-                    text: 'Every dynamic view—GitHub repo cards, terminal responses, command search items, and modal case studies—is built using createElement and textContent. That eliminates client-side XSS risks cleanly while keeping updates fast.'
-                },
-                {
-                    type: 'code',
-                    text: "const reply = document.createElement('div');\nreply.className = 'cli-reply';\nreply.textContent = replyText;\ncliOutput.appendChild(reply);"
-                },
-                { type: 'h4', text: '2. Zero-Flash Theme Persistence & Accessibility' },
-                {
-                    type: 'p',
-                    text: 'A tiny synchronous theme-init.js applies saved theme and accent attributes to <html> before first paint, while all modals manage keyboard focus, Escape dismissal, and aria-modal semantics cleanly.'
-                }
-            ]
-        },
-        'gx-web-audio': {
-            meta: 'AUDIO ENGINEERING · 3 MIN READ',
-            title: 'Synthesizing Opera GX UI Audio with Web Audio API',
-            blocks: [
-                {
-                    type: 'p',
-                    text: 'Shipping MP3 or WAV files for button clicks and keystrokes adds network overhead, decode latency, and repetitive robotic playback. With the browser-native Web Audio API, every UI sound can be synthesized in real time in under 6 KB of JavaScript.'
-                },
-                { type: 'h4', text: 'Why Mechanical Switches Sound Physical' },
-                {
-                    type: 'p',
-                    text: 'A plain oscillator sounds like a generic beep. Real tactile switches combine two acoustic layers: a 10–18ms bandpass-filtered white noise burst (the switch actuation click) plus a short pitch-dropping triangle wave (the keycap bottom-out thock).'
-                },
-                {
-                    type: 'code',
-                    text: 'const jitter = 0.94 + Math.random() * 0.12;\nplayNoiseBurst(t, 0.013, 3050 * jitter, 2.3, 0.17);\nplayTone({ type: "triangle", freqStart: 325 * jitter, freqEnd: 120, duration: 0.034 });'
-                },
-                { type: 'h4', text: 'Mixing & Browser Autoplay Respect' },
-                {
-                    type: 'p',
-                    text: 'Routing all voices through a DynamicsCompressorNode prevents clipping during fast typing, while deferring AudioContext initialization until the first pointerdown or keydown guarantees zero browser autoplay console warnings.'
-                }
-            ]
-        },
-        'asset-performance': {
-            meta: 'WEB PERFORMANCE · 2 MIN READ',
-            title: 'Cutting Portfolio Media Weight by Over 95%',
-            blocks: [
-                {
-                    type: 'p',
-                    text: 'Raw camera photos and unresized PNGs silently tank Largest Contentful Paint (LCP) on mobile networks. Before optimization, this portfolio shipped a 2.0 MB PNG renamed as .jpg for the hero portrait and an 8.3 MB camera photo as the browser favicon.'
-                },
-                { type: 'h4', text: 'Right-Sizing & Modern Codecs' },
-                {
-                    type: 'p',
-                    text: 'Resizing and transcoding via FFmpeg brought the hero portrait down to 95 KB (WebP with a 116 KB JPEG fallback inside <picture>), the navbar avatar to 3 KB, and the favicon to an 8 KB 64×64 PNG—a 95%+ reduction in transfer size.'
-                },
-                {
-                    type: 'code',
-                    text: '<picture>\n  <source srcset="img/portrait-hero.webp" type="image/webp">\n  <img src="img/portrait-hero.jpg" width="900" height="900" fetchpriority="high">\n</picture>'
-                },
-                { type: 'h4', text: 'Offline Resilience with a Service Worker' },
-                {
-                    type: 'p',
-                    text: 'Pairing lightweight assets with a network-first HTML / stale-while-revalidate asset Service Worker (sw.js) ensures instant repeat loads and offline availability on mobile networks.'
-                }
-            ]
-        }
-    };
-
     const CLI_COMMANDS = [
         'help',
         'whoami',
@@ -824,7 +1037,6 @@
             reply.textContent = replyText;
             cliOutput.appendChild(reply);
         }
-
         cliOutput.scrollTop = cliOutput.scrollHeight;
     }
 
@@ -842,7 +1054,7 @@
             case 'help':
                 appendCliLog(
                     cleaned,
-                    'Commands: whoami | skills | projects | services | notes | github | time | contact | theme [dark|light] | accent [sky|crimson|emerald|gold] | sfx [on|off|gx|mechanical|minimal] | overdrive | clear',
+                    'Commands: whoami | skills | projects | services | notes | github | time | contact | theme [dark|light] | accent [emerald|sky|crimson|gold] | sfx [on|off|gx|mechanical|minimal] | overdrive | clear',
                     true
                 );
                 break;
@@ -855,19 +1067,19 @@
             case 'skills':
                 appendCliLog(
                     cleaned,
-                    'Frontend: HTML5, CSS3, JS (ES6+), Bootstrap, WCAG\nBackend: Node.js, Express, PHP, REST APIs, Helmet\nData: Python, Pandas, Flask\nDatabases: MongoDB, Mongoose, MySQL'
+                    'Frontend: HTML5, CSS3, JS (ES6+), Canvas 2D, Bootstrap\nBackend: Node.js, Express, PHP, REST APIs\nData: Python, Pandas, Flask\nDatabases: MySQL, MongoDB'
                 );
                 break;
             case 'projects':
                 appendCliLog(
                     cleaned,
-                    '1. LG SDA Choir Web Platform (Live)\n2. Interactive Portfolio & GX Audio Studio (Zero-Dependency PWA)\n3. Python Data Analysis Suite (Pandas + Flask)\n4. Responsive Web Lab & Archive (Live)'
+                    '01. LG SDA Choir Web Platform (Live)\n02. GX Portfolio & Interactive Studio (PWA)\n03. Python Data Analysis Suite (Pandas + Flask)\n04. Responsive Web Lab & Archive (Live)'
                 );
                 break;
             case 'services':
                 appendCliLog(
                     cleaned,
-                    'Available for: Full-Stack Web Apps · Organizational Websites · Python Automation & Data Tooling. Run "contact" to get in touch.'
+                    'Available for: Full-Stack Web Apps · Organizational Websites · Python Automation & Data Tooling. Run "contact" to reach out.'
                 );
                 break;
             case 'notes':
@@ -900,7 +1112,7 @@
                 break;
             }
             case 'contact':
-                appendCliLog(cleaned, `Email: ${CONFIG.email} | Phone/WhatsApp: +256 761 365 727 — scrolling to #contact...`, true);
+                appendCliLog(cleaned, `Email: ${CONFIG.email} | WhatsApp: +256 761 365 727 — scrolling to #contact...`, true);
                 document.getElementById('contact')?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
                 break;
             case 'theme': {
@@ -912,7 +1124,7 @@
             }
             case 'accent': {
                 const keys = Object.keys(ACCENTS);
-                const cur = html.getAttribute('data-accent') || 'sky';
+                const cur = html.getAttribute('data-accent') || 'emerald';
                 const next = ACCENTS[arg] ? arg : keys[(keys.indexOf(cur) + 1) % keys.length];
                 applyAccent(next, true);
                 appendCliLog(cleaned, `Accent palette switched to "${ACCENTS[next]}" (${next}).`, true);
@@ -982,19 +1194,20 @@
         chip.addEventListener('click', () => {
             sfx()?.tab();
             executeCliCommand(chip.dataset.cliCmd);
-            if (cliInput) cliInput.focus();
+            cliInput?.focus();
         });
     });
 
     /* ----------------------------------------------------------------------
-       Accessible Modal Helpers (Case Study & Command Palette)
+       Accessible Modals (Case Study, Engineering Notes, Command Palette)
     ---------------------------------------------------------------------- */
     function openModal(modal, focusSelector) {
         if (!modal) return;
         setGxPopover(false, true);
-        if (projectModal && modal !== projectModal) projectModal.hidden = true;
-        if (articleModal && modal !== articleModal) articleModal.hidden = true;
-        if (commandModal && modal !== commandModal) commandModal.hidden = true;
+        if (botBubble) botBubble.hidden = true;
+        [projectModal, articleModal, commandModal].forEach((m) => {
+            if (m && m !== modal) m.hidden = true;
+        });
 
         lastFocusedEl = document.activeElement;
         modal.hidden = false;
@@ -1019,103 +1232,6 @@
             lastFocusedEl = null;
         }
     }
-
-    function openArticle(articleId) {
-        const note = ARTICLES[articleId];
-        if (!note || !articleModal) return;
-
-        if (articleModalMeta) articleModalMeta.textContent = note.meta;
-        if (articleModalTitle) articleModalTitle.textContent = note.title;
-        if (articleModalBody) {
-            articleModalBody.replaceChildren();
-            note.blocks.forEach((blk) => {
-                if (blk.type === 'h4') {
-                    const h4 = document.createElement('h4');
-                    h4.textContent = blk.text;
-                    articleModalBody.appendChild(h4);
-                } else if (blk.type === 'code') {
-                    const pre = document.createElement('pre');
-                    pre.className = 'article-code';
-                    const code = document.createElement('code');
-                    code.textContent = blk.text;
-                    pre.appendChild(code);
-                    articleModalBody.appendChild(pre);
-                } else {
-                    const p = document.createElement('p');
-                    p.textContent = blk.text;
-                    articleModalBody.appendChild(p);
-                }
-            });
-        }
-
-        openModal(articleModal);
-    }
-
-    /* ----------------------------------------------------------------------
-       GX Overdrive Easter Egg (Konami Code / CLI / Command Palette)
-    ---------------------------------------------------------------------- */
-    let overdriveActive = false;
-    let preOverdriveState = null;
-
-    function setOverdrive(active) {
-        if (active === overdriveActive) return overdriveActive;
-        overdriveActive = active;
-
-        if (active) {
-            preOverdriveState = {
-                theme: html.getAttribute('data-theme') || 'dark',
-                accent: html.getAttribute('data-accent') || 'sky'
-            };
-            html.setAttribute('data-overdrive', 'on');
-            applyTheme('dark');
-            applyAccent('crimson', false);
-            const engine = sfx();
-            if (engine) {
-                if (!engine.isEnabled()) engine.setEnabled(true, true);
-                engine.setProfile('gx');
-                engine.overdrive();
-            }
-            if (overdriveBanner) overdriveBanner.hidden = false;
-            showToast('GX OVERDRIVE ENGAGED');
-        } else {
-            html.removeAttribute('data-overdrive');
-            if (preOverdriveState) {
-                applyTheme(preOverdriveState.theme);
-                applyAccent(preOverdriveState.accent, false);
-                preOverdriveState = null;
-            }
-            if (overdriveBanner) overdriveBanner.hidden = true;
-            sfx()?.modalClose();
-            showToast('GX Overdrive deactivated');
-        }
-        return overdriveActive;
-    }
-
-    function toggleOverdrive() {
-        return setOverdrive(!overdriveActive);
-    }
-
-    if (exitOverdriveBtn) {
-        exitOverdriveBtn.addEventListener('click', () => setOverdrive(false));
-    }
-
-    const KONAMI = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
-    let konamiIdx = 0;
-
-    document.addEventListener('keydown', (e) => {
-        const tag = e.target && e.target.tagName;
-        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-        const key = (e.key || '').toLowerCase();
-        if (key === KONAMI[konamiIdx]) {
-            konamiIdx += 1;
-            if (konamiIdx === KONAMI.length) {
-                konamiIdx = 0;
-                toggleOverdrive();
-            }
-        } else {
-            konamiIdx = key === KONAMI[0] ? 1 : 0;
-        }
-    });
 
     function buildCaseSection(headingText, bodyText) {
         const sec = document.createElement('div');
@@ -1186,9 +1302,34 @@
         openModal(projectModal);
     }
 
-    document.querySelectorAll('[data-open-project]').forEach((btn) => {
-        btn.addEventListener('click', () => openProjectCaseStudy(btn.dataset.openProject));
-    });
+    function openArticle(articleId) {
+        const note = ARTICLES[articleId];
+        if (!note || !articleModal) return;
+        if (articleModalMeta) articleModalMeta.textContent = note.meta;
+        if (articleModalTitle) articleModalTitle.textContent = note.title;
+        if (articleModalBody) {
+            articleModalBody.replaceChildren();
+            note.blocks.forEach((blk) => {
+                if (blk.type === 'h4') {
+                    const h4 = document.createElement('h4');
+                    h4.textContent = blk.text;
+                    articleModalBody.appendChild(h4);
+                } else if (blk.type === 'code') {
+                    const pre = document.createElement('pre');
+                    pre.className = 'article-code';
+                    const code = document.createElement('code');
+                    code.textContent = blk.text;
+                    pre.appendChild(code);
+                    articleModalBody.appendChild(pre);
+                } else {
+                    const p = document.createElement('p');
+                    p.textContent = blk.text;
+                    articleModalBody.appendChild(p);
+                }
+            });
+        }
+        openModal(articleModal);
+    }
 
     document.querySelectorAll('[data-open-article]').forEach((btn) => {
         btn.addEventListener('click', () => openArticle(btn.dataset.openArticle));
@@ -1206,13 +1347,90 @@
     });
 
     /* ----------------------------------------------------------------------
+       GX Overdrive Easter Egg (Konami Code / CLI / Command Palette / Bot)
+    ---------------------------------------------------------------------- */
+    let overdriveActive = false;
+    let preOverdriveState = null;
+
+    function setOverdrive(active) {
+        if (active === overdriveActive) return overdriveActive;
+        overdriveActive = active;
+
+        if (active) {
+            preOverdriveState = {
+                theme: html.getAttribute('data-theme') || 'dark',
+                accent: html.getAttribute('data-accent') || 'emerald'
+            };
+            html.setAttribute('data-overdrive', 'on');
+            applyTheme('dark');
+            applyAccent('crimson', false);
+            const engine = sfx();
+            if (engine) {
+                if (!engine.isEnabled()) engine.setEnabled(true, true);
+                engine.setProfile('gx');
+                engine.overdrive();
+            }
+            if (overdriveBanner) overdriveBanner.hidden = false;
+            showToast('GX OVERDRIVE ENGAGED');
+        } else {
+            html.removeAttribute('data-overdrive');
+            if (preOverdriveState) {
+                applyTheme(preOverdriveState.theme);
+                applyAccent(preOverdriveState.accent, false);
+                preOverdriveState = null;
+            }
+            if (overdriveBanner) overdriveBanner.hidden = true;
+            sfx()?.modalClose();
+            showToast('GX Overdrive deactivated');
+        }
+        return overdriveActive;
+    }
+
+    function toggleOverdrive() {
+        return setOverdrive(!overdriveActive);
+    }
+
+    if (exitOverdriveBtn) exitOverdriveBtn.addEventListener('click', () => setOverdrive(false));
+
+    const KONAMI = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
+    let konamiIdx = 0;
+
+    document.addEventListener('keydown', (e) => {
+        const tag = e.target && e.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        const key = (e.key || '').toLowerCase();
+        if (key === KONAMI[konamiIdx]) {
+            konamiIdx += 1;
+            if (konamiIdx === KONAMI.length) {
+                konamiIdx = 0;
+                toggleOverdrive();
+            }
+        } else {
+            konamiIdx = key === KONAMI[0] ? 1 : 0;
+        }
+    });
+
+    /* ----------------------------------------------------------------------
+       SAM-BOT Quick Guide Actions
+    ---------------------------------------------------------------------- */
+    document.querySelectorAll('[data-bot-action]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const action = btn.dataset.botAction;
+            if (botBubble) botBubble.hidden = true;
+            if (action === 'cmd') openCommandPalette();
+            else if (action === 'projects') jumpToSection('projects');
+            else if (action === 'contact') jumpToSection('contact');
+            else if (action === 'overdrive') toggleOverdrive();
+        });
+    });
+
+    /* ----------------------------------------------------------------------
        Command Palette (Ctrl+K / Cmd+K)
     ---------------------------------------------------------------------- */
     function jumpToSection(id) {
         closeAllModals(true);
         sfx()?.tab();
-        const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        document.getElementById(id)?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
     }
 
     async function copyEmailToClipboard(email) {
@@ -1239,14 +1457,14 @@
     }
 
     const COMMANDS = [
-        { group: 'Navigate', title: 'About Me', meta: '#about', run: () => jumpToSection('about') },
-        { group: 'Navigate', title: 'Skills & Technical Stack', meta: '#skills', run: () => jumpToSection('skills') },
+        { group: 'Navigate', title: 'About Me & At a Glance', meta: '#about', run: () => jumpToSection('about') },
+        { group: 'Navigate', title: 'Technical Skills Stage', meta: '#skills', run: () => jumpToSection('skills') },
         { group: 'Navigate', title: 'Services — Work With Me', meta: '#services', run: () => jumpToSection('services') },
-        { group: 'Navigate', title: 'Featured Projects & GitHub', meta: '#projects', run: () => jumpToSection('projects') },
+        { group: 'Navigate', title: 'Projects Showcase & GitHub', meta: '#projects', run: () => jumpToSection('projects') },
         { group: 'Navigate', title: 'Journey & Interactive Terminal', meta: '#journey', run: () => { jumpToSection('journey'); setTimeout(() => cliInput?.focus(), 350); } },
-        { group: 'Navigate', title: 'Contact Form', meta: '#contact', run: () => jumpToSection('contact') },
+        { group: 'Navigate', title: 'Contact & 3D Hologram Globe', meta: '#contact', run: () => jumpToSection('contact') },
         { group: 'Case Studies', title: 'Case Study: LG SDA Choir Platform', meta: 'Web Platform', run: () => openProjectCaseStudy('lg-choir') },
-        { group: 'Case Studies', title: 'Case Study: Interactive Portfolio & GX Audio Studio', meta: 'Interactive UI', run: () => openProjectCaseStudy('portfolio-studio') },
+        { group: 'Case Studies', title: 'Case Study: GX Portfolio Studio', meta: 'Interactive UI', run: () => openProjectCaseStudy('portfolio-studio') },
         { group: 'Case Studies', title: 'Case Study: Python Data Analysis Suite', meta: 'Python & Data', run: () => openProjectCaseStudy('python-analytics') },
         { group: 'Case Studies', title: 'Case Study: Responsive Web Archive', meta: 'Responsive UI', run: () => openProjectCaseStudy('web-archive') },
         { group: 'Engineering Notes', title: 'Note: Zero-Dependency UI Architecture', meta: '3 min read', run: () => openArticle('static-architecture') },
@@ -1264,9 +1482,9 @@
                 showToast(`Switched to ${next === 'dark' ? 'Dark' : 'Light'} theme`);
             }
         },
+        { group: 'Appearance & GX Audio', title: 'Accent: Cyber Emerald', meta: 'Default Neon', run: () => { closeAllModals(true); applyAccent('emerald', true); } },
         { group: 'Appearance & GX Audio', title: 'Accent: Electric Sky', meta: 'Sky', run: () => { closeAllModals(true); applyAccent('sky', true); } },
         { group: 'Appearance & GX Audio', title: 'Accent: GX Crimson', meta: 'Opera GX Red', run: () => { closeAllModals(true); applyAccent('crimson', true); } },
-        { group: 'Appearance & GX Audio', title: 'Accent: Cyber Emerald', meta: 'Emerald', run: () => { closeAllModals(true); applyAccent('emerald', true); } },
         { group: 'Appearance & GX Audio', title: 'Accent: Warm Gold', meta: 'Gold', run: () => { closeAllModals(true); applyAccent('gold', true); } },
         {
             group: 'Appearance & GX Audio',
@@ -1299,12 +1517,7 @@
         if (!cmdList) return;
         const q = (query || '').trim().toLowerCase();
         filteredCommands = q
-            ? COMMANDS.filter(
-                  (c) =>
-                      c.title.toLowerCase().includes(q) ||
-                      c.group.toLowerCase().includes(q) ||
-                      c.meta.toLowerCase().includes(q)
-              )
+            ? COMMANDS.filter((c) => c.title.toLowerCase().includes(q) || c.group.toLowerCase().includes(q) || c.meta.toLowerCase().includes(q))
             : COMMANDS.slice();
 
         selectedCmdIdx = 0;
@@ -1333,7 +1546,6 @@
             btn.className = index === selectedCmdIdx ? 'cmd-item is-selected' : 'cmd-item';
             btn.setAttribute('role', 'option');
             btn.setAttribute('aria-selected', String(index === selectedCmdIdx));
-            btn.dataset.cmdIndex = String(index);
 
             const title = document.createElement('span');
             title.className = 'cmd-item-title';
@@ -1356,8 +1568,7 @@
 
     function updateCommandSelection() {
         if (!cmdList) return;
-        const buttons = cmdList.querySelectorAll('.cmd-item');
-        buttons.forEach((btn, idx) => {
+        cmdList.querySelectorAll('.cmd-item').forEach((btn, idx) => {
             const active = idx === selectedCmdIdx;
             btn.classList.toggle('is-selected', active);
             btn.setAttribute('aria-selected', String(active));
@@ -1372,9 +1583,7 @@
         openModal(commandModal, '#cmdInput');
     }
 
-    if (cmdTrigger) {
-        cmdTrigger.addEventListener('click', openCommandPalette);
-    }
+    if (cmdTrigger) cmdTrigger.addEventListener('click', openCommandPalette);
 
     if (cmdInput) {
         cmdInput.addEventListener('input', () => renderCommands(cmdInput.value));
@@ -1399,17 +1608,15 @@
     document.addEventListener('keydown', (e) => {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
             e.preventDefault();
-            if (commandModal && !commandModal.hidden) {
-                closeAllModals(false);
-            } else {
-                openCommandPalette();
-            }
+            if (commandModal && !commandModal.hidden) closeAllModals(false);
+            else openCommandPalette();
             return;
         }
         if (e.key === 'Escape') {
             closeAllModals(false);
             setMobileDrawer(false);
             setGxPopover(false);
+            if (botBubble && !botBubble.hidden) botBubble.hidden = true;
         }
     });
 
@@ -1421,7 +1628,7 @@
     });
 
     /* ----------------------------------------------------------------------
-       Contact Form Validation & Resilient Delivery
+       Contact Form Validation & Serverless FormSubmit Delivery
     ---------------------------------------------------------------------- */
     if (messageInput && charCount) {
         const updateCount = () => {
@@ -1452,46 +1659,24 @@
         if (payload.name.length < 2) {
             setFieldError('name', 'Please enter your name (at least 2 characters).');
             valid = false;
-        } else {
-            setFieldError('name', '');
-        }
+        } else setFieldError('name', '');
 
         if (!emailRegex.test(payload.email)) {
             setFieldError('email', 'Please enter a valid email address.');
             valid = false;
-        } else {
-            setFieldError('email', '');
-        }
+        } else setFieldError('email', '');
 
         if (payload.subject.length < 3) {
             setFieldError('subject', 'Please include a brief subject.');
             valid = false;
-        } else {
-            setFieldError('subject', '');
-        }
+        } else setFieldError('subject', '');
 
         if (payload.message.length < 10) {
             setFieldError('message', 'Please write at least 10 characters so I have context.');
             valid = false;
-        } else {
-            setFieldError('message', '');
-        }
+        } else setFieldError('message', '');
 
         return valid;
-    }
-
-    async function sendContactRequest(payload) {
-        const res = await fetch(CONFIG.formSubmitEndpoint, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                Accept: 'application/json'
-            },
-            body: JSON.stringify(payload)
-        });
-
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return { ok: true };
     }
 
     if (contactForm) {
@@ -1502,7 +1687,6 @@
 
         contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-
             const trap = document.getElementById('website');
             if (trap && trap.value.trim() !== '') {
                 contactForm.reset();
@@ -1526,27 +1710,27 @@
             sfx()?.click();
             const btnLabel = submitBtn?.querySelector('.btn-label');
             if (submitBtn) submitBtn.disabled = true;
-            if (btnLabel) btnLabel.textContent = 'Sending...';
+            if (btnLabel) btnLabel.textContent = 'TRANSMITTING...';
             if (formStatus) formStatus.hidden = true;
 
             try {
-                const result = await sendContactRequest(payload);
-                if (result.ok) {
-                    contactForm.reset();
-                    if (charCount) charCount.textContent = '0 / 2000';
-                    sfx()?.success();
-                    showFormStatus('success', "Message sent successfully! I'll get back to you within 24 hours.");
-                    showToast('Message delivered');
-                } else {
-                    sfx()?.error();
-                    showFormStatus('error', result.message);
-                }
+                const res = await fetch(CONFIG.formSubmitEndpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                contactForm.reset();
+                if (charCount) charCount.textContent = '0 / 2000';
+                sfx()?.success();
+                showFormStatus('success', "Message transmitted! I'll get back to you within 24 hours.");
+                showToast('Message delivered');
             } catch (err) {
                 sfx()?.error();
-                showFormStatus('error', `Unable to send right now. Please email me directly at ${CONFIG.email}.`);
+                showFormStatus('error', `Unable to transmit right now. Please email me directly at ${CONFIG.email}.`);
             } finally {
                 if (submitBtn) submitBtn.disabled = false;
-                if (btnLabel) btnLabel.textContent = 'Send Message';
+                if (btnLabel) btnLabel.textContent = 'TRANSMIT MESSAGE';
             }
         });
     }

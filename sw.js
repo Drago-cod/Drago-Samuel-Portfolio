@@ -1,10 +1,11 @@
-const CACHE_NAME = 'drago-portfolio-v2';
+const CACHE_NAME = 'drago-portfolio-v3';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './styles.css',
   './theme-init.js',
   './sfx.js',
+  './fx.js',
   './app.js',
   './manifest.webmanifest',
   './img/portrait-hero.webp',

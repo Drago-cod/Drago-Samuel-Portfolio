@@ -7,9 +7,9 @@
     const VALID_PROFILES = { gx: true, mechanical: true, minimal: true };
 
     const HOVER_SELECTORS =
-        'a.btn, button.btn, .nav-link, .mobile-nav-link, .filter-tab, .quick-link, .social-pill, .social-icon-btn, .icon-btn, .copy-chip, .project-card, .service-card, .repo-card, .note-card, .cmd-item, .accent-swatch, .profile-pill, .cli-chip';
+        'a.btn, button.btn, .nav-link, .mobile-nav-link, .filter-tab, .domain-tab, .acc-panel, .stage-proj-btn, .channel-pill, .globe-callout, .rail-link, .identity-link, .bot-action, .quick-link, .social-pill, .social-icon-btn, .icon-btn, .copy-chip, .service-card, .repo-card, .note-card, .cmd-item, .accent-swatch, .profile-pill, .cli-chip';
     const CLICK_SELECTORS =
-        'a.btn, button.btn, .nav-link, .mobile-nav-link, .quick-link, .social-pill, .social-icon-btn, .copy-chip, .footer-links a, .brand';
+        'a.btn, button.btn, .nav-link, .mobile-nav-link, .channel-pill, .rail-link, .identity-link, .globe-callout, .footer-links a, .brand';
 
     let ctx = null;
     let masterGain = null;
