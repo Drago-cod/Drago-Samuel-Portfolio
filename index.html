@@ -24,7 +24,7 @@
     <link rel="manifest" href="manifest.webmanifest">
 
     <!-- Prevent Theme Flash -->
-    <script src="theme-init.js?v=11"></script>
+    <script src="theme-init.js?v=12"></script>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +34,7 @@
         rel="stylesheet">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="styles.css?v=11">
+    <link rel="stylesheet" href="styles.css?v=12">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -410,38 +410,27 @@
             </a>
         </section>
 
-        <!-- 01 / ABOUT Section (Cyber-HUD Bento + At a Glance + Identity Strip) -->
+        <!-- 01 / ABOUT Section (Exact 3-Column Cyber-HUD + Workstation + At a Glance + Identity Strip) -->
         <section id="about" class="section">
             <div class="container">
-                <div class="hud-header reveal">
+                <div class="hud-header about-minimal-header reveal">
                     <div class="hud-header-left">
-                        <span class="hud-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                                stroke-width="2">
-                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                                <circle cx="12" cy="7" r="4"></circle>
-                            </svg>
-                        </span>
-                        <span class="hud-num">01</span>
-                        <div class="hud-titles">
-                            <h2>ABOUT</h2>
-                            <span>WHO AM I · ENGINEERING PHILOSOPHY</span>
-                        </div>
+                        <span class="about-hud-num">01</span>
+                        <h2 class="about-hud-label">ABOUT</h2>
                     </div>
                     <div class="hud-header-right">
                         <span class="hud-tag">// GET TO KNOW ME</span>
-                        <div class="hud-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
                     </div>
                 </div>
 
                 <div class="about-hud-grid">
                     <!-- Column 1: Narrative & Skewed Role Pillars -->
                     <div class="about-narrative reveal">
-                        <span class="terminal-pill">&gt; WHO AM I?</span>
+                        <span class="terminal-pill"><span>&gt; WHO AM I?</span></span>
                         <h3 class="about-statement">
-                            I don't just code.<br>
-                            I engineer <span class="accent-highlight">reliability.</span><span class="blink-cursor"
-                                aria-hidden="true">|</span>
+                            I don&rsquo;t just code.<br>
+                            I engineer <span class="accent-highlight" id="aboutTypeword">trust.</span><span
+                                class="blink-cursor" aria-hidden="true">|</span>
                         </h3>
                         <p class="prose">
                             Bachelor of Software Engineering student at <strong>Bugema University</strong> focused on
@@ -454,7 +443,7 @@
                             <div class="role-pillar" data-reticle>
                                 <div class="role-pillar-inner">
                                     <span class="pillar-icon" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
                                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                                             <polyline points="9 12 11 14 15 10"></polyline>
@@ -466,38 +455,38 @@
                             <div class="role-pillar" data-reticle>
                                 <div class="role-pillar-inner">
                                     <span class="pillar-icon" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
                                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                             <polyline points="16 18 22 12 16 6"></polyline>
                                             <polyline points="8 6 2 12 8 18"></polyline>
                                         </svg>
                                     </span>
-                                    <strong>UI/UX<br>Designer</strong>
+                                    <strong>UI/UX Designer</strong>
                                 </div>
                             </div>
                             <div class="role-pillar" data-reticle>
                                 <div class="role-pillar-inner">
                                     <span class="pillar-icon" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
                                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                             <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
                                             <polyline points="2 17 12 22 22 17"></polyline>
                                             <polyline points="2 12 12 17 22 12"></polyline>
                                         </svg>
                                     </span>
-                                    <strong>Software<br>Engineering</strong>
+                                    <strong>Software Engineering</strong>
                                 </div>
                             </div>
                             <div class="role-pillar" data-reticle>
                                 <div class="role-pillar-inner">
                                     <span class="pillar-icon" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
                                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
-                                            <circle cx="12" cy="12" r="3"></circle>
+                                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                            <circle cx="12" cy="11" r="2.5"></circle>
                                         </svg>
                                     </span>
-                                    <strong>Python &amp;<br>Data</strong>
+                                    <strong>Python &amp; Data</strong>
                                 </div>
                             </div>
                         </div>
@@ -516,13 +505,13 @@
                         </div>
                     </div>
 
-                    <!-- Column 3: Right "AT A GLANCE" HUD Card -->
+                    <!-- Column 3: Right "AT A GLANCE" HUD Card with Orbiting Border Beam -->
                     <aside class="card glance-card reveal reveal-delay-2" aria-label="Profile at a glance">
-                        <span class="glance-edge-glow" aria-hidden="true"></span>
+                        <span class="glance-beam" aria-hidden="true"></span>
                         <div class="glance-head">
                             <span class="glance-title">
                                 <span class="glance-head-ico" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
                                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <line x1="18" y1="20" x2="18" y2="10"></line>
                                         <line x1="12" y1="20" x2="12" y2="4"></line>
@@ -536,7 +525,7 @@
 
                         <div class="glance-degree">
                             <span class="glance-degree-ico" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
                                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
                                     <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
@@ -551,7 +540,7 @@
                         <div class="glance-stats">
                             <div class="glance-tile">
                                 <div class="glance-tile-top">
-                                    <span class="glance-tile-ico" aria-hidden="true">
+                                    <span class="glance-bare-ico" aria-hidden="true">
                                         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
                                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                             <polyline points="16 18 22 12 16 6"></polyline>
@@ -564,7 +553,7 @@
                             </div>
                             <div class="glance-tile">
                                 <div class="glance-tile-top">
-                                    <span class="glance-tile-ico" aria-hidden="true">
+                                    <span class="glance-bare-ico" aria-hidden="true">
                                         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
                                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                             <circle cx="12" cy="8" r="6"></circle>
@@ -577,7 +566,7 @@
                             </div>
                             <div class="glance-tile">
                                 <div class="glance-tile-top">
-                                    <span class="glance-tile-ico" aria-hidden="true">
+                                    <span class="glance-bare-ico" aria-hidden="true">
                                         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
                                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -590,7 +579,7 @@
                             </div>
                             <div class="glance-tile">
                                 <div class="glance-tile-top">
-                                    <span class="glance-tile-ico" aria-hidden="true">
+                                    <span class="glance-bare-ico" aria-hidden="true">
                                         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
                                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
@@ -602,28 +591,30 @@
                             </div>
                         </div>
 
-                        <div class="glance-row">
-                            <span class="glance-row-label">
-                                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
-                                    stroke-width="2" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="9"></circle>
-                                    <circle cx="12" cy="12" r="3"></circle>
-                                </svg>
-                                FOCUS
-                            </span>
-                            <span class="glance-chip">Web &amp; Backend Systems</span>
-                        </div>
-                        <div class="glance-row">
-                            <span class="glance-row-label">
-                                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
-                                    stroke-width="2" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="10"></circle>
-                                    <line x1="2" y1="12" x2="22" y2="12"></line>
-                                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                                </svg>
-                                LANGUAGES
-                            </span>
-                            <span class="glance-chip">English · Uganda (EAT)</span>
+                        <div class="glance-meta-box">
+                            <div class="glance-row">
+                                <span class="glance-row-label">
+                                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                                        stroke-width="2" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="9"></circle>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                    FOCUS
+                                </span>
+                                <span class="glance-chip">Web &amp; Backend Systems</span>
+                            </div>
+                            <div class="glance-row">
+                                <span class="glance-row-label">
+                                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                                        stroke-width="2" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                                    </svg>
+                                    LANGUAGES
+                                </span>
+                                <span class="glance-chip">English · Uganda</span>
+                            </div>
                         </div>
                     </aside>
                 </div>
@@ -1837,9 +1828,9 @@
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
     <!-- Scripts -->
-    <script src="sfx.js?v=11" defer></script>
-    <script src="fx.js?v=11" defer></script>
-    <script src="app.js?v=11" defer></script>
+    <script src="sfx.js?v=12" defer></script>
+    <script src="fx.js?v=12" defer></script>
+    <script src="app.js?v=12" defer></script>
 </body>
 
 </html>

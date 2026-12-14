@@ -1325,6 +1325,48 @@
         }, 3600);
     }
 
+    // 2B. About Statement Rotating Typewriter Word ("I engineer trust. |")
+    const aboutTypeword = document.getElementById('aboutTypeword');
+    if (aboutTypeword && !prefersReducedMotion) {
+        const ABOUT_WORDS = ['trust.', 'systems.', 'clarity.', 'impact.'];
+        let awIdx = 0;
+        let charIdx = ABOUT_WORDS[0].length;
+        let deleting = false;
+
+        function tickTypeword() {
+            if (document.hidden) {
+                setTimeout(tickTypeword, 600);
+                return;
+            }
+            const word = ABOUT_WORDS[awIdx];
+            if (!deleting) {
+                if (charIdx < word.length) {
+                    charIdx += 1;
+                    aboutTypeword.textContent = word.slice(0, charIdx);
+                    setTimeout(tickTypeword, 85);
+                } else {
+                    deleting = true;
+                    setTimeout(tickTypeword, 2400);
+                }
+            } else {
+                if (charIdx > 0) {
+                    charIdx -= 1;
+                    aboutTypeword.textContent = word.slice(0, charIdx);
+                    setTimeout(tickTypeword, 48);
+                } else {
+                    deleting = false;
+                    awIdx = (awIdx + 1) % ABOUT_WORDS.length;
+                    setTimeout(tickTypeword, 260);
+                }
+            }
+        }
+
+        setTimeout(() => {
+            deleting = true;
+            tickTypeword();
+        }, 2800);
+    }
+
     /* ======================================================================
        3. Interactive 3D Dotted Holographic Globe (Contact Section)
     ====================================================================== */
