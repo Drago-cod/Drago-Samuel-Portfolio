@@ -3,7 +3,7 @@
 
     const CONFIG = {
         email: 'dragosamuel9@gmail.com',
-        formSubmitEndpoint: 'https://formsubmit.co/ajax/dragosamuel443@gmail.com',
+        whatsappNumber: '256761365727',
         githubUsers: ['Drago-cod', 'dragosamuel'],
         githubCacheKey: 'portfolio-github-cache-v1',
         githubCacheTtlMs: 30 * 60 * 1000
@@ -1671,7 +1671,7 @@
     });
 
     /* ----------------------------------------------------------------------
-       Contact Form Validation & Serverless FormSubmit Delivery
+       Contact Form Validation & Direct WhatsApp Transmission
     ---------------------------------------------------------------------- */
     if (messageInput && charCount) {
         const updateCount = () => {
@@ -1688,11 +1688,22 @@
         if (errEl) errEl.textContent = errorText || '';
     }
 
-    function showFormStatus(type, text) {
+    function showFormStatus(type, text, actionHref, actionLabel) {
         if (!formStatus) return;
         formStatus.hidden = false;
         formStatus.className = `form-status ${type === 'success' ? 'is-success' : 'is-error'}`;
-        formStatus.textContent = text;
+        formStatus.replaceChildren();
+        const span = document.createElement('span');
+        span.textContent = text;
+        formStatus.appendChild(span);
+        if (actionHref && actionLabel) {
+            const link = document.createElement('a');
+            link.href = actionHref;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.textContent = actionLabel;
+            formStatus.appendChild(link);
+        }
     }
 
     function validateContactPayload(payload) {
@@ -1704,8 +1715,8 @@
             valid = false;
         } else setFieldError('name', '');
 
-        if (!emailRegex.test(payload.email)) {
-            setFieldError('email', 'Please enter a valid email address.');
+        if (payload.email && !emailRegex.test(payload.email)) {
+            setFieldError('email', 'Please enter a valid email address or leave blank.');
             valid = false;
         } else setFieldError('email', '');
 
@@ -1714,12 +1725,28 @@
             valid = false;
         } else setFieldError('subject', '');
 
-        if (payload.message.length < 10) {
-            setFieldError('message', 'Please write at least 10 characters so I have context.');
+        if (payload.message.length < 5) {
+            setFieldError('message', 'Please write a short message so I have context.');
             valid = false;
         } else setFieldError('message', '');
 
         return valid;
+    }
+
+    function buildWhatsAppUrl(payload) {
+        const lines = [
+            'Hello Drago Samuel!',
+            '',
+            '*New Portfolio Inquiry*',
+            `*Name:* ${payload.name}`,
+            payload.email ? `*Email:* ${payload.email}` : null,
+            `*Subject:* ${payload.subject}`,
+            '',
+            '*Message:*',
+            payload.message
+        ].filter((line) => line !== null);
+
+        return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
     }
 
     if (contactForm) {
@@ -1728,7 +1755,7 @@
             if (el) el.addEventListener('input', () => setFieldError(id, ''));
         });
 
-        contactForm.addEventListener('submit', async (e) => {
+        contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const trap = document.getElementById('website');
             if (trap && trap.value.trim() !== '') {
@@ -1750,31 +1777,22 @@
                 return;
             }
 
-            sfx()?.click();
-            const btnLabel = submitBtn?.querySelector('.btn-label');
-            if (submitBtn) submitBtn.disabled = true;
-            if (btnLabel) btnLabel.textContent = 'TRANSMITTING...';
-            if (formStatus) formStatus.hidden = true;
-
-            try {
-                const res = await fetch(CONFIG.formSubmitEndpoint, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                contactForm.reset();
-                if (charCount) charCount.textContent = '0 / 2000';
-                sfx()?.success();
-                showFormStatus('success', "Message transmitted! I'll get back to you within 24 hours.");
-                showToast('Message delivered');
-            } catch (err) {
-                sfx()?.error();
-                showFormStatus('error', `Unable to transmit right now. Please email me directly at ${CONFIG.email}.`);
-            } finally {
-                if (submitBtn) submitBtn.disabled = false;
-                if (btnLabel) btnLabel.textContent = 'TRANSMIT MESSAGE';
+            sfx()?.success();
+            const waUrl = buildWhatsAppUrl(payload);
+            const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
+            if (!opened) {
+                window.location.href = waUrl;
             }
+
+            contactForm.reset();
+            if (charCount) charCount.textContent = '0 / 2000';
+            showFormStatus(
+                'success',
+                'WhatsApp opened with your message ready to send.',
+                waUrl,
+                'Open WhatsApp again ↗'
+            );
+            showToast('Transmitting via WhatsApp');
         });
     }
 
