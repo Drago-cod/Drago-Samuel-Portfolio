@@ -1949,7 +1949,7 @@ html.has-custom-cursor textarea {
 
 .glance-stats {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 9px;
 }
 
@@ -2757,7 +2757,7 @@ html.has-custom-cursor textarea {
 .mock-kicker { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.08em; color: #e5a967; }
 .mock-headline { font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; color: #fff; }
 .mock-sub { font-size: 0.72rem; color: #94a89e; }
-.mock-choir-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mock-choir-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .mock-mini-card { padding: 9px 10px; border-radius: 7px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); display: flex; flex-direction: column; gap: 3px; }
 .mock-mini-label { font-family: var(--font-mono); font-size: 0.56rem; color: #7c8f86; }
 .mock-mini-card strong { font-size: 0.76rem; color: #fff; }
@@ -2775,7 +2775,7 @@ html.has-custom-cursor textarea {
 .pipe-node-accent { background: var(--accent-soft); border-color: var(--border-accent); color: var(--accent); }
 .pipe-arrow { color: #64748b; font-size: 0.8rem; }
 
-.mock-kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.mock-kpi-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
 .mock-kpi { padding: 7px 9px; border-radius: 6px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.07); }
 .mock-kpi span { display: block; font-family: var(--font-mono); font-size: 0.56rem; color: #8492aa; }
 .mock-kpi strong { font-family: var(--font-display); font-size: 0.88rem; color: #fff; }
@@ -2785,7 +2785,7 @@ html.has-custom-cursor textarea {
 .mock-desktop-pane { flex: 1.5; padding: 11px; border-radius: 7px; background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.08); display: flex; flex-direction: column; gap: 8px; }
 .mock-bar-lg { height: 10px; width: 68%; border-radius: 4px; background: linear-gradient(90deg, var(--accent), var(--accent-warm)); }
 .mock-bar-sm { height: 6px; width: 48%; border-radius: 4px; background: rgba(255, 255, 255, 0.16); }
-.mock-grid-3 { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.mock-grid-3 { margin-top: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
 .mock-grid-3 span { height: 54px; border-radius: 5px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.07); }
 .mock-mobile-pane { width: 72px; padding: 9px 7px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); display: flex; flex-direction: column; gap: 6px; }
 .mock-notch { width: 22px; height: 4px; border-radius: 99px; background: rgba(255, 255, 255, 0.25); margin: 0 auto 2px; }
@@ -3385,7 +3385,7 @@ html.has-custom-cursor textarea {
 .bot-bubble-close { color: var(--text-muted); font-size: 1.2rem; line-height: 1; padding: 2px 6px; }
 .bot-bubble-close:hover { color: var(--text); }
 .bot-bubble-text { font-size: 0.84rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 12px; }
-.bot-bubble-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.bot-bubble-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .bot-action { padding: 7px 8px; border-radius: 7px; border: 1px solid var(--border); background: var(--bg); font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600; color: var(--text); transition: all var(--transition-fast); }
 .bot-action:hover { border-color: var(--border-accent); background: var(--accent-soft); color: var(--accent); }
 
@@ -3425,7 +3425,7 @@ html.has-custom-cursor textarea {
 .gx-label, .gx-label-row label, .gx-label-row span { display: block; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 8px; }
 .gx-label-row label, .gx-label-row span { margin-bottom: 0; }
 .gx-slider { width: 100%; accent-color: var(--accent); cursor: pointer; }
-.gx-profile-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.gx-profile-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .profile-pill { padding: 7px 6px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-subtle); font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600; color: var(--text-secondary); }
 .profile-pill.is-active { background: var(--accent-soft); border-color: var(--border-accent); color: var(--accent); }
 .accent-row { display: flex; gap: 10px; }
