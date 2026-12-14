@@ -3072,22 +3072,6 @@ a.contact-method-value:hover {
     color: var(--text-muted);
 }
 
-.footer-visits {
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    padding: 4px 10px;
-    border-radius: var(--radius-pill);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--text-muted);
-}
-
-.footer-admin-link {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--text-muted);
-}
-
 @media (max-width: 1024px) {
     .services-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -4,9 +4,6 @@
     const CONFIG = {
         email: 'dragosamuel9@gmail.com',
         formSubmitEndpoint: 'https://formsubmit.co/ajax/dragosamuel443@gmail.com',
-        apiContactEndpoint: '/api/contact',
-        apiVisitorEndpoint: '/api/visitor',
-        apiVisitorStatsEndpoint: '/api/visitor/stats',
         githubUsers: ['Drago-cod', 'dragosamuel'],
         githubCacheKey: 'portfolio-github-cache-v1',
         githubCacheTtlMs: 30 * 60 * 1000
@@ -31,7 +28,7 @@
     const FALLBACK_REPOS = [
         {
             name: 'Drago-Samuel-Portfolio',
-            description: 'Full-stack Node.js/Express/MongoDB engineering portfolio with GX Web Audio SFX, Command Palette, and Admin Inbox.',
+            description: 'Zero-dependency interactive software engineering portfolio with GX Web Audio SFX, Ctrl+K Command Palette, CLI, and PWA caching.',
             language: 'JavaScript',
             stargazers_count: 1,
             forks_count: 0,
@@ -89,21 +86,21 @@
                 { label: 'GitHub Profile', url: 'https://github.com/dragosamuel', primary: false }
             ]
         },
-        'portfolio-api': {
-            category: 'Full-Stack Architecture · 2026',
-            title: 'Full-Stack Portfolio & Contact API Platform',
+        'portfolio-studio': {
+            category: 'Interactive UI Architecture · 2026',
+            title: 'Interactive Portfolio & GX Audio Studio',
             overview:
-                'A production-ready personal software engineering platform uniting a zero-dependency responsive front end with a security-hardened Node.js/Express REST API, Admin Inbox, and MongoDB persistence.',
+                'A zero-dependency personal software engineering portfolio built with semantic HTML5, bespoke CSS3 design tokens, synthesized Opera GX Web Audio effects, and offline PWA caching.',
             challenge:
-                'Standard static portfolios lack real backend contact persistence, security hardening, and interactive engineering polish, while bloated CDN templates degrade load speed and distinctiveness.',
+                'Bloated template portfolios ship hundreds of kilobytes of third-party frameworks and raw images while offering little technical personality or keyboard-first usability.',
             solution:
-                'Engineered a custom CSS design system (dark/light + 4 accent palettes, Web Audio GX SFX, Command Palette, live CLI, WebP optimization) backed by Express.js routes with strict Helmet CSP, rate limiting, HTML-escaped Nodemailer delivery, and an HMAC-protected Admin Dashboard.',
+                'Engineered a self-contained static web architecture featuring Dark/Light + 4 Accent palettes, a Web Audio API mechanical/cyber sound synthesizer, Ctrl+K Command Palette, live interactive CLI, cached GitHub repo sync, and Service Worker offline resilience.',
             highlights: [
                 'Reduced portrait and favicon payload by over 95% via WebP/PNG optimization.',
-                'Hardened static serving so backend source files and manifests are never exposed publicly.',
-                'Includes protected /admin inbox & visitor analytics using zero extra auth dependencies.'
+                'Synthesizes all Opera GX mechanical keystrokes and UI audio in <7 KB with zero audio files.',
+                'Runs anywhere as pure static files (GitHub Pages, Netlify, Vercel, or local browser) with zero build step.'
             ],
-            stack: ['Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'Helmet CSP', 'Web Audio API', 'Vanilla JS'],
+            stack: ['HTML5', 'CSS3', 'Vanilla JS', 'Web Audio API', 'Service Worker', 'GitHub API'],
             links: [
                 { label: 'View Repository', url: 'https://github.com/Drago-cod/Drago-Samuel-Portfolio', primary: true }
             ]
@@ -202,7 +199,6 @@
     const charCount = document.getElementById('charCount');
     const formStatus = document.getElementById('formStatus');
     const submitBtn = document.getElementById('submitBtn');
-    const footerVisits = document.getElementById('footerVisits');
 
     const sfx = () => window.PortfolioSFX;
 
@@ -717,27 +713,27 @@
     const cliHistory = [];
     let cliHistoryIdx = -1;
     const ARTICLES = {
-        'express-hardening': {
-            meta: 'BACKEND SECURITY · 3 MIN READ',
-            title: 'Hardening an Express Portfolio API for Production',
+        'static-architecture': {
+            meta: 'UI ARCHITECTURE · 3 MIN READ',
+            title: 'Zero-Dependency Interactive UI: Command Palette & CLI',
             blocks: [
                 {
                     type: 'p',
-                    text: 'When serving a portfolio directly from Node.js and Express, using express.static(__dirname) is one of the most common accidental security mistakes. It silently makes server.js, package.json, models/, and routes/ downloadable over HTTP.'
+                    text: 'Modern browser APIs make it possible to ship rich, keyboard-first developer tools—like a Ctrl+K Command Palette, an interactive CLI, and instant dark/light + accent theming—without bundling heavy JavaScript frameworks.'
                 },
-                { type: 'h4', text: '1. Explicit Public File Allowlists' },
+                { type: 'h4', text: '1. Safe DOM Rendering Without innerHTML' },
                 {
                     type: 'p',
-                    text: 'Instead of exposing the repository root, this server maps only explicit public web assets (index.html, styles.css, app.js, sfx.js, manifest.webmanifest, sw.js) and serves /img with dotfiles denied.'
+                    text: 'Every dynamic view—GitHub repo cards, terminal responses, command search items, and modal case studies—is built using createElement and textContent. That eliminates client-side XSS risks cleanly while keeping updates fast.'
                 },
                 {
                     type: 'code',
-                    text: "const PUBLIC_FILES = new Map([\n  ['/', 'index.html'],\n  ['/styles.css', 'styles.css'],\n  ['/app.js', 'app.js']\n]);"
+                    text: "const reply = document.createElement('div');\nreply.className = 'cli-reply';\nreply.textContent = replyText;\ncliOutput.appendChild(reply);"
                 },
-                { type: 'h4', text: '2. Strict CSP, Input Escaping & Zero-Dependency Auth' },
+                { type: 'h4', text: '2. Zero-Flash Theme Persistence & Accessibility' },
                 {
                     type: 'p',
-                    text: 'Helmet enforces script-src \'self\' with zero inline scripts or styles. Contact form fields are length-validated and HTML-escaped before Nodemailer rendering to prevent HTML injection, and /admin authenticates with constant-time SHA-256 comparison and HMAC-SHA256 HttpOnly cookies.'
+                    text: 'A tiny synchronous theme-init.js applies saved theme and accent attributes to <html> before first paint, while all modals manage keyboard focus, Escape dismissal, and aria-modal semantics cleanly.'
                 }
             ]
         },
@@ -785,7 +781,7 @@
                 { type: 'h4', text: 'Offline Resilience with a Service Worker' },
                 {
                     type: 'p',
-                    text: 'Pairing lightweight assets with a network-first HTML / stale-while-revalidate asset Service Worker (sw.js) ensures instant repeat loads while keeping API and admin endpoints uncached.'
+                    text: 'Pairing lightweight assets with a network-first HTML / stale-while-revalidate asset Service Worker (sw.js) ensures instant repeat loads and offline availability on mobile networks.'
                 }
             ]
         }
@@ -865,7 +861,7 @@
             case 'projects':
                 appendCliLog(
                     cleaned,
-                    '1. LG SDA Choir Web Platform (Live)\n2. Full-Stack Portfolio & Contact API (Express + MongoDB)\n3. Python Data Analysis Suite (Pandas + Flask)\n4. Responsive Web Lab & Archive (Live)'
+                    '1. LG SDA Choir Web Platform (Live)\n2. Interactive Portfolio & GX Audio Studio (Zero-Dependency PWA)\n3. Python Data Analysis Suite (Pandas + Flask)\n4. Responsive Web Lab & Archive (Live)'
                 );
                 break;
             case 'services':
@@ -877,7 +873,7 @@
             case 'notes':
                 appendCliLog(
                     cleaned,
-                    'Engineering Notes: 1) Express API Hardening · 2) Opera GX Web Audio Synthesis · 3) 95% Media Optimization — scrolling to #notes...',
+                    'Engineering Notes: 1) Zero-Dependency UI Architecture · 2) Opera GX Web Audio Synthesis · 3) 95% Media Optimization — scrolling to #notes...',
                     true
                 );
                 document.getElementById('notes')?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
@@ -1249,12 +1245,11 @@
         { group: 'Navigate', title: 'Featured Projects & GitHub', meta: '#projects', run: () => jumpToSection('projects') },
         { group: 'Navigate', title: 'Journey & Interactive Terminal', meta: '#journey', run: () => { jumpToSection('journey'); setTimeout(() => cliInput?.focus(), 350); } },
         { group: 'Navigate', title: 'Contact Form', meta: '#contact', run: () => jumpToSection('contact') },
-        { group: 'Navigate', title: 'Admin Inbox & Analytics', meta: 'admin.html', run: () => { closeAllModals(true); window.location.href = 'admin.html'; } },
         { group: 'Case Studies', title: 'Case Study: LG SDA Choir Platform', meta: 'Web Platform', run: () => openProjectCaseStudy('lg-choir') },
-        { group: 'Case Studies', title: 'Case Study: Full-Stack Portfolio API', meta: 'Full-Stack', run: () => openProjectCaseStudy('portfolio-api') },
+        { group: 'Case Studies', title: 'Case Study: Interactive Portfolio & GX Audio Studio', meta: 'Interactive UI', run: () => openProjectCaseStudy('portfolio-studio') },
         { group: 'Case Studies', title: 'Case Study: Python Data Analysis Suite', meta: 'Python & Data', run: () => openProjectCaseStudy('python-analytics') },
         { group: 'Case Studies', title: 'Case Study: Responsive Web Archive', meta: 'Responsive UI', run: () => openProjectCaseStudy('web-archive') },
-        { group: 'Engineering Notes', title: 'Note: Hardening an Express Portfolio API', meta: '3 min read', run: () => openArticle('express-hardening') },
+        { group: 'Engineering Notes', title: 'Note: Zero-Dependency UI Architecture', meta: '3 min read', run: () => openArticle('static-architecture') },
         { group: 'Engineering Notes', title: 'Note: Synthesizing Opera GX Web Audio', meta: '3 min read', run: () => openArticle('gx-web-audio') },
         { group: 'Engineering Notes', title: 'Note: Cutting Media Weight by 95%', meta: '2 min read', run: () => openArticle('asset-performance') },
         {
@@ -1486,27 +1481,7 @@
     }
 
     async function sendContactRequest(payload) {
-        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
-            try {
-                const apiRes = await fetch(CONFIG.apiContactEndpoint, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        Accept: 'application/json'
-                    },
-                    body: JSON.stringify(payload)
-                });
-
-                if (apiRes.ok) return { ok: true };
-
-                if (apiRes.status >= 400 && apiRes.status < 500 && apiRes.status !== 404 && apiRes.status !== 405) {
-                    const errBody = await apiRes.json().catch(() => ({}));
-                    return { ok: false, message: errBody.message || 'Please check your input and try again.' };
-                }
-            } catch (e) {}
-        }
-
-        const fallbackRes = await fetch(CONFIG.formSubmitEndpoint, {
+        const res = await fetch(CONFIG.formSubmitEndpoint, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -1515,7 +1490,7 @@
             body: JSON.stringify(payload)
         });
 
-        if (!fallbackRes.ok) throw new Error(`HTTP ${fallbackRes.status}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return { ok: true };
     }
 
@@ -1577,44 +1552,11 @@
     }
 
     /* ----------------------------------------------------------------------
-       Optional Non-Blocking Visitor Telemetry & Live Counter
-    ---------------------------------------------------------------------- */
-    (function handleVisitors() {
-        if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
-
-        try {
-            if (!sessionStorage.getItem('portfolio-visit-recorded')) {
-                fetch(CONFIG.apiVisitorEndpoint, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ page: window.location.pathname || '/' })
-                })
-                    .then((res) => {
-                        if (res.ok) sessionStorage.setItem('portfolio-visit-recorded', '1');
-                    })
-                    .catch(() => {});
-            }
-        } catch (e) {}
-
-        if (footerVisits) {
-            fetch(CONFIG.apiVisitorStatsEndpoint, { headers: { Accept: 'application/json' } })
-                .then((res) => (res.ok ? res.json() : null))
-                .then((data) => {
-                    if (data && data.success && typeof data.totalVisits === 'number' && data.totalVisits > 0) {
-                        footerVisits.textContent = `${data.totalVisits.toLocaleString()} visits`;
-                        footerVisits.hidden = false;
-                    }
-                })
-                .catch(() => {});
-        }
-    })();
-
-    /* ----------------------------------------------------------------------
        PWA Offline Service Worker Registration
     ---------------------------------------------------------------------- */
     if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
         window.addEventListener('load', () => {
-            navigator.serviceWorker.register('/sw.js').catch(() => {});
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
         });
     }
 

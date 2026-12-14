@@ -1,16 +1,16 @@
-const CACHE_NAME = 'drago-portfolio-v1';
+const CACHE_NAME = 'drago-portfolio-v2';
 const PRECACHE_ASSETS = [
-  '/',
-  '/index.html',
-  '/styles.css',
-  '/theme-init.js',
-  '/sfx.js',
-  '/app.js',
-  '/manifest.webmanifest',
-  '/img/portrait-hero.webp',
-  '/img/portrait-hero.jpg',
-  '/img/avatar.webp',
-  '/img/favicon.png',
+  './',
+  './index.html',
+  './styles.css',
+  './theme-init.js',
+  './sfx.js',
+  './app.js',
+  './manifest.webmanifest',
+  './img/portrait-hero.webp',
+  './img/portrait-hero.jpg',
+  './img/avatar.webp',
+  './img/favicon.png',
 ];
 
 self.addEventListener('install', (event) => {
@@ -38,10 +38,8 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/admin')) return;
 
-  // Network-first for HTML navigation so content stays fresh when online
-  if (req.mode === 'navigate' || url.pathname === '/' || url.pathname === '/index.html') {
+  if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html')) {
     event.respondWith(
       fetch(req)
         .then((res) => {
@@ -51,12 +49,11 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match('/index.html'))
+        .catch(() => caches.match('./index.html'))
     );
     return;
   }
 
-  // Stale-while-revalidate for static assets & optimized images
   event.respondWith(
     caches.match(req).then((cached) => {
       const networkFetch = fetch(req)
