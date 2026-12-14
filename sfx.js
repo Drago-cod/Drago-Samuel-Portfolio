@@ -603,6 +603,19 @@
             playTone({ startTime: t + 0.065, type: 'triangle', freqStart: 440, freqEnd: 440, duration: 0.12, gain: 0.12 });
             playTone({ startTime: t + 0.13, type: 'sine', freqStart: 659.25, freqEnd: 659.25, duration: 0.16, gain: 0.13 });
             playTone({ startTime: t + 0.195, type: 'sine', freqStart: 880, freqEnd: 987.77, duration: 0.28, gain: 0.14 });
+        },
+
+        // Cyber Portrait Biometric Laser Scan Sweep
+        scan(entering, allowInit) {
+            if (profile === 'minimal' || !isReady(Boolean(allowInit))) return;
+            const t = ctx.currentTime;
+            if (entering) {
+                playNoiseBurst(t, 0.14, 2400, 1.6, 0.055, 'bandpass');
+                playTone({ startTime: t, type: 'sine', freqStart: 280, freqEnd: 880, duration: 0.2, attack: 0.01, gain: 0.09 });
+                playTone({ startTime: t + 0.14, type: 'triangle', freqStart: 1046.5, freqEnd: 1318.5, duration: 0.11, attack: 0.004, gain: 0.06 });
+            } else {
+                playTone({ startTime: t, type: 'sine', freqStart: 620, freqEnd: 240, duration: 0.14, attack: 0.006, gain: 0.065 });
+            }
         }
     };
 

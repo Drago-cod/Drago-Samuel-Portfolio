@@ -309,30 +309,80 @@
                     </div>
                 </div>
 
-                <!-- Viewfinder Framed Studio Portrait -->
+                <!-- Interactive Cyber Alter-Ego Portrait Frame -->
                 <div class="hero-visual reveal reveal-delay-1">
-                    <div class="viewfinder-wrap">
+                    <div class="cyber-portrait-stage" id="cyberPortraitStage" tabindex="0" role="button"
+                        aria-pressed="false" aria-label="Hover or tap portrait to activate cyber engineer mode">
+                        <div class="portrait-orbit-ring" aria-hidden="true"></div>
                         <span class="vf-bracket vf-tl" aria-hidden="true"></span>
                         <span class="vf-bracket vf-tr" aria-hidden="true"></span>
                         <span class="vf-bracket vf-bl" aria-hidden="true"></span>
                         <span class="vf-bracket vf-br" aria-hidden="true"></span>
 
-                        <div class="portrait-card">
-                            <div class="portrait-header">
-                                <span class="portrait-tag">DS · 2026</span>
-                                <span class="portrait-tag portrait-tag-accent" id="kampalaClock">KAMPALA · EAT</span>
-                            </div>
-                            <div class="portrait-frame">
+                        <div class="cyber-portrait-card" id="cyberPortraitCard">
+                            <!-- Layer 1: Real Studio Portrait -->
+                            <picture class="portrait-layer portrait-base">
+                                <source srcset="img/portrait-hero.webp" type="image/webp">
+                                <img src="img/portrait-hero.jpg" alt="Portrait of Drago Samuel Jared" width="900"
+                                    height="900" class="portrait-img" fetchpriority="high">
+                            </picture>
+
+                            <!-- Layer 2: Cyber-Techwear Alter-Ego (Revealed by Laser Scan Wipe) -->
+                            <div class="portrait-layer cyber-alter-layer" aria-hidden="true">
                                 <picture>
-                                    <source srcset="img/portrait-hero.webp" type="image/webp">
-                                    <img src="img/portrait-hero.jpg" alt="Portrait of Drago Samuel Jared" width="900"
-                                        height="900" class="portrait-img" fetchpriority="high">
+                                    <source srcset="img/cyber-alter-ego.webp" type="image/webp">
+                                    <img src="img/cyber-alter-ego.jpg" alt="" width="820" height="1093"
+                                        class="portrait-img cyber-alter-img">
                                 </picture>
-                                <div class="portrait-scanline" aria-hidden="true"></div>
                             </div>
-                            <div class="portrait-footer">
-                                <span class="portrait-meta-value">BUGEMA UNIV · B.SC. BSE</span>
-                                <span class="portrait-badge">// FULL-STACK</span>
+
+                            <!-- Layer 3: Neon Horizontal Laser Scan Beam -->
+                            <div class="cyber-laser-beam" id="cyberLaserBeam" aria-hidden="true"></div>
+
+                            <!-- Layer 4: Live Holographic HUD Overlays (Active on Hover / Tap) -->
+                            <div class="cyber-hud-overlay" aria-hidden="true">
+                                <div class="hud-frame-inner">
+                                    <span class="hud-inner-corner hic-tl"></span>
+                                    <span class="hud-inner-corner hic-tr"></span>
+                                    <span class="hud-inner-corner hic-bl"></span>
+                                    <span class="hud-inner-corner hic-br"></span>
+                                </div>
+
+                                <!-- Left-Mid Staggered Auth Terminal -->
+                                <div class="hud-auth-feed">
+                                    <span class="auth-line al-1">&gt; ACCESSING...</span>
+                                    <span class="auth-line al-2">&gt; AUTHENTICATING...</span>
+                                    <span class="auth-line al-3">&gt; ACCESS GRANTED &#10003;</span>
+                                </div>
+
+                                <!-- Top-Right Autonomous Status & Oscilloscope -->
+                                <div class="hud-telemetry">
+                                    <div class="hud-auto-box">
+                                        <span>AUTONOMOUS</span>
+                                        <strong>ENGINEER_</strong>
+                                    </div>
+                                    <div class="hud-signal-bars">
+                                        <i></i><i></i><i></i><i></i><i></i><i></i>
+                                    </div>
+                                    <div class="hud-wave-box">
+                                        <svg class="hud-wave-svg" viewBox="0 0 88 26" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <line x1="0" y1="13" x2="88" y2="13" stroke="currentColor"
+                                                stroke-opacity="0.22" stroke-width="1" />
+                                            <path class="hud-wave-path"
+                                                d="M2 13 L12 13 L17 5 L22 21 L27 9 L32 17 L37 13 L45 13 L50 3 L55 23 L60 8 L65 18 L70 13 L86 13"
+                                                stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                                                stroke-linejoin="round" />
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Persistent Bottom Editorial Scrim & Metadata -->
+                            <div class="portrait-scrim">
+                                <span class="scrim-left">DS &middot; 2026</span>
+                                <span class="scrim-clock" id="kampalaClock">KAMPALA &middot; EAT</span>
+                                <span class="scrim-right">// DEVELOPER</span>
                             </div>
                         </div>
                     </div>

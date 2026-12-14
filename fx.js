@@ -526,4 +526,85 @@
             });
         }
     }
+
+    /* ======================================================================
+       5. Interactive Cyber Alter-Ego Portrait (Laser Scan Wipe + 3D Tilt)
+    ====================================================================== */
+    const portraitStage = document.getElementById('cyberPortraitStage');
+    const portraitCard = document.getElementById('cyberPortraitCard');
+    const laserBeam = document.getElementById('cyberLaserBeam');
+
+    if (portraitStage && portraitCard) {
+        let isCyber = false;
+        let lockedByTap = false;
+
+        function triggerLaser(directionClass) {
+            if (!laserBeam || prefersReducedMotion) return;
+            laserBeam.classList.remove('scan-down', 'scan-up');
+            // Force reflow so rapid re-hovers cleanly re-trigger the beam sweep
+            void laserBeam.offsetWidth;
+            laserBeam.classList.add(directionClass);
+        }
+
+        function setCyberMode(active, fromGesture) {
+            if (isCyber === active) return;
+            isCyber = active;
+            portraitStage.classList.toggle('is-cyber', active);
+            portraitStage.setAttribute('aria-pressed', String(active));
+            triggerLaser(active ? 'scan-down' : 'scan-up');
+            window.PortfolioSFX?.scan(active, Boolean(fromGesture));
+            if (!active) {
+                portraitCard.style.setProperty('--tilt-x', '0deg');
+                portraitCard.style.setProperty('--tilt-y', '0deg');
+            }
+        }
+
+        portraitStage.addEventListener('pointerenter', (e) => {
+            if (e.pointerType === 'touch') return;
+            setCyberMode(true, false);
+        });
+
+        portraitStage.addEventListener(
+            'pointermove',
+            (e) => {
+                if (e.pointerType === 'touch' || prefersReducedMotion) return;
+                const rect = portraitCard.getBoundingClientRect();
+                const nx = (e.clientX - rect.left) / rect.width - 0.5; // -0.5 .. 0.5
+                const ny = (e.clientY - rect.top) / rect.height - 0.5;
+                const tiltX = (-ny * 13).toFixed(2);
+                const tiltY = (nx * 15).toFixed(2);
+                portraitCard.style.setProperty('--tilt-x', `${tiltX}deg`);
+                portraitCard.style.setProperty('--tilt-y', `${tiltY}deg`);
+            },
+            { passive: true }
+        );
+
+        portraitStage.addEventListener('pointerleave', (e) => {
+            if (e.pointerType === 'touch') return;
+            if (!lockedByTap) {
+                setCyberMode(false, false);
+            } else {
+                portraitCard.style.setProperty('--tilt-x', '0deg');
+                portraitCard.style.setProperty('--tilt-y', '0deg');
+            }
+        });
+
+        // Click / Tap / Keyboard toggles cyber mode cleanly (mobile-friendly + desktop lock)
+        portraitStage.addEventListener('click', (e) => {
+            if (e.pointerType === 'touch') {
+                setCyberMode(!isCyber, true);
+            } else {
+                lockedByTap = !lockedByTap;
+                setCyberMode(lockedByTap, true);
+            }
+        });
+
+        portraitStage.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                lockedByTap = !isCyber;
+                setCyberMode(!isCyber, true);
+            }
+        });
+    }
 })();
