@@ -24,7 +24,7 @@
     <link rel="manifest" href="manifest.webmanifest">
 
     <!-- Prevent Theme Flash -->
-    <script src="theme-init.js?v=10"></script>
+    <script src="theme-init.js?v=11"></script>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +34,7 @@
         rel="stylesheet">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="styles.css?v=10">
+    <link rel="stylesheet" href="styles.css?v=11">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -435,7 +435,7 @@
                 </div>
 
                 <div class="about-hud-grid">
-                    <!-- Left Narrative & Role Pillars -->
+                    <!-- Column 1: Narrative & Skewed Role Pillars -->
                     <div class="about-narrative reveal">
                         <span class="terminal-pill">&gt; WHO AM I?</span>
                         <h3 class="about-statement">
@@ -444,102 +444,265 @@
                                 aria-hidden="true">|</span>
                         </h3>
                         <p class="prose">
-                            I'm <strong>Drago Samuel Jared (Sammiepro)</strong>, a Bachelor of Software Engineering
-                            student at <strong>Bugema University</strong> driven by clean systems design, responsive
-                            frontend craft, and practical problem-solving.
-                        </p>
-                        <p class="prose prose-muted">
-                            My work spans accessible HTML5/CSS3/JavaScript interfaces, maintainable Node.js and PHP/MySQL
-                            backends, and Python &amp; Pandas data analysis scripts—built from wireframe to production
-                            deployment.
+                            Bachelor of Software Engineering student at <strong>Bugema University</strong> focused on
+                            full-stack web architecture, responsive interfaces, and practical Python automation.
+                            Hands-on experience building accessible frontend experiences, Node.js and PHP/MySQL
+                            backends, and structured data workflows from concept to live deployment.
                         </p>
 
                         <div class="role-pillars">
-                            <div class="card role-pillar">
-                                <span class="pillar-icon" aria-hidden="true">&lt;/&gt;</span>
-                                <strong>Full-Stack Developer</strong>
+                            <div class="role-pillar" data-reticle>
+                                <div class="role-pillar-inner">
+                                    <span class="pillar-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                            <polyline points="9 12 11 14 15 10"></polyline>
+                                        </svg>
+                                    </span>
+                                    <strong>Full-Stack<br>Engineer</strong>
+                                </div>
                             </div>
-                            <div class="card role-pillar">
-                                <span class="pillar-icon" aria-hidden="true">&#9670;</span>
-                                <strong>UI/UX Designer</strong>
+                            <div class="role-pillar" data-reticle>
+                                <div class="role-pillar-inner">
+                                    <span class="pillar-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="16 18 22 12 16 6"></polyline>
+                                            <polyline points="8 6 2 12 8 18"></polyline>
+                                        </svg>
+                                    </span>
+                                    <strong>UI/UX<br>Designer</strong>
+                                </div>
                             </div>
-                            <div class="card role-pillar">
-                                <span class="pillar-icon" aria-hidden="true">&#9881;</span>
-                                <strong>Software Engineering</strong>
+                            <div class="role-pillar" data-reticle>
+                                <div class="role-pillar-inner">
+                                    <span class="pillar-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                            <polyline points="2 17 12 22 22 17"></polyline>
+                                            <polyline points="2 12 12 17 22 12"></polyline>
+                                        </svg>
+                                    </span>
+                                    <strong>Software<br>Engineering</strong>
+                                </div>
                             </div>
-                            <div class="card role-pillar">
-                                <span class="pillar-icon" aria-hidden="true">&#9636;</span>
-                                <strong>Python &amp; Data</strong>
+                            <div class="role-pillar" data-reticle>
+                                <div class="role-pillar-inner">
+                                    <span class="pillar-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                    </span>
+                                    <strong>Python &amp;<br>Data</strong>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Right "AT A GLANCE" HUD Card -->
-                    <aside class="card glance-card reveal reveal-delay-1" aria-label="Profile at a glance">
+                    <!-- Column 2: Dark Atmospheric Cyber Workstation Visual -->
+                    <div class="about-visual-col reveal reveal-delay-1">
+                        <div class="about-workstation-frame">
+                            <picture class="about-workstation-pic">
+                                <source srcset="img/about-workstation.webp" type="image/webp">
+                                <img src="img/about-workstation.jpg"
+                                    alt="Dark multi-monitor software engineering workstation illuminated in emerald green"
+                                    width="768" height="1024" loading="lazy" class="about-workstation-img">
+                            </picture>
+                            <div class="about-workstation-scrim" aria-hidden="true"></div>
+                        </div>
+                    </div>
+
+                    <!-- Column 3: Right "AT A GLANCE" HUD Card -->
+                    <aside class="card glance-card reveal reveal-delay-2" aria-label="Profile at a glance">
+                        <span class="glance-edge-glow" aria-hidden="true"></span>
                         <div class="glance-head">
-                            <span class="glance-title">AT A GLANCE</span>
+                            <span class="glance-title">
+                                <span class="glance-head-ico" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                                    </svg>
+                                </span>
+                                AT A GLANCE
+                            </span>
                             <span class="glance-avail"><i aria-hidden="true"></i> AVAILABLE</span>
                         </div>
 
                         <div class="glance-degree">
-                            <span class="glance-kicker">BACHELOR OF SOFTWARE ENGINEERING</span>
-                            <strong>Bugema University (B.Sc. BSE)</strong>
+                            <span class="glance-degree-ico" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                                    <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                                </svg>
+                            </span>
+                            <div>
+                                <span class="glance-kicker">B.SC. SOFTWARE ENGINEERING</span>
+                                <strong>Bugema Univ (BSE)</strong>
+                            </div>
                         </div>
 
                         <div class="glance-stats">
                             <div class="glance-tile">
+                                <div class="glance-tile-top">
+                                    <span class="glance-tile-ico" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="16 18 22 12 16 6"></polyline>
+                                            <polyline points="8 6 2 12 8 18"></polyline>
+                                        </svg>
+                                    </span>
+                                    <strong>5+</strong>
+                                </div>
                                 <span class="glance-tile-label">PROJECTS</span>
-                                <strong>4+</strong>
                             </div>
                             <div class="glance-tile">
-                                <span class="glance-tile-label">CERTIFIED</span>
-                                <strong>2</strong>
+                                <div class="glance-tile-top">
+                                    <span class="glance-tile-ico" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="8" r="6"></circle>
+                                            <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path>
+                                        </svg>
+                                    </span>
+                                    <strong>2</strong>
+                                </div>
+                                <span class="glance-tile-label">CERTIFICATIONS</span>
                             </div>
                             <div class="glance-tile">
+                                <div class="glance-tile-top">
+                                    <span class="glance-tile-ico" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                            <polyline points="14 2 14 8 20 8"></polyline>
+                                        </svg>
+                                    </span>
+                                    <strong>3</strong>
+                                </div>
                                 <span class="glance-tile-label">TECH NOTES</span>
-                                <strong>3</strong>
                             </div>
                             <div class="glance-tile">
+                                <div class="glance-tile-top">
+                                    <span class="glance-tile-ico" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                        </svg>
+                                    </span>
+                                    <strong class="glance-sm">Full-Stack</strong>
+                                </div>
                                 <span class="glance-tile-label">DOMAIN</span>
-                                <strong class="glance-sm">Full-Stack</strong>
                             </div>
                         </div>
 
                         <div class="glance-row">
-                            <span class="glance-row-label">FOCUS</span>
-                            <span class="glance-chip">Web Systems &amp; Python</span>
+                            <span class="glance-row-label">
+                                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                                    stroke-width="2" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9"></circle>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                FOCUS
+                            </span>
+                            <span class="glance-chip">Web &amp; Backend Systems</span>
                         </div>
                         <div class="glance-row">
-                            <span class="glance-row-label">LOCATION</span>
-                            <span class="glance-chip">Kampala · Uganda (EAT)</span>
+                            <span class="glance-row-label">
+                                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                                    stroke-width="2" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                                </svg>
+                                LANGUAGES
+                            </span>
+                            <span class="glance-chip">English · Uganda (EAT)</span>
                         </div>
                     </aside>
                 </div>
 
                 <!-- Full-Width IDENTITY & CONTACT Strip -->
                 <div class="identity-strip reveal">
-                    <div class="identity-badge">IDENTITY &amp; CONTACT</div>
+                    <div class="identity-badge">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <span>IDENTITY &amp; CONTACT</span>
+                    </div>
                     <div class="identity-cell">
-                        <span>LOCATION</span>
-                        <strong>Bugema Univ, Uganda</strong>
+                        <span class="id-ico" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </span>
+                        <div class="id-copy">
+                            <span>LOCATION</span>
+                            <strong>Bugema Univ, Uganda</strong>
+                        </div>
                     </div>
                     <a href="mailto:dragosamuel9@gmail.com" class="identity-cell identity-link" data-reticle>
-                        <span>EMAIL</span>
-                        <strong>dragosamuel9@gmail.com &nearr;</strong>
+                        <span class="id-ico" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                            </svg>
+                        </span>
+                        <div class="id-copy">
+                            <span>EMAIL</span>
+                            <strong>dragosamuel9@gmail.com</strong>
+                        </div>
+                        <span class="id-ext" aria-hidden="true">&nearr;</span>
                     </a>
                     <a href="tel:+256761365727" class="identity-cell identity-link" data-reticle>
-                        <span>PHONE</span>
-                        <strong>+256 761 365 727 &nearr;</strong>
+                        <span class="id-ico" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                        </span>
+                        <div class="id-copy">
+                            <span>PHONE</span>
+                            <strong>+256 761 365 727</strong>
+                        </div>
+                        <span class="id-ext" aria-hidden="true">&nearr;</span>
                     </a>
                     <a href="https://github.com/dragosamuel" target="_blank" rel="noopener noreferrer"
                         class="identity-cell identity-link" data-reticle>
-                        <span>GITHUB</span>
-                        <strong>github.com/dragosamuel &nearr;</strong>
+                        <span class="id-ico" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                                <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z" />
+                            </svg>
+                        </span>
+                        <div class="id-copy">
+                            <span>GITHUB</span>
+                            <strong>github.com/dragosamuel</strong>
+                        </div>
+                        <span class="id-ext" aria-hidden="true">&nearr;</span>
                     </a>
                     <a href="https://www.linkedin.com/in/drago-samuel-4150a8237/" target="_blank"
                         rel="noopener noreferrer" class="identity-cell identity-link" data-reticle>
-                        <span>LINKEDIN</span>
-                        <strong>drago-samuel &nearr;</strong>
+                        <span class="id-ico" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                            </svg>
+                        </span>
+                        <div class="id-copy">
+                            <span>LINKEDIN</span>
+                            <strong>drago-samuel</strong>
+                        </div>
+                        <span class="id-ext" aria-hidden="true">&nearr;</span>
                     </a>
                 </div>
             </div>
@@ -589,14 +752,20 @@
                 <!-- Interactive Domain Detail Stage -->
                 <div class="card skill-stage reveal" id="skillStage">
                     <div class="skill-stage-visual" id="skillStageVisual">
+                        <picture class="stage-bg-pic" aria-hidden="true">
+                            <source srcset="img/skills-workstation.webp" type="image/webp">
+                            <img src="img/skills-workstation.jpg" alt="" width="768" height="960" loading="lazy"
+                                class="stage-bg-img">
+                        </picture>
+                        <div class="stage-bg-scrim" aria-hidden="true"></div>
                         <div class="stage-visual-grid">
-                            <span class="stage-chip-top" id="skillModuleTag">MODULE // 01</span>
                             <div class="stage-code-preview" id="skillCodePreview"></div>
                             <div class="stage-visual-foot">
-                                <span id="skillModuleSub">INTERACTIVE LAYER</span>
+                                <span class="stage-chip-top" id="skillModuleTag">MODULE // 01</span>
                                 <span class="stage-active-dot">● ACTIVE</span>
                             </div>
                         </div>
+                        <span class="sr-only" id="skillModuleSub">INTERACTIVE LAYER</span>
                     </div>
 
                     <div class="skill-stage-content">
@@ -1668,9 +1837,9 @@
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
     <!-- Scripts -->
-    <script src="sfx.js?v=10" defer></script>
-    <script src="fx.js?v=10" defer></script>
-    <script src="app.js?v=10" defer></script>
+    <script src="sfx.js?v=11" defer></script>
+    <script src="fx.js?v=11" defer></script>
+    <script src="app.js?v=11" defer></script>
 </body>
 
 </html>
